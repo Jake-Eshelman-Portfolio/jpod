@@ -2088,7 +2088,7 @@
 		)
 		(uuid "30dbb013-abf7-4d0e-820a-fc03fc7fda54")
 	)
-	(label "VBUS"
+	(label "VSYS"
 		(at 180.34 88.9 0)
 		(effects
 			(font

@@ -282,7 +282,7 @@
 		)
 	)
 	(sheet
-		(at -425.45 201.93)
+		(at -430.53 201.93)
 		(size 171.958 170.942)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -298,7 +298,7 @@
 		)
 		(uuid "f825c575-f3bf-45c7-9065-baadc8a774e7")
 		(property "Sheetname" "audio"
-			(at -425.45 201.2184 0)
+			(at -430.53 201.2184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -309,7 +309,7 @@
 			)
 		)
 		(property "Sheetfile" "audio.kicad_sch"
-			(at -425.45 373.4566 0)
+			(at -430.53 373.4566 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
