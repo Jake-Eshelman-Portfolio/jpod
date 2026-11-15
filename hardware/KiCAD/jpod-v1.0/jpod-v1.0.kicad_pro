@@ -678,13 +678,41 @@
         "uuid": "6f39d746-fc34-453f-ad9d-f86b2a09a03d"
       }
     ],
-    "used_designators": "U7-8,R24-30,J5,#PWR100-110,C27-31,Q2-5",
+    "used_designators": "U7-8,J5,R24-30,#PWR81,#PWR100-110,C27-31,Q2-5",
     "variants": []
   },
   "sheets": [
     [
       "6f39d746-fc34-453f-ad9d-f86b2a09a03d",
       "jpod-v1.0"
+    ],
+    [
+      "d8568aed-4d9e-476e-b74c-e04cda5ae055",
+      "power"
+    ],
+    [
+      "623d6aa8-0748-4ec9-8e2f-2170321e4215",
+      "usb_uart"
+    ],
+    [
+      "70a5d776-e658-43bc-b974-650cad9fec50",
+      "mcu"
+    ],
+    [
+      "f825c575-f3bf-45c7-9065-baadc8a774e7",
+      "audio"
+    ],
+    [
+      "f656791b-3593-49bf-b58e-71621c840bec",
+      "display"
+    ],
+    [
+      "46da9608-0e3e-4deb-afae-d46971d7736c",
+      "storage"
+    ],
+    [
+      "6162b6ba-0622-459d-a9a4-375df3b89d1d",
+      "input"
     ]
   ],
   "text_variables": {},
