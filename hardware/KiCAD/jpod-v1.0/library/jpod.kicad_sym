@@ -859,7 +859,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin power_out line
 				(at 17.78 7.62 180)
 				(length 5.08)
 				(name "OUT_10"
@@ -877,7 +877,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin passive line
 				(at 17.78 5.08 180)
 				(length 5.08)
 				(name "OUT_11"
@@ -5943,8 +5943,8 @@
 		)
 		(symbol "TPS63020DSJT_0_0"
 			(rectangle
-				(start -12.7 -20.32)
-				(end 12.7 17.78)
+				(start -12.7 17.78)
+				(end 12.7 -20.32)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -6007,7 +6007,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin power_out line
 				(at 17.78 15.24 180)
 				(length 5.08)
 				(name "VOUT_4"
@@ -6025,7 +6025,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin passive line
 				(at 17.78 12.7 180)
 				(length 5.08)
 				(name "VOUT_5"

@@ -1871,7 +1871,7 @@
 	)
 	(text "These are for the AVDD/DVDD... power on DAC\nHowever they are identical. Maybe a cleaner way to display this?\n"
 		(exclude_from_sim no)
-		(at 140.843 46.99 0)
+		(at 87.63 36.576 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2414,16 +2414,6 @@
 		)
 		(uuid "f91405ef-817f-47ef-ae5b-2f1a89d852c6")
 	)
-	(label "WCLK"
-		(at 145.288 100.457 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "131160cd-60a2-49b2-ae15-d71153dd38d2")
-	)
 	(label "HPR"
 		(at 119.253 122.809 0)
 		(effects
@@ -2504,15 +2494,29 @@
 		)
 		(uuid "dce6115c-32fb-4ed9-ba4c-b416afae4f04")
 	)
-	(label "DIN"
-		(at 139.573 87.63 0)
+	(global_label "EN"
+		(shape input)
+		(at 143.51 77.47 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
-		(uuid "e2af30ea-3106-4fc1-96a9-3529bf5e636e")
+		(uuid "36af5ef2-55fc-4cb3-bc1a-857118f3c056")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 138.0453 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(global_label "BCLK"
 		(shape input)
@@ -2538,9 +2542,9 @@
 			)
 		)
 	)
-	(global_label "EN"
+	(global_label "DIN"
 		(shape input)
-		(at 143.51 77.47 180)
+		(at 139.573 87.63 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2548,9 +2552,33 @@
 			)
 			(justify right)
 		)
-		(uuid "ab2f9e4d-0b0c-451a-81e3-504f3772d9d7")
+		(uuid "b0ba5873-f2a8-4642-a195-a2839e336afe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 138.0453 77.47 0)
+			(at 133.3825 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "WCLK"
+		(shape input)
+		(at 145.288 100.457 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d1d6ecc6-3ffe-45a6-aced-745a541caf62")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.2833 100.457 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

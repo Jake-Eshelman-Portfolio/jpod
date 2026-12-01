@@ -593,6 +593,489 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "TPS63020DSJT_1"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -12.7 19.05 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "TPS63020DSJT"
+				(at -12.7 -21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "TPS63020DSJT:IC_TPS63020DSJT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "High Efficiency Single Inductor Buck-Boost Converter with 4A Switch 14-VSON -40 to 85"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MFANUFACTURER" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MOUSER-PURCHASE-URL" "https://snapeda.com/shop?store=Mouser&id=296571"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "TEXAS_INSTRUMENTS-PURCHASE-URL" "https://snapeda.com/shop?store=Texas+Instruments&id=296571"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "PACKAGE" "VSON-14 Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "PRICE" "None"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "STANDARD" "Manufacturer Recommendations"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "PARTREV" "I"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MP" "TPS63020DSJT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "DIGIKEY-PURCHASE-URL" "https://snapeda.com/shop?store=DigiKey&id=296571"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MAXIMUM_PACKAGE_HEIGHT" "1.00mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "AVAILABILITY" "Good"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(symbol "TPS63020DSJT_1_0_0"
+				(rectangle
+					(start -12.7 17.78)
+					(end 12.7 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -17.78 7.62 0)
+					(length 5.08)
+					(name "VINA"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 17.78 -17.78 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 17.78 7.62 180)
+					(length 5.08)
+					(name "FB"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 17.78 15.24 180)
+					(length 5.08)
+					(name "VOUT_4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 12.7 180)
+					(length 5.08)
+					(name "VOUT_5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -7.62 180)
+					(length 5.08)
+					(name "L2_6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -10.16 180)
+					(length 5.08)
+					(name "L2_7"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -2.54 180)
+					(length 5.08)
+					(name "L1_8"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -5.08 180)
+					(length 5.08)
+					(name "L1_9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.78 15.24 0)
+					(length 5.08)
+					(name "VIN_10"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.78 12.7 0)
+					(length 5.08)
+					(name "VIN_11"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.78 2.54 0)
+					(length 5.08)
+					(name "EN"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.78 0 0)
+					(length 5.08)
+					(name "PS/SYNC"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 17.78 2.54 180)
+					(length 5.08)
+					(name "PG"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 17.78 -15.24 180)
+					(length 5.08)
+					(name "PGND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "jpod:APT1608SGC"
 			(pin_names
 				(offset 1.016)
@@ -1172,26 +1655,24 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -12.7 18.78 0)
+			(property "Reference" "U4"
+				(at 0 23.114 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left bottom)
 				)
 			)
-			(property "Value" "BQ24075RGTR"
-				(at -12.7 -21.78 0)
+			(property "Value" "Charger"
+				(at 0 20.574 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left bottom)
 				)
 			)
 			(property "Footprint" "jpod_footprints:BQ24075RGTR"
@@ -1221,7 +1702,6 @@
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1450,7 +1930,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin power_out line
 					(at 17.78 7.62 180)
 					(length 5.08)
 					(name "OUT_10"
@@ -1468,7 +1948,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin passive line
 					(at 17.78 5.08 180)
 					(length 5.08)
 					(name "OUT_11"
@@ -2161,489 +2641,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "jpod:TPS63020DSJT"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -12.7 19.05 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Value" "TPS63020DSJT"
-				(at -12.7 -21.59 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Footprint" "TPS63020DSJT:IC_TPS63020DSJT"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "High Efficiency Single Inductor Buck-Boost Converter with 4A Switch 14-VSON -40 to 85"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "MFANUFACTURER" "Texas Instruments"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "MOUSER-PURCHASE-URL" "https://snapeda.com/shop?store=Mouser&id=296571"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "TEXAS_INSTRUMENTS-PURCHASE-URL" "https://snapeda.com/shop?store=Texas+Instruments&id=296571"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "PACKAGE" "VSON-14 Texas Instruments"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "PRICE" "None"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "STANDARD" "Manufacturer Recommendations"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "PARTREV" "I"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "MP" "TPS63020DSJT"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "DIGIKEY-PURCHASE-URL" "https://snapeda.com/shop?store=DigiKey&id=296571"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "MAXIMUM_PACKAGE_HEIGHT" "1.00mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "AVAILABILITY" "Good"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(symbol "TPS63020DSJT_0_0"
-				(rectangle
-					(start -12.7 -20.32)
-					(end 12.7 17.78)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -17.78 7.62 0)
-					(length 5.08)
-					(name "VINA"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 17.78 -17.78 180)
-					(length 5.08)
-					(name "GND"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 17.78 7.62 180)
-					(length 5.08)
-					(name "FB"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 17.78 15.24 180)
-					(length 5.08)
-					(name "VOUT_4"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 17.78 12.7 180)
-					(length 5.08)
-					(name "VOUT_5"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 17.78 -7.62 180)
-					(length 5.08)
-					(name "L2_6"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 17.78 -10.16 180)
-					(length 5.08)
-					(name "L2_7"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 17.78 -2.54 180)
-					(length 5.08)
-					(name "L1_8"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 17.78 -5.08 180)
-					(length 5.08)
-					(name "L1_9"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -17.78 15.24 0)
-					(length 5.08)
-					(name "VIN_10"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -17.78 12.7 0)
-					(length 5.08)
-					(name "VIN_11"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -17.78 2.54 0)
-					(length 5.08)
-					(name "EN"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -17.78 0 0)
-					(length 5.08)
-					(name "PS/SYNC"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 17.78 2.54 180)
-					(length 5.08)
-					(name "PG"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 17.78 -15.24 180)
-					(length 5.08)
-					(name "PGND"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "15"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -3976,6 +3973,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name "pwr"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "References from ESP TX to UART RX"
 		(exclude_from_sim no)
@@ -4042,10 +4154,10 @@
 		(uuid "c9682747-5d13-4726-b430-56398faec75f")
 	)
 	(junction
-		(at 341.376 96.52)
+		(at 341.63 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2215ff30-82c4-4b1f-a267-87112358b16b")
+		(uuid "0966e284-23da-49c9-9747-025a8f6eb298")
 	)
 	(junction
 		(at 138.43 147.32)
@@ -4054,10 +4166,16 @@
 		(uuid "2648a18b-c80f-407e-a390-e30c6daf3257")
 	)
 	(junction
+		(at 224.79 169.418)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2e772f49-7392-4c1e-82eb-3f619c750e7a")
+	)
+	(junction
 		(at 308.61 128.27)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "27478823-beb6-42e2-a37b-bdb7d9c1fea2")
+		(uuid "3a06d4e5-04c6-4ddb-818e-763065b08e73")
 	)
 	(junction
 		(at 308.61 119.507)
@@ -4102,6 +4220,12 @@
 		(uuid "975ed20e-ae46-46ea-8a48-58f8a19a6412")
 	)
 	(junction
+		(at 142.24 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a1962300-705c-46b5-8a76-c2964e862a46")
+	)
+	(junction
 		(at 138.43 152.4)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4114,7 +4238,7 @@
 		(uuid "acad0ec3-a37a-4292-a072-026b204fd2e9")
 	)
 	(junction
-		(at 317.246 96.52)
+		(at 317.627 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bcd7305b-e184-4ce9-a2fd-ce5ec405e489")
@@ -4126,7 +4250,7 @@
 		(uuid "d6ad4534-5ac0-4af1-962b-7dc6ba7837ad")
 	)
 	(junction
-		(at 329.819 96.52)
+		(at 330.2 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dc1ae2ea-827c-4a94-b89b-f18912919377")
@@ -4163,7 +4287,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.536 169.418) (xy 225.679 169.418)
+			(xy 224.536 169.418) (xy 224.79 169.418)
 		)
 		(stroke
 			(width 0)
@@ -4223,6 +4347,16 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 169.418) (xy 225.679 169.418)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25d02d8c-64ab-4657-9775-d44684050cfe")
+	)
+	(wire
+		(pts
 			(xy 138.43 152.4) (xy 138.43 154.94)
 		)
 		(stroke
@@ -4273,7 +4407,7 @@
 	)
 	(wire
 		(pts
-			(xy 329.819 96.52) (xy 341.376 96.52)
+			(xy 330.2 96.52) (xy 341.63 96.52)
 		)
 		(stroke
 			(width 0)
@@ -4290,6 +4424,16 @@
 			(type default)
 		)
 		(uuid "540534ab-9049-4ee0-9091-a4ae3d291438")
+	)
+	(wire
+		(pts
+			(xy 138.43 124.46) (xy 147.32 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5801fb0c-06df-42e4-b735-c9db146be29f")
 	)
 	(wire
 		(pts
@@ -4393,16 +4537,6 @@
 	)
 	(wire
 		(pts
-			(xy 308.61 96.52) (xy 317.246 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75b11ea8-ccee-4ff5-9247-a8ead4d52ad8")
-	)
-	(wire
-		(pts
 			(xy 274.066 168.021) (xy 274.066 169.164)
 		)
 		(stroke
@@ -4430,6 +4564,26 @@
 			(type default)
 		)
 		(uuid "89ee3170-c876-4aa1-b9d3-2176b811d9fd")
+	)
+	(wire
+		(pts
+			(xy 341.63 96.52) (xy 341.757 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cb97cab-0749-4b21-b248-91430e3e158a")
+	)
+	(wire
+		(pts
+			(xy 147.32 124.46) (xy 147.32 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8dacae57-768d-44cd-95c4-eb622620dfb5")
 	)
 	(wire
 		(pts
@@ -4473,7 +4627,7 @@
 	)
 	(wire
 		(pts
-			(xy 317.246 96.52) (xy 329.819 96.52)
+			(xy 317.627 96.52) (xy 330.2 96.52)
 		)
 		(stroke
 			(width 0)
@@ -4533,6 +4687,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 121.92) (xy 142.24 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb4c1e38-a50b-4f8f-84a8-12099fe66c65")
+	)
+	(wire
+		(pts
 			(xy 271.526 180.721) (xy 274.066 180.721)
 		)
 		(stroke
@@ -4553,6 +4717,16 @@
 	)
 	(wire
 		(pts
+			(xy 308.61 96.52) (xy 317.627 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6bb6417-92dc-4db6-b0de-e5e82b861ed0")
+	)
+	(wire
+		(pts
 			(xy 308.61 119.507) (xy 308.61 120.65)
 		)
 		(stroke
@@ -4570,16 +4744,6 @@
 			(type default)
 		)
 		(uuid "ed136504-31c1-46ac-b5b0-23c2b36f1f33")
-	)
-	(wire
-		(pts
-			(xy 138.43 121.92) (xy 138.43 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f007d414-c6c9-4a0d-981a-7b36415bbfb5")
 	)
 	(wire
 		(pts
@@ -4630,6 +4794,16 @@
 			(type default)
 		)
 		(uuid "f9bb23b8-cdf6-4d28-af0a-cfecbe849918")
+	)
+	(wire
+		(pts
+			(xy 142.24 121.92) (xy 147.32 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb3f698a-e1e9-49c9-90d0-a492f4335f96")
 	)
 	(wire
 		(pts
@@ -4741,16 +4915,6 @@
 		)
 		(uuid "24d4d650-fca7-4e06-b410-bb2d87ed52b7")
 	)
-	(label "SDA"
-		(at 273.05 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3b546805-4354-4a5c-8eb3-14192b9a310b")
-	)
 	(label "DP"
 		(at 110.49 93.98 180)
 		(effects
@@ -4760,16 +4924,6 @@
 			(justify right bottom)
 		)
 		(uuid "3b6eceb8-19e1-4adf-8858-4e165e8b3303")
-	)
-	(label "VBUS"
-		(at 138.43 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3f7afad0-c282-453e-96d9-988da69b9394")
 	)
 	(label "VSYS"
 		(at 315.087 175.641 0)
@@ -4882,6 +5036,16 @@
 		(uuid "991a9982-662f-4c44-8574-ccded0480771")
 	)
 	(label "VBUS"
+		(at 147.32 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2491186-250c-4e1d-8451-97564c34d8a3")
+	)
+	(label "VBUS"
 		(at 125.73 99.06 0)
 		(effects
 			(font
@@ -4950,16 +5114,6 @@
 			(justify left bottom)
 		)
 		(uuid "c20b485b-88e9-45ec-8c40-60ca0424f20e")
-	)
-	(label "SCL"
-		(at 273.05 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c225f81a-79bc-4ad5-b651-1c2d59f1ca9d")
 	)
 	(label "ISET"
 		(at 244.856 183.261 0)
@@ -5080,6 +5234,54 @@
 			(justify left bottom)
 		)
 		(uuid "ff2a2b6d-27bc-49e6-a7db-e8c17e1d8788")
+	)
+	(global_label "SDA"
+		(shape input)
+		(at 273.05 68.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "56eea3d7-ec4f-4eaa-8dc7-5df6443379fd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 266.4967 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SCL"
+		(shape input)
+		(at 273.05 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ce67beb3-e582-429b-8105-4aaf57a32189")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 266.5572 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5310,259 +5512,6 @@
 		)
 	)
 	(symbol
-		(lib_id "jpod:TPS63020DSJT")
-		(at 290.83 110.49 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0fa44010-62be-4bcb-8b2b-d7bddf9b1c6b")
-		(property "Reference" "U5"
-			(at 290.83 88.011 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Buck_Boost"
-			(at 290.83 90.551 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TPS63020DSJT:IC_TPS63020DSJT"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "Datasheet" ""
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "High Efficiency Single Inductor Buck-Boost Converter with 4A Switch 14-VSON -40 to 85"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "MFANUFACTURER" "Texas Instruments"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "MOUSER-PURCHASE-URL" "https://snapeda.com/shop?store=Mouser&id=296571"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "TEXAS_INSTRUMENTS-PURCHASE-URL" "https://snapeda.com/shop?store=Texas+Instruments&id=296571"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "PACKAGE" "VSON-14 Texas Instruments"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "PRICE" "None"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "STANDARD" "Manufacturer Recommendations"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "PARTREV" "I"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "MP" "TPS63020DSJT"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "DIGIKEY-PURCHASE-URL" "https://snapeda.com/shop?store=DigiKey&id=296571"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "MAXIMUM_PACKAGE_HEIGHT" "1.00mm"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "AVAILABILITY" "Good"
-			(at 290.83 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(pin "1"
-			(uuid "30df4007-933c-4fb2-8fbb-fbc88d11a7d1")
-		)
-		(pin "10"
-			(uuid "e2de63a6-e891-4a4b-b6ff-1e229bebd3eb")
-		)
-		(pin "11"
-			(uuid "c7dfd5ba-8ae9-4662-b4a3-bc78ec569ac9")
-		)
-		(pin "12"
-			(uuid "2379a3e3-6917-4e5b-907b-90e325f3fe74")
-		)
-		(pin "13"
-			(uuid "341d09b3-fd2d-4773-85b7-357ce45fce87")
-		)
-		(pin "14"
-			(uuid "a1fae475-712f-48dd-a2d4-4ceeacca099a")
-		)
-		(pin "15"
-			(uuid "0ebc6433-a29a-422e-abcf-c560a8058570")
-		)
-		(pin "2"
-			(uuid "4ad4f2f6-ac86-4717-9dd0-193c04c93874")
-		)
-		(pin "3"
-			(uuid "61e1a7f4-c779-40cf-a107-71109499045f")
-		)
-		(pin "4"
-			(uuid "4471c20f-a166-416b-a652-f2c1ddbf2796")
-		)
-		(pin "5"
-			(uuid "cdc9b6dd-19e8-4b61-b8af-40fe8b8cb66d")
-		)
-		(pin "6"
-			(uuid "aaad75f6-524b-4de8-ab31-918af5ce8ef7")
-		)
-		(pin "7"
-			(uuid "141adbc1-fc11-486c-82e9-d1e9d160421b")
-		)
-		(pin "8"
-			(uuid "bf648a45-6d54-49e2-b7e4-eeeb75418f9f")
-		)
-		(pin "9"
-			(uuid "8eb91af5-0be8-42b2-9420-62296a009240")
-		)
-		(instances
-			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
-					(reference "U5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 330.454 128.397 180)
 		(unit 1)
@@ -5653,7 +5602,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1977e116-9031-47f7-89b7-ecf2409c8ed6")
 		(property "Reference" "#PWR093"
 			(at 330.454 119.507 0)
@@ -5667,7 +5615,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 330.454 110.49 0)
+			(at 330.835 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5890,83 +5838,6 @@
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
 					(reference "S1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 341.376 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2236fe96-2ac2-4d28-9713-931ed01a0a05")
-		(property "Reference" "#PWR092"
-			(at 341.376 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 343.154 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 341.376 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 341.376 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 341.376 96.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4ed0affe-edb4-4c8e-b7f8-6d94dfb13a68")
-		)
-		(instances
-			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
-					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -6283,7 +6154,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 341.376 100.33 180)
+		(at 341.757 100.33 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6293,7 +6164,7 @@
 		(dnp no)
 		(uuid "364309a7-c7c9-4e72-afbc-a781dc880dbb")
 		(property "Reference" "C23"
-			(at 340.995 102.997 0)
+			(at 341.376 102.997 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6304,7 +6175,7 @@
 			)
 		)
 		(property "Value" "22uF"
-			(at 349.377 100.203 0)
+			(at 349.758 100.203 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6315,7 +6186,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 340.4108 96.52 0)
+			(at 340.7918 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6326,7 +6197,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 341.376 100.33 0)
+			(at 341.757 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6337,7 +6208,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 341.376 100.33 0)
+			(at 341.757 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6671,7 +6542,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 317.246 104.14 0)
+		(at 317.627 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6681,7 +6552,7 @@
 		(dnp no)
 		(uuid "5093eba2-918b-4f1a-815a-2cbf482828e5")
 		(property "Reference" "#PWR089"
-			(at 317.246 110.49 0)
+			(at 317.627 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6692,7 +6563,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 319.405 104.013 0)
+			(at 319.786 104.013 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6702,7 +6573,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 317.246 104.14 0)
+			(at 317.627 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6713,7 +6584,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.246 104.14 0)
+			(at 317.627 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6724,7 +6595,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 317.246 104.14 0)
+			(at 317.627 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6964,7 +6835,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 329.819 104.14 0)
+		(at 330.2 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6974,7 +6845,7 @@
 		(dnp no)
 		(uuid "6ba3ae1b-d032-49b9-ada5-0cfb9a3cb014")
 		(property "Reference" "#PWR090"
-			(at 329.819 110.49 0)
+			(at 330.2 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6985,7 +6856,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 331.978 104.013 0)
+			(at 332.359 104.013 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6995,7 +6866,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 329.819 104.14 0)
+			(at 330.2 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7006,7 +6877,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 329.819 104.14 0)
+			(at 330.2 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7017,7 +6888,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 329.819 104.14 0)
+			(at 330.2 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8337,6 +8208,260 @@
 		)
 	)
 	(symbol
+		(lib_name "TPS63020DSJT_1")
+		(lib_id "jpod:TPS63020DSJT")
+		(at 290.83 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "96192f73-7995-43c0-a3c2-fd52c9e59685")
+		(property "Reference" "U5"
+			(at 290.83 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Buck Boost"
+			(at 290.83 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TPS63020DSJT:IC_TPS63020DSJT"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Datasheet" ""
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "High Efficiency Single Inductor Buck-Boost Converter with 4A Switch 14-VSON -40 to 85"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MFANUFACTURER" "Texas Instruments"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MOUSER-PURCHASE-URL" "https://snapeda.com/shop?store=Mouser&id=296571"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "TEXAS_INSTRUMENTS-PURCHASE-URL" "https://snapeda.com/shop?store=Texas+Instruments&id=296571"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "PACKAGE" "VSON-14 Texas Instruments"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "PRICE" "None"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "STANDARD" "Manufacturer Recommendations"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "PARTREV" "I"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MP" "TPS63020DSJT"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "DIGIKEY-PURCHASE-URL" "https://snapeda.com/shop?store=DigiKey&id=296571"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MAXIMUM_PACKAGE_HEIGHT" "1.00mm"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "AVAILABILITY" "Good"
+			(at 290.83 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(pin "7"
+			(uuid "038e1844-85d5-4c34-9e3f-7fd4900018cd")
+		)
+		(pin "13"
+			(uuid "8d32bd27-a914-4fa0-aeb3-de713aa7e2f8")
+		)
+		(pin "14"
+			(uuid "3a729047-ac30-4116-9b9a-3a9d447197aa")
+		)
+		(pin "15"
+			(uuid "87db7fee-5396-4511-9f3a-ec24891b88b8")
+		)
+		(pin "2"
+			(uuid "e0462697-31f1-4fdd-87ff-70ce1f8eeb38")
+		)
+		(pin "10"
+			(uuid "a15f235e-3ea1-4bbc-a175-6afc6cd695ae")
+		)
+		(pin "11"
+			(uuid "305f1af7-edb2-4c0e-bbdd-ffcd307c26b5")
+		)
+		(pin "6"
+			(uuid "93c1b0de-62a9-4e71-8601-c46480fa92b9")
+		)
+		(pin "9"
+			(uuid "871ddf95-1444-4d54-a8ba-c241ac57e720")
+		)
+		(pin "8"
+			(uuid "5c4bf3d7-f44b-4555-80cd-fe6585780449")
+		)
+		(pin "5"
+			(uuid "dffa2efa-08a6-4ba0-b414-c77e858d4fc7")
+		)
+		(pin "1"
+			(uuid "795ef6f6-309e-4e62-b958-18b0e99b98d1")
+		)
+		(pin "3"
+			(uuid "596a9be3-dde4-44b7-94d1-fbbeded6b874")
+		)
+		(pin "12"
+			(uuid "ffadddb3-4ec2-4408-b43a-77e4424db886")
+		)
+		(pin "4"
+			(uuid "56e53758-a216-4bad-9b5b-a7d73b753126")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
+					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 309.626 180.721 0)
 		(unit 1)
@@ -8407,6 +8532,83 @@
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
 					(reference "#PWR079")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 224.79 169.418 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9ac6cf24-b5e2-4a78-8c93-c80659e5350c")
+		(property "Reference" "#FLG04"
+			(at 224.79 167.513 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 224.79 165.227 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 224.79 169.418 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 224.79 169.418 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 224.79 169.418 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a18f3f7a-2512-45e1-857c-21c819f9c7eb")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -8570,7 +8772,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 341.376 104.14 0)
+		(at 341.757 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8580,7 +8782,7 @@
 		(dnp no)
 		(uuid "a061f6f8-7f23-43bd-a990-ac4b5ecd2603")
 		(property "Reference" "#PWR091"
-			(at 341.376 110.49 0)
+			(at 341.757 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8591,7 +8793,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 343.535 104.013 0)
+			(at 343.916 104.013 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8601,7 +8803,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 341.376 104.14 0)
+			(at 341.757 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8612,7 +8814,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 341.376 104.14 0)
+			(at 341.757 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8623,7 +8825,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 341.376 104.14 0)
+			(at 341.757 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8715,6 +8917,82 @@
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
 					(reference "#PWR085")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 341.63 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b396dbf1-b752-427f-8760-f11f8e665d6a")
+		(property "Reference" "#PWR0111"
+			(at 341.63 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 342.011 91.313 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 341.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 341.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 341.63 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cff721a0-bdcd-4cea-bc0d-b94a6c9dbade")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
+					(reference "#PWR0111")
 					(unit 1)
 				)
 			)
@@ -9677,7 +9955,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 329.819 100.33 180)
+		(at 330.2 100.33 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9687,7 +9965,7 @@
 		(dnp no)
 		(uuid "d9ff8670-c5e4-44e7-aa53-68ebee0be022")
 		(property "Reference" "C24"
-			(at 329.438 102.997 0)
+			(at 329.819 102.997 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9698,7 +9976,7 @@
 			)
 		)
 		(property "Value" "22uF"
-			(at 337.82 100.203 0)
+			(at 338.201 100.203 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9709,7 +9987,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 328.8538 96.52 0)
+			(at 329.2348 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9720,7 +9998,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 329.819 100.33 0)
+			(at 330.2 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9731,7 +10009,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 329.819 100.33 0)
+			(at 330.2 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9928,7 +10206,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 317.246 100.33 180)
+		(at 317.627 100.33 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9938,7 +10216,7 @@
 		(dnp no)
 		(uuid "dadaff0e-8f04-4faf-ab1d-9e6e02c1074e")
 		(property "Reference" "C25"
-			(at 316.865 102.997 0)
+			(at 317.246 102.997 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9949,7 +10227,7 @@
 			)
 		)
 		(property "Value" "22uF"
-			(at 325.247 100.203 0)
+			(at 325.628 100.203 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9960,7 +10238,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 316.2808 96.52 0)
+			(at 316.6618 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9971,7 +10249,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.246 100.33 0)
+			(at 317.627 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9982,7 +10260,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 317.246 100.33 0)
+			(at 317.627 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10182,6 +10460,83 @@
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
 					(reference "C17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 142.24 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e8377e43-45c1-48dd-9063-eeb33c0906fc")
+		(property "Reference" "#FLG03"
+			(at 142.24 120.015 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 142.24 117.729 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1e5f83ed-1ed3-49b5-a498-f4587ab53e1d")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055"
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)
