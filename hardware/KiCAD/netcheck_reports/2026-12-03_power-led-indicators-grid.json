@@ -1,0 +1,71 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "Approved by the user in session review: pilot grid snap of LED indicator block",
+  "status": "PASS",
+  "checked": "2026-12-03T16:45:47-06:00",
+  "head_sha": "6177093e09ab30e17c22189a353fe0c0b567ea4e",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "3e1373a597eedbaed8d0653ffed96184229aa04f85e647f899ca9aea68bc3099",
+  "netlist_sha256_after": "3e1373a597eedbaed8d0653ffed96184229aa04f85e647f899ca9aea68bc3099",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 29,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 17
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 29,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 17
+    },
+    "total_before": 69,
+    "total_after": 69
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 217,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/jpod-v1.0/power.kicad_sch": {
+      "before_blob": "175c097354d1d1f3894d5045af31395dba00e276",
+      "after_blob": "c54c0980a67213e0c4ebdd6f29780f3974255bef",
+      "after_worktree_sha256": "6b0cd7d27da0b51d9dee2e51a9842bd520ea9023b0e5395547ed348b8aa44835"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [],
+  "batch": {
+    "slug": "power-led-indicators-grid",
+    "kind": "grid",
+    "declared_sheets": [
+      "power.kicad_sch"
+    ],
+    "start_sha": "6177093e09ab30e17c22189a353fe0c0b567ea4e",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T16:37:32-06:00"
+  }
+}

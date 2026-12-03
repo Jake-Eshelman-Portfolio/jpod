@@ -4866,7 +4866,7 @@
 		(uuid "0f6b7c81-f15c-4e0d-af97-d690eff25c88")
 	)
 	(label "PGOOD"
-		(at 369.697 165.1 0)
+		(at 369.57 165.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4886,7 +4886,7 @@
 		(uuid "1a78e7f0-f69b-4d4c-a882-836fb8fa57e9")
 	)
 	(label "CHG"
-		(at 369.824 179.578 0)
+		(at 369.57 179.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4936,7 +4936,7 @@
 		(uuid "438ebd6b-15bd-4aa0-8188-69122083c21f")
 	)
 	(label "VSYS"
-		(at 349.377 165.1 180)
+		(at 349.25 165.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4956,7 +4956,7 @@
 		(uuid "5bb3c648-9349-412c-a128-892d51a672f1")
 	)
 	(label "VSYS"
-		(at 349.504 179.578 180)
+		(at 349.25 179.07 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5670,7 +5670,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 353.314 179.578 90)
+		(at 353.06 179.07 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5680,7 +5680,7 @@
 		(dnp no)
 		(uuid "1a92a71a-5d1f-48f3-8fb6-d0f090282e56")
 		(property "Reference" "R21"
-			(at 355.346 176.911 90)
+			(at 355.092 176.403 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5691,7 +5691,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 354.838 182.626 90)
+			(at 354.584 182.118 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5702,7 +5702,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 353.314 181.356 90)
+			(at 353.06 180.848 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5713,7 +5713,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.314 179.578 0)
+			(at 353.06 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5724,7 +5724,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.314 179.578 0)
+			(at 353.06 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7560,7 +7560,7 @@
 	)
 	(symbol
 		(lib_id "jpod:APT1608SGC")
-		(at 364.617 165.1 0)
+		(at 364.49 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7571,7 +7571,7 @@
 		(fields_autoplaced yes)
 		(uuid "869eefc6-4f6d-4888-a5de-169c3772a348")
 		(property "Reference" "D2"
-			(at 363.347 156.21 0)
+			(at 363.22 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7581,7 +7581,7 @@
 			)
 		)
 		(property "Value" "APT1608SGC"
-			(at 363.347 158.75 0)
+			(at 363.22 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7591,7 +7591,7 @@
 			)
 		)
 		(property "Footprint" "APT1608SGC:LED_APT1608SGC"
-			(at 364.617 165.1 0)
+			(at 364.49 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7603,7 +7603,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 364.617 165.1 0)
+			(at 364.49 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7614,7 +7614,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 364.617 165.1 0)
+			(at 364.49 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7624,7 +7624,7 @@
 			)
 		)
 		(property "PARTREV" "V.20B"
-			(at 364.617 165.1 0)
+			(at 364.49 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7636,7 +7636,7 @@
 			)
 		)
 		(property "STANDARD" "Manufacturer Recommendations"
-			(at 364.617 165.1 0)
+			(at 364.49 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7648,7 +7648,7 @@
 			)
 		)
 		(property "MAXIMUM_PACKAGE_HEIGHT" "0.75mm"
-			(at 364.617 165.1 0)
+			(at 364.49 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7660,7 +7660,7 @@
 			)
 		)
 		(property "MANUFACTURER" "Kingbright"
-			(at 364.617 165.1 0)
+			(at 364.49 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8081,7 +8081,7 @@
 	)
 	(symbol
 		(lib_id "jpod:APT1608SYCK")
-		(at 364.744 179.578 0)
+		(at 364.49 179.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8092,7 +8092,7 @@
 		(fields_autoplaced yes)
 		(uuid "94e81252-8962-41ca-83da-2a9316a1003d")
 		(property "Reference" "D1"
-			(at 363.474 170.18 0)
+			(at 363.22 169.672 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8102,7 +8102,7 @@
 			)
 		)
 		(property "Value" "APT1608SYCK"
-			(at 363.474 172.72 0)
+			(at 363.22 172.212 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8112,7 +8112,7 @@
 			)
 		)
 		(property "Footprint" "APT1608SYCK:LED_APT1608SYCK"
-			(at 364.744 179.578 0)
+			(at 364.49 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8124,7 +8124,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 364.744 179.578 0)
+			(at 364.49 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8135,7 +8135,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 364.744 179.578 0)
+			(at 364.49 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8145,7 +8145,7 @@
 			)
 		)
 		(property "PARTREV" "V.20B"
-			(at 364.744 179.578 0)
+			(at 364.49 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8157,7 +8157,7 @@
 			)
 		)
 		(property "STANDARD" "Manufacturer Recommendations"
-			(at 364.744 179.578 0)
+			(at 364.49 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8169,7 +8169,7 @@
 			)
 		)
 		(property "MAXIMUM_PACKAGE_HEIGHT" "0.75mm"
-			(at 364.744 179.578 0)
+			(at 364.49 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8181,7 +8181,7 @@
 			)
 		)
 		(property "MANUFACTURER" "Kingbright"
-			(at 364.744 179.578 0)
+			(at 364.49 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10855,7 +10855,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 353.187 165.1 90)
+		(at 353.06 165.1 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10865,7 +10865,7 @@
 		(dnp no)
 		(uuid "fed4f0e1-5bcd-42af-b34d-66cf1d353de0")
 		(property "Reference" "R20"
-			(at 354.965 162.433 90)
+			(at 354.838 162.433 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10876,7 +10876,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 354.203 167.767 90)
+			(at 354.076 167.767 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10887,7 +10887,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 353.187 166.878 90)
+			(at 353.06 166.878 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10898,7 +10898,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.187 165.1 0)
+			(at 353.06 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10909,7 +10909,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.187 165.1 0)
+			(at 353.06 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
