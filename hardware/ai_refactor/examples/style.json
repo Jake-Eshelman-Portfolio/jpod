@@ -1,0 +1,16 @@
+{
+  "grid_mil": 50,
+  "colors": {
+    "spi": "#2040ff",
+    "i2c": "#20a0c0",
+    "i2s": "#8040c0",
+    "buttons": "#e08000",
+    "power": null
+  },
+  "classes": {
+    "spi": ["SPI_CLK", "MOSI", "MISO", "LCD_.*", "SD_CS"],
+    "i2c": ["SDA", "SCL"],
+    "i2s": ["BCLK", "WCLK", "DIN", "MCLK"],
+    "buttons": ["BTN_.*"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "sheet": "audio.kicad_sch",
+  "snap": true,
+  "orient_power": true,
+  "parts": {
+    "U3": {"at": [177.8, 101.6], "rot": 0},
+    "C7": {"near": "U2.1", "dist": 7.62}
+  },
+  "labels": {},
+  "pin_sides": {
+    "U3": {
+      "left":  ["31", "13", "14", null, "7", "5", "8"],
+      "right": [["17", "3"], "28", null, "2", "21"]
+    }
+  },
+  "net_order": []
+}

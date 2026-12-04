@@ -43,8 +43,8 @@ symbol_pins.py          regroup pins on a symbol, keep pin numbers
 router.py               orthogonal grid router + bus entries
 layout_checks.py        off-grid, overlaps, wire-through-pin, crossing count
 render.py               kicad-cli sch export pdf; the agent views the PDF page directly
+examples/               style.json + layout_plan.json starting points
 apply_plan.py           entry point: style.json + layout_plan.json -> edited sheet
-examples/               sample style.json / layout_plan.json
 tests/                  sandbox sheet(s) + unit tests, never the real project
 ```
 
@@ -88,10 +88,10 @@ or retyped. The netlist diff must PASS with default settings.
 | M3 | `edit_ops.py`: move/rotate/mirror parts (fields follow), move labels/markers, add/delete wires and junctions, wire color, snap parts | Sandbox tests: rip-up + rewire keeps connectivity; moving one part breaks it | done |
 | M4 | `render.py` + `layout_checks.py` | PDF of a sheet the agent can view + a report: off-grid items, overlaps, crossings | done (render untested: no kicad-cli here) |
 | M5 | `buses.py` | Finds signal groups + which part pins carry them | done, waiting on Jake review |
-| M6 | `symbol_pins.py`: reorder pins by side/group in the project library and the embedded copy | Regrouped symbol passes the netlist diff once wires are rerouted |  |
-| M7 | `router.py`: orthogonal routing around symbol bodies, bus + bus entries | Sandbox sheet fully rerouted, diff + ERC (errors) PASS |  |
-| M8 | `apply_plan.py`: runs style + layout plan end to end (place → regroup pins → rip up intra-sheet wires → reroute → color) | One command from plan files to edited sheet |  |
-| M9 | First real run on a small sheet (`input.kicad_sch`), agent loop documented in the `kicad-refactor` skill | Jake approves the result, diff + ERC PASS |  |
+| M6 | `symbol_pins.py`: reorder pins by side/group in the project library and the embedded copy | Regrouped symbol passes the netlist diff once wires are rerouted | done |
+| M7 | `router.py`: orthogonal routing around symbol bodies, bus + bus entries | Sandbox sheet fully rerouted, diff + ERC (errors) PASS | done (no bus drawing yet) |
+| M8 | `apply_plan.py`: runs style + layout plan end to end (place → regroup pins → rip up intra-sheet wires → reroute → color) | One command from plan files to edited sheet | done |
+| M9 | First real run on a small sheet (`input.kicad_sch`), agent loop documented in the `kicad-refactor` skill | Jake approves the result, diff + ERC PASS | next: Jake opens a rerouted sheet in KiCad |
 
 Order matters: M1 is a hard gate, and M3/M4 come before anything smart so every later
 step has editing and visual feedback.
@@ -116,9 +116,26 @@ step has editing and visual feedback.
 - ERC in checks can run errors-only (`check_refactor.py --erc-errors-only`) because some
   existing warnings are accepted.
 
+- Routing works on wired "islands", not whole nets: two +3V3 symbols on one sheet are
+  joined by name, so no wire is drawn between them, and the original split is kept.
+- Power symbols sitting on a pin are turned to point away from it (`orient_power`,
+  default on), so dense pin rows don't collide.
+- A power symbol or label on a short wire to a single pin follows that pin when it
+  moves, placed straight out from it.
+- `apply_plan.py` writes the project library only after the sheet passes its own
+  connectivity check and is saved.
+
 ## Open questions
 
 - Resolved: askiff wasn't installable here, so `sexpr.py` keeps files byte-exact by construction.
+
+## Results so far
+
+- Identity plan (snap + rip up + reroute, nothing moved) on all 7 sub-sheets of a
+  project copy: 0 unrouted, 0 off-grid, whole-project connectivity MATCHES kicad-cli.
+  MCU sheet crossings 23 -> 3. Preview copy: `hardware/invariants/preview_reroute/`.
+- Moving U3 on the audio sheet + regrouping its pins: connectivity unchanged,
+  library updated, embedded copy and library agree (sandbox test).
 
 ## Findings so far
 

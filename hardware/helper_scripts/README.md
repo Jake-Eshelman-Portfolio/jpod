@@ -16,7 +16,8 @@ C16    0.1uF    Capacitor_SMD:C_0603_1608Metric
 python ai_refactor_setup.py                 # once: checks for kicad-cli
 python generate-netlist.py --label before   # snapshot -> ../invariants/
 # ... AI makes readability/wiring changes ...
-python check_refactor.py                    # = generate --label after + dif-netlists
+python check_refactor.py                    # = generate --label after + dif-netlists + ERC
+                                            #   (--erc-errors-only ignores ERC warnings, --no-erc skips)
 python dif-netlists.py                      # newest *_before vs newest snapshot
 python dif-netlists.py --archive            # on PASS, moves snapshots to invariants/archive/
 ```
