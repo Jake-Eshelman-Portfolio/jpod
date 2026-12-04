@@ -1,0 +1,164 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "connections approved by the user in session (pin-map matched); result verified equal to the declared merges",
+  "status": "PASS",
+  "checked": "2026-12-03T19:24:17-06:00",
+  "head_sha": "63c7f23f356bcc5d8dbb2630e2c0676ae62c4401",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "3e1373a597eedbaed8d0653ffed96184229aa04f85e647f899ca9aea68bc3099",
+  "netlist_sha256_expected": "f5c148d07f6a48368808f476257f713c789549e23bd3270e4f5d71e01365e4c4",
+  "netlist_sha256_after": "f5c148d07f6a48368808f476257f713c789549e23bd3270e4f5d71e01365e4c4",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 29,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 17
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 24,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 12
+    },
+    "total_before": 69,
+    "total_after": 59
+  },
+  "audit": {
+    "total": 95,
+    "known": 95,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/audit_baseline.json": {
+      "before_blob": "26714a4fec6005c89ab6b7b3bb03a63c6b6c5a7a",
+      "after_blob": "5561629da13c6d551d79041b76e41ab357098652",
+      "after_worktree_sha256": "9755ae63b907d68051bf50374a9d401a2d472a5d5a3b7d2836d6ef9a8cb5140e"
+    },
+    "hardware/KiCAD/jpod-v1.0/input.kicad_sch": {
+      "before_blob": "29919e40e359daeeccfe2977d5b761e10d8acf76",
+      "after_blob": "a4159e87776768f1fd746b9241b89c4d7417f216",
+      "after_worktree_sha256": "375ee48acd91c30585a55191f4e629f7a32c896f9f6c86173eb130aaac941b94"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [
+    "intended circuit change: 5 declared merge(s); everything else must be unchanged",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'BTN_DOWN' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'BTN_LEFT' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'BTN_RIGHT' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'BTN_SEL' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'BTN_UP' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'BTN_DOWN'; Label 'BTN_DOWN' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'BTN_LEFT'; Label 'BTN_LEFT' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'BTN_RIGHT'; Label 'BTN_RIGHT' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'BTN_SEL'; Label 'BTN_SEL' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'BTN_UP'; Label 'BTN_UP' (x1)"
+  ],
+  "batch": {
+    "slug": "connect-buttons",
+    "kind": "circuit",
+    "declared_sheets": [
+      "input.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/audit_baseline.json"
+    ],
+    "expect": {
+      "description": "connect the five buttons on the input sheet to the ESP32 (local labels -> global)",
+      "merges": [
+        {
+          "name": "BTN_UP",
+          "why": "hardware/pinmap.md: BTN_UP -> U1.6",
+          "pins": [
+            "SW_Up2.1",
+            "U1.6"
+          ],
+          "nets_before": [
+            "/input/BTN_UP",
+            "BTN_UP"
+          ]
+        },
+        {
+          "name": "BTN_DOWN",
+          "why": "hardware/pinmap.md: BTN_DOWN -> U1.7",
+          "pins": [
+            "SW_Down2.1",
+            "U1.7"
+          ],
+          "nets_before": [
+            "/input/BTN_DOWN",
+            "BTN_DOWN"
+          ]
+        },
+        {
+          "name": "BTN_LEFT",
+          "why": "hardware/pinmap.md: BTN_LEFT -> U1.4",
+          "pins": [
+            "SW_Left2.1",
+            "U1.4"
+          ],
+          "nets_before": [
+            "/input/BTN_LEFT",
+            "BTN_LEFT"
+          ]
+        },
+        {
+          "name": "BTN_RIGHT",
+          "why": "hardware/pinmap.md: BTN_RIGHT -> U1.5",
+          "pins": [
+            "SW_Right2.1",
+            "U1.5"
+          ],
+          "nets_before": [
+            "/input/BTN_RIGHT",
+            "BTN_RIGHT"
+          ]
+        },
+        {
+          "name": "BTN_SEL",
+          "why": "hardware/pinmap.md: BTN_SEL -> U1.8",
+          "pins": [
+            "SW_Sel2.1",
+            "U1.8"
+          ],
+          "nets_before": [
+            "/input/BTN_SEL",
+            "BTN_SEL"
+          ]
+        }
+      ],
+      "no_connect_removed": []
+    },
+    "start_sha": "63c7f23f356bcc5d8dbb2630e2c0676ae62c4401",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T19:24:08-06:00"
+  }
+}

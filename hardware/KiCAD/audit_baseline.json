@@ -96,16 +96,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Global Label 'SPI_CLK'"
     },
-    "erc:isolated_pin_label:0a7e0f564109": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'BTN_SEL'"
-    },
-    "erc:isolated_pin_label:1190a02edd2e": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'BTN_RIGHT'"
-    },
     "erc:isolated_pin_label:1d8ba3968ecf": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -116,11 +106,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'FUEL'"
     },
-    "erc:isolated_pin_label:2e13ecf19553": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'BTN_LEFT'"
-    },
     "erc:isolated_pin_label:369733335e3a": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -130,11 +115,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Global Label 'BACKLIGHT'"
-    },
-    "erc:isolated_pin_label:513f010083df": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'BTN_UP'"
     },
     "erc:isolated_pin_label:56187a9944c2": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -180,11 +160,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'LCD_DC'"
-    },
-    "erc:isolated_pin_label:93fdc60d8004": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'BTN_DOWN'"
     },
     "erc:isolated_pin_label:a4ba2123bf9f": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -286,35 +261,10 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning same_local_global_label on /usb_uart/: Global Label 'VSYS'; Label 'VSYS'"
     },
-    "erc:same_local_global_label:6324847bdb24": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'BTN_SEL'; Label 'BTN_SEL'"
-    },
-    "erc:same_local_global_label:773102b4dd16": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'BTN_RIGHT'; Label 'BTN_RIGHT'"
-    },
     "erc:same_local_global_label:8efcb31b46b6": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning same_local_global_label on /mcu/: Global Label 'LCD_CS'; Label 'LCD_CS'"
-    },
-    "erc:same_local_global_label:97400dabfa29": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'BTN_LEFT'; Label 'BTN_LEFT'"
-    },
-    "erc:same_local_global_label:99534f36b14d": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'BTN_UP'; Label 'BTN_UP'"
-    },
-    "erc:same_local_global_label:9e05cf0f7b30": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'BTN_DOWN'; Label 'BTN_DOWN'"
     },
     "erc:same_local_global_label:c0b150d1a396": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -426,31 +376,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "net 'BACKLIGHT' is named by a label but has only one pin: U1.26"
     },
-    "isolated-net:BTN_DOWN": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'BTN_DOWN' is named by a label but has only one pin: U1.7"
-    },
-    "isolated-net:BTN_LEFT": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'BTN_LEFT' is named by a label but has only one pin: U1.4"
-    },
-    "isolated-net:BTN_RIGHT": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'BTN_RIGHT' is named by a label but has only one pin: U1.5"
-    },
-    "isolated-net:BTN_SEL": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'BTN_SEL' is named by a label but has only one pin: U1.8"
-    },
-    "isolated-net:BTN_UP": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'BTN_UP' is named by a label but has only one pin: U1.6"
-    },
     "isolated-net:FUEL": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -495,31 +420,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "'BACKLIGHT' exists as 2 separate nets (not connected to each other): /display/BACKLIGHT {R11.2}; BACKLIGHT {U1.26}"
-    },
-    "split-name:BTN_DOWN": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'BTN_DOWN' exists as 2 separate nets (not connected to each other): /input/BTN_DOWN {R27.1, SW_Down2.1, SW_Down2.2}; BTN_DOWN {U1.7}"
-    },
-    "split-name:BTN_LEFT": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'BTN_LEFT' exists as 2 separate nets (not connected to each other): /input/BTN_LEFT {R26.1, SW_Left2.1, SW_Left2.2}; BTN_LEFT {U1.4}"
-    },
-    "split-name:BTN_RIGHT": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'BTN_RIGHT' exists as 2 separate nets (not connected to each other): /input/BTN_RIGHT {R29.1, SW_Right2.1, SW_Right2.2}; BTN_RIGHT {U1.5}"
-    },
-    "split-name:BTN_SEL": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'BTN_SEL' exists as 2 separate nets (not connected to each other): /input/BTN_SEL {SW_Sel2.1, SW_Sel2.2}; BTN_SEL {U1.8}"
-    },
-    "split-name:BTN_UP": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'BTN_UP' exists as 2 separate nets (not connected to each other): /input/BTN_UP {R28.1, SW_Up2.1, SW_Up2.2}; BTN_UP {U1.6}"
     },
     "split-name:EN": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",

@@ -866,55 +866,125 @@
 		)
 		(uuid "f2e7ab75-5ef4-4750-ba0e-3b5e22065d6f")
 	)
-	(label "BTN_SEL"
+	(global_label "BTN_SEL"
+		(shape output)
 		(at 136.525 91.186 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "04d54147-5fe2-42a0-8cb2-d9a16f2f3255")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 136.525 91.186 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
-	(label "BTN_UP"
+	(global_label "BTN_UP"
+		(shape output)
 		(at 137.414 68.199 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "3124b082-028a-4c05-acfa-a0c5e0e7869b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.414 68.199 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
-	(label "BTN_DOWN"
+	(global_label "BTN_DOWN"
+		(shape output)
 		(at 136.398 121.666 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "340859dc-7a04-4fac-8d79-14aa3c4b328f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 136.398 121.666 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
-	(label "BTN_RIGHT"
+	(global_label "BTN_RIGHT"
+		(shape output)
 		(at 171.45 90.805 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "e00dac08-04c2-43c6-b3fb-e4992dca32e3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 171.45 90.805 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
-	(label "BTN_LEFT"
+	(global_label "BTN_LEFT"
+		(shape output)
 		(at 101.6 91.694 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "eee1b4a4-7020-49bb-81bb-2b8653dfcc2e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 101.6 91.694 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
