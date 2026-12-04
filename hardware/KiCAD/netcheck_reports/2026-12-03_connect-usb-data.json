@@ -1,0 +1,128 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "connections approved by the user in session (pin-map / datasheet matched); result verified equal to the declared merges",
+  "status": "PASS",
+  "checked": "2026-12-03T19:32:38-06:00",
+  "head_sha": "6f1ffc15ef246149cec888fbe8dde32eed842087",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "2f27b4c941711410ae06374e2081a032c5d205becece8fb53f2c3451215e5481",
+  "netlist_sha256_expected": "053e6a7e92d1a72baa5b022ca0a9df86038e049987976e3e1b391d5a0a87447e",
+  "netlist_sha256_after": "053e6a7e92d1a72baa5b022ca0a9df86038e049987976e3e1b391d5a0a87447e",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 5,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 1
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 1,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 1
+    },
+    "total_before": 29,
+    "total_after": 25
+  },
+  "audit": {
+    "total": 27,
+    "known": 27,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/audit_baseline.json": {
+      "before_blob": "8577d87ff0857ba9e4a75c39e6605dbb7feefbe9",
+      "after_blob": "af459f62fa34bc2bc9227d259150a02d2c7a8c7a",
+      "after_worktree_sha256": "7e7214388b2968f002e408cd2b49c7b8b073a45e10b7501495d2a2a4885bc21f"
+    },
+    "hardware/KiCAD/jpod-v1.0/power.kicad_sch": {
+      "before_blob": "f4606b59f136b579472096630ae39c801bd25e18",
+      "after_blob": "35e1c0b620673cc4d5b54351a7ec0a7e958c04c0",
+      "after_worktree_sha256": "848e64cc19b863a756d7fe33d2d41c7437c570e5b74e437145cb854a09b8b85b"
+    },
+    "hardware/KiCAD/jpod-v1.0/usb_uart.kicad_sch": {
+      "before_blob": "60c149cf301e72d01b6e38702f64625c081c8a83",
+      "after_blob": "ed41711e1473d13b49eabd0ee5dd28126edb9a8b",
+      "after_worktree_sha256": "ea7208fe907c9870bb2614a8c047f092bb86ff815c1cca861ef215e9879e46a0"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [
+    "intended circuit change: 2 declared merge(s); everything else must be unchanged",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'D+' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'D-' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'I/01' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'I/02' (x1)"
+  ],
+  "batch": {
+    "slug": "connect-usb-data",
+    "kind": "circuit",
+    "declared_sheets": [
+      "power.kicad_sch",
+      "usb_uart.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/audit_baseline.json"
+    ],
+    "expect": {
+      "description": "connect CP2102N USB D+/D- to the USBLC6 ESD-protected lines (USB_DP/USB_DN)",
+      "merges": [
+        {
+          "name": "USB_DP",
+          "why": "U14 pin 3 is D+; U8 I/O1 protected side (pin 6) carries D+",
+          "pins": [
+            "U14.3",
+            "U8.6"
+          ],
+          "nets_before": [
+            "/power/D+",
+            "/usb_uart/I/01"
+          ]
+        },
+        {
+          "name": "USB_DN",
+          "why": "U14 pin 4 is D-; U8 I/O2 protected side (pin 4) carries D-",
+          "pins": [
+            "U14.4",
+            "U8.4"
+          ],
+          "nets_before": [
+            "/power/D-",
+            "/usb_uart/I/02"
+          ]
+        }
+      ],
+      "no_connect_removed": []
+    },
+    "start_sha": "6f1ffc15ef246149cec888fbe8dde32eed842087",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T19:32:28-06:00"
+  }
+}

@@ -96,26 +96,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Global Label 'VSYS'"
     },
-    "erc:isolated_pin_label:65162650310e": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'I/01'"
-    },
-    "erc:isolated_pin_label:7c96072cfad2": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'D-'"
-    },
-    "erc:isolated_pin_label:c5a02e7b5fc5": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'D+'"
-    },
-    "erc:isolated_pin_label:f4bed38142a8": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'I/02'"
-    },
     "erc:lib_symbol_mismatch:9102b5e606f7": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -145,26 +125,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning same_local_global_label on /usb_uart/: Global Label 'VSYS'; Label 'VSYS'"
-    },
-    "isolated-net:/power/D+": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/power/D+' is named by a label but has only one pin: U8.6"
-    },
-    "isolated-net:/power/D-": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/power/D-' is named by a label but has only one pin: U8.4"
-    },
-    "isolated-net:/usb_uart/I/01": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/usb_uart/I/01' is named by a label but has only one pin: U14.3"
-    },
-    "isolated-net:/usb_uart/I/02": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/usb_uart/I/02' is named by a label but has only one pin: U14.4"
     },
     "isolated-net:VSYS": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",

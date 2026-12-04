@@ -2228,15 +2228,29 @@
 			)
 		)
 	)
-	(label "I{slash}01"
+	(global_label "USB_DP"
+		(shape bidirectional)
 		(at 154.94 91.44 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "4c1caf89-85ed-4bea-b99f-535d1429e9e7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 154.94 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "ESP_EN"
 		(shape output)
@@ -2262,15 +2276,29 @@
 			)
 		)
 	)
-	(label "I{slash}02"
+	(global_label "USB_DN"
+		(shape bidirectional)
 		(at 154.94 93.98 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "bd452697-7f2a-4d1c-bd77-bc38404fd94e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 154.94 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "RX"
 		(shape input)
