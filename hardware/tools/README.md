@@ -37,16 +37,26 @@ explains *what* each part does and *why*.
    - each pin's electrical type, including no-connect flags.
 
    This is hashed with SHA-256. **Same hash means same circuit.**
-3. **Compare:** explains any difference pin by pin, e.g.
-   `pin R1.1 was on /SDA {R1.1, U1.3} -> now on /SCL {...}`.
+3. **Compare:** explains any difference one line per changed net, naming every pin that left
+   it or joined it, e.g.
+   `net /SDA {R1.1, U1.3} is now /SDA {U1.3}; moved away: R1.1 (to /SCL)`.
+   Nets of more than 10 pins are shown as `+3V3 (50 pins)`; the moved pins are always named.
+
+`status` answers "what did my edit change?" with no setup: it compares the working tree's
+circuit with HEAD's (plus sheet validation and the audit ratchet) and writes nothing.
 
 Around that comparison it provides a batch workflow:
-- `snapshot` records the starting state in `hardware/KiCAD/.netcheck/` (gitignored).
-- `check` compares the current state with the snapshot. It also fails if:
+- `snapshot` records the starting state in `hardware/KiCAD/.netcheck/` (gitignored). It needs
+  a clean `hardware/KiCAD`, unless `--from-head`: then "before" is HEAD's committed project,
+  so edits already made (e.g. in KiCad) can be verified as a batch. Only the declared sheets
+  and files may have uncommitted changes.
+- `check` compares the current state with the snapshot. It refuses to run (exit `3`) when
+  HEAD is no longer the commit the snapshot was taken at: that snapshot belongs to an
+  earlier batch, and comparing against it would only produce meaningless failures. It fails if:
   - a sheet does not validate;
   - ERC gained a violation;
   - a file outside the declared sheets changed;
-  - HEAD moved or the kicad-cli version changed;
+  - the kicad-cli version changed;
   - off-grid points increased (or, for a `grid` batch, did not decrease).
 - `report` writes the audit report that gets committed to [`../KiCAD/netcheck_reports/`](../KiCAD/netcheck_reports/).
 - `snapshot --kind circuit --expect spec.json` declares an intended circuit change as a list
@@ -131,6 +141,13 @@ parse, writes atomically and prints every change. `--dry-run` writes nothing.
   wire, because a wire end touching it there would connect.
 - `remove-no-connect`: delete the no-connect flag (X) on a pin so it can be connected.
 
+**KiCad's save order.** KiCad writes a sheet's items grouped by kind (text, junction,
+no_connect, wire, label, global_label, symbol), each group sorted by UUID. New items are
+inserted at exactly that position, so opening and saving the sheet in KiCad afterwards
+changes nothing. Before this rule, KiCad's first save re-sorted every sheet we had edited,
+producing large diffs with no content. A sheet that is not in that order, or an item kind
+whose order has not been observed (buses, sheets, graphics), is refused rather than guessed.
+
 It does not decide whether an edit is right; `kicad_netcheck.py` verifies the result.
 
 > **TL;DR:** Does the text surgery for label changes exactly and loudly, so the only thing
@@ -149,7 +166,8 @@ It does not decide whether an edit is right; `kicad_netcheck.py` verifies the re
    - reordering: PASS
    - renaming a net: WARN
    - moving a pin to another net, merging nets, disconnecting a pin, changing a value or
-     footprint, deleting a part, changing a UUID: FAIL, with a specific message
+     footprint, deleting a part, changing a UUID: FAIL, with a specific message (the exact
+     per-net lines are asserted, including the summary form for large nets)
 2. **ERC tests:** the same idea with made-up ERC reports. A *new* violation fails even when
    the total count is unchanged.
 3. **Integration tests (real KiCad, copy of the real project):** each makes one text edit to
@@ -200,7 +218,12 @@ The printed CLI output is not tested; the logic underneath it is.
 3. **Label orientation:** every global label a person placed in KiCad (sheets as of commit
    `63c7f23`) must not point into its own wire/pin, and at least 20 must match the computed
    orientation exactly. A flipped convention fails on 30 labels (checked).
-4. **Real KiCad:** remove a no-connect flag and put a global label on that pin in a copy of
+4. **KiCad's save order:** every project sheet is in that order; taking *any* item out of a
+   KiCad-saved sheet and inserting it again reproduces the file byte for byte (300+ items;
+   the old "append at the end" rule fails most of them, checked); whole groups removed and
+   re-inserted in random order rebuild the file exactly; unordered sheets and unobserved
+   kinds are refused.
+5. **Real KiCad:** remove a no-connect flag and put a global label on that pin in a copy of
    the project; KiCad must put the pin on that net, and nothing else may change.
    The same with `--stub`: a junction placed on the would-be wire is refused, and the
    shortest free stub connects the pin to the label's net.
@@ -211,9 +234,13 @@ The printed CLI output is not tested; the logic underneath it is.
 Builds a throwaway git repo containing a copy of the project, the tools and the hook, with
 the hook enabled and a placeholder git identity. Every test gets a fresh clone and runs the
 real commands and real `git commit`s:
-- `snapshot` refuses uncommitted changes.
-- `check` passes when nothing changed and fails on scope violations, a moved HEAD, corrupt
-  sheets, or a grid batch that does not reduce off-grid points.
+- `snapshot` refuses uncommitted changes; with `--from-head` it accepts them only in the
+  declared files, and "before" is HEAD's circuit.
+- `check` passes when nothing changed and fails on scope violations, corrupt sheets, or a
+  grid batch that does not reduce off-grid points. A stale snapshot (HEAD moved) is an
+  error with no verdict printed.
+- `status` reports "identical to HEAD" for a cosmetic edit and names a changed value,
+  and writes no batch files.
 - `report` refuses after a failed check, or when a file changed after the check.
 - A declared circuit batch passes, reports and commits; doing a different change, or none,
   fails. `--kind circuit` and `--expect` must go together. `--files` widens the scope.
@@ -248,12 +275,20 @@ checked out with CRLF and fail under Linux/WSL. It does not need kicad-cli.
 ## Workflows
 
 ### A. A person editing in KiCad (everyday work)
-1. Edit in KiCad, save, and close the schematic.
-2. `git add` and `git commit` as usual. The hook validates the staged sheets, compares the
+1. Edit in KiCad, save, and close the schematic. KiCad saves **every** sheet of the project;
+   sheets you did not touch may change order only, which is harmless.
+2. `python hardware/tools/kicad_netcheck.py status`: does the circuit still equal HEAD's?
+   It lists each changed net with the pins that moved. A layout tidy-up must say
+   "identical to HEAD". If it does not, the drawing changed the circuit (e.g. a resistor
+   drawn in series instead of as a pull-up).
+3. `git add` and `git commit` as usual. The hook validates the staged sheets, compares the
    staged circuit with HEAD, and adds the `Netlist-SHA256:` line.
-3. If you *meant* to change the circuit, add `Intentional-Circuit-Change: <why>` to the
-   message. Without it, the commit is rejected and the hook lists the pin-level differences.
-4. Optional: run `snapshot` before and `check` after if you want the full report, including ERC.
+4. If you *meant* to change the circuit, add `Intentional-Circuit-Change: <why>` to the
+   message. Without it, the commit is rejected and the hook lists the differences.
+5. Optional, for the full report (ERC, PDFs, committed audit report):
+   `snapshot --from-head --batch <slug> --sheets <the sheets you edited>`, then `check`, `report`.
+   Do **not** run `check` without a snapshot of your own: a snapshot left by an earlier batch
+   is refused as stale.
 
 ### B. A cosmetic cleanup by an LLM (or by hand, with the paperwork)
 1. Preconditions: right branch, clean `hardware/KiCAD`, KiCad closed, hook active.

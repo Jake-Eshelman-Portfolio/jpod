@@ -8,6 +8,8 @@ Every operation here:
   * touches only the top-level blocks it targets, found by uuid or by label text;
   * requires the exact number of matches it expects (otherwise nothing is written);
   * keeps the file's line endings (CRLF stays CRLF) and writes atomically;
+  * puts new items where KiCad's own save would put them (kind group, uuid order),
+    so saving in KiCad afterwards does not reshuffle the file;
   * prints every change it makes, and with --dry-run writes nothing.
 Whether an edit kept (or intentionally changed) the circuit is NOT this tool's
 job: verify with kicad_netcheck.py.
@@ -15,7 +17,8 @@ job: verify with kicad_netcheck.py.
 Operations:
   label-to-global <sheet> --name N [--new-name M] [--shape S]
       Convert every *local* label with text N on the sheet into a global label
-      (optionally renamed to M). Position, orientation and uuid are kept.
+      (optionally renamed to M). Position and uuid are kept; the flag is turned to
+      point away from the wire/pin it sits on (kept and marked REVIEW if ambiguous).
   rename-global <sheet> --name N --new-name M
       Rename every global label with text N on the sheet.
   rename-label <sheet> --name N --new-name M
@@ -188,7 +191,7 @@ def op_label_to_global(text: str, name: str, new_name: str | None, shape: str,
     spans = [(s, e) for s, e in top_level_blocks(text, "label") if label_text(text[s:e]) == name]
     if not spans:
         raise EditError(f"no local label with text {name!r}")
-    log = []
+    log, new_blocks = [], []
     for s, e in reversed(spans):
         block = text[s:e]
         at = _field(block, "at").group(1).split()
@@ -202,11 +205,14 @@ def op_label_to_global(text: str, name: str, new_name: str | None, shape: str,
                 note = f"rotation {rot} -> {new_rot} (away from {why})"
                 rot = new_rot
         uid = re.search(r'\(uuid "([^"]+)"\)', block).group(1)
-        new = global_label_block(new_name or name, shape, x, y, rot, uid)
-        text = text[:s] + new + text[e:]
+        new_blocks.append(global_label_block(new_name or name, shape, x, y, rot, uid))
+        if text[s - 2:s] != "\n\t" or text[e:e + 1] != "\n":
+            raise EditError(f"unexpected layout around label {name!r} uuid {uid}")
+        text = text[:s - 1] + text[e + 1:]     # remove the label with its tab and newline
         log.append(f"label {name!r} at ({x}, {y}) -> global_label {new_name or name!r} ({shape}), "
                    f"{note}, uuid {uid}")
-    return text, list(reversed(log))
+    # A global label belongs in KiCad's global_label group, not where the local label was.
+    return _insert_items(text, new_blocks), list(reversed(log))
 
 
 def op_rename(text: str, kind: str, name: str, new_name: str) -> tuple[str, list[str]]:
@@ -249,14 +255,87 @@ def connection_points(sheet: si.Sheet) -> set[tuple[int, int]]:
     return pts
 
 
-def _insert_items(text: str, blocks: list[str]) -> str:
+# --------------------------------------------------------------------------- #
+# KiCad's save order. Observed on every sheet of this project right after a KiCad
+# 10.0.6 save, and re-verified by the tests against the committed sheets:
+#   header items, then the body items grouped by kind in BODY_ORDER, each group
+#   sorted by the item's own uuid (as a string), then the trailer items.
+# New items are inserted where KiCad would put them, so a later save in KiCad
+# leaves our edits where they are (no diff noise). Kinds not listed have not been
+# observed, so inserting one, or editing a sheet that contains one, is refused
+# rather than guessed.
+# --------------------------------------------------------------------------- #
+HEADER_KINDS = ("version", "generator", "generator_version", "uuid", "paper", "title_block", "lib_symbols")
+BODY_ORDER = ("text", "junction", "no_connect", "wire", "label", "global_label", "symbol")
+TRAILER_KINDS = ("sheet_instances", "embedded_fonts")
+_TOP_ITEM = re.compile(r"\n\t\((\w+)")
+_OWN_UUID = re.compile(r'\n\t\t\(uuid "([^"]+)"\)')
+
+
+def top_items(text: str) -> list[tuple[int, str, str]]:
+    """(position of the item's leading tab, kind, own uuid or '') for every top-level item."""
+    ms = list(_TOP_ITEM.finditer(text))
+    out = []
+    for i, m in enumerate(ms):
+        end = ms[i + 1].start() if i + 1 < len(ms) else len(text)
+        u = _OWN_UUID.search(text, m.end(), end)
+        out.append((m.start() + 1, m.group(1), u.group(1) if u else ""))
+    return out
+
+
+def _order_key(kind: str, uid: str):
+    if kind in HEADER_KINDS:
+        return (0, HEADER_KINDS.index(kind), "")
+    if kind in BODY_ORDER:
+        return (1, BODY_ORDER.index(kind), uid)
+    if kind in TRAILER_KINDS:
+        return (2, TRAILER_KINDS.index(kind), "")
+    return None
+
+
+def kicad_order_problems(text: str) -> list[str]:
+    """Why `text` is not in KiCad's save order (empty list: it is)."""
+    problems, prev = [], None
+    for _pos, kind, uid in top_items(text):
+        key = _order_key(kind, uid)
+        if key is None:
+            problems.append(f"({kind} ...): KiCad's save order for this kind has not been verified")
+            continue
+        if key[0] == 1 and not uid:
+            problems.append(f"({kind} ...) has no uuid of its own")
+        if prev is not None and key < prev[0]:
+            problems.append(f"({kind} {uid}) comes after ({prev[1]} {prev[2]})")
+        prev = (key, kind, uid)
+    return problems
+
+
+def insert_sorted(text: str, block: str) -> str:
+    """Insert one top-level block (written for one-tab indentation) at KiCad's position."""
+    m = re.match(r"\((\w+)", block)
+    kind = m.group(1) if m else "?"
+    if kind not in BODY_ORDER:
+        raise EditError(f"inserting ({kind} ...) is not supported: KiCad's save order for it is not verified")
+    u = _OWN_UUID.search(block)
+    if not u:
+        raise EditError(f"new ({kind} ...) block has no uuid line")
+    problems = kicad_order_problems(text)
+    if problems:
+        raise EditError("the sheet is not in KiCad's save order, so a new item has no well-defined place. "
+                        "Open and save it in KiCad once, then retry:\n  " + "\n  ".join(problems[:5]))
+    key = _order_key(kind, u.group(1))
+    for pos, k, uid in top_items(text):
+        if _order_key(k, uid) > key:
+            return text[:pos] + "\t" + block + "\n" + text[pos:]
     body = text.rstrip()
     if not body.endswith(")"):
         raise EditError("sheet does not end with ')'")
-    # Insert before the trailing (sheet_instances ...)/(embedded_fonts ...) if present, else at the end.
-    m = re.search(r"\n\t\((?:sheet_instances|embedded_fonts)\b", body)
-    cut = m.start() + 1 if m else len(body) - 1
-    return body[:cut] + "".join("\t" + b + "\n" for b in blocks) + body[cut:] + "\n"
+    return body[:-1] + "\t" + block + "\n)\n"
+
+
+def _insert_items(text: str, blocks: list[str]) -> str:
+    for b in blocks:
+        text = insert_sorted(text, b)
+    return text
 
 
 def op_add_global_at_pin(text: str, sheet: si.Sheet, ref: str, pin: str, name: str,

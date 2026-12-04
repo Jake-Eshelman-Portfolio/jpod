@@ -8,11 +8,18 @@ KiCad itself is the oracle: `kicad-cli` exports the netlist and ERC report
 before and after a batch of edits, and this script compares them canonically.
 
 Subcommands:
+  status
+      Read-only: compare the working tree's schematic with HEAD's (netlist, sheet
+      validation, audit ratchet). The quick answer to "what did my KiCad edit change?".
   snapshot --batch SLUG --sheets power.kicad_sch[,...] [--kind grid|layout|labels|annotate|other]
+           [--from-head]
       Record the "before" state (netlist, ERC, PDF, off-grid counts, HEAD SHA) in
       hardware/KiCAD/.netcheck/. Refuses to run unless hardware/KiCAD is clean in git.
+      With --from-head, "before" is HEAD's committed project instead, so edits already
+      made (e.g. in KiCad) can be verified as a batch; only declared files may be dirty.
   check
       Export the "after" state and compare against the snapshot. See exit codes below.
+      Refuses (exit 3) when HEAD is no longer the commit the snapshot was taken at.
   report --decision approved [--accept-warnings] [--note TEXT]
       Write the committed audit report (hardware/KiCAD/netcheck_reports/) for the
       last passing check, and print the commit trailers to use.
@@ -223,9 +230,60 @@ def netlist_hash(nl: dict) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
+NET_MEMBERS_SHOWN = 10   # larger nets are shown as "NAME (N pins)"; the changed pins are always named
+
+
+def _pins(nodes) -> str:
+    return ", ".join(f"{r}.{p}" for r, p in sorted(nodes))
+
+
 def _fmt_net(name: str, nodes) -> str:
-    members = ", ".join(f"{r}.{p}" for r, p in sorted(nodes))
-    return f"{name} {{{members}}}"
+    if len(nodes) > NET_MEMBERS_SHOWN:
+        return f"{name} ({len(nodes)} pins)"
+    return f"{name} {{{_pins(nodes)}}}"
+
+
+def _connectivity_changes(a: dict, pa: dict, pb: dict, sets_b: dict) -> list[str]:
+    """One line per changed *before* net: what it is now, which of its pins moved away
+    (and where to), which pins joined it (and from where).
+
+    The net "it is now" is the after-net holding most of its pins (ties: the one with
+    the same name). A before-net that was simply absorbed whole into an after-net
+    already described by an earlier line (a plain merge) gets no line of its own: that
+    line lists its pins under "joined".
+    """
+    lines: list[str] = []
+    described: set[frozenset] = set()
+    nets = sorted(a["nets"], key=lambda n: (-len(n["nodes"]), n["name"]))
+    for n in nets:
+        sa = frozenset(n["nodes"])
+        if sa in sets_b:
+            continue                                  # unchanged (a rename is reported elsewhere)
+        present = [node for node in sa if node in pb]
+        if not present:
+            continue                                  # its pins vanished: reported as removed pins/components
+        groups: dict[frozenset, list] = {}
+        for node in present:
+            groups.setdefault(pb[node][1], []).append(node)
+        main = max(groups, key=lambda fs: (len(groups[fs]), sets_b[fs] == n["name"], sorted(fs)))
+        lost = sorted(node for node in present if node not in main)
+        gained = sorted(main - sa)
+        if not lost and main in described and len(present) == len(sa):
+            continue
+        described.add(main)
+        line = f"connectivity: net {_fmt_net(n['name'], sa)} is now {_fmt_net(sets_b[main], main)}"
+        if lost:
+            by_dest: dict[str, list] = {}
+            for node in lost:
+                by_dest.setdefault(pb[node][0], []).append(node)
+            line += "; moved away: " + "; ".join(f"{_pins(v)} (to {k})" for k, v in sorted(by_dest.items()))
+        if gained:
+            by_src: dict[str, list] = {}
+            for node in gained:
+                by_src.setdefault(pa[node][0] if node in pa else "(new pin)", []).append(node)
+            line += "; joined: " + "; ".join(f"{_pins(v)} (from {k})" for k, v in sorted(by_src.items()))
+        lines.append(line)
+    return lines
 
 
 def _comp_summary(canon) -> dict:
@@ -296,19 +354,7 @@ def diff_netlists(a: dict, b: dict) -> dict:
     pa, pb = by_pin(a), by_pin(b)
     sets_a = {frozenset(n["nodes"]): n["name"] for n in a["nets"]}
     sets_b = {frozenset(n["nodes"]): n["name"] for n in b["nets"]}
-    moved = []
-    for node in sorted(set(pa) & set(pb)):
-        (na, fa), (nb, fb) = pa[node], pb[node]
-        if fa != fb:
-            moved.append(node)
-            failures.append(
-                f"connectivity: pin {node[0]}.{node[1]} was on {_fmt_net(na, fa)} "
-                f"-> now on {_fmt_net(nb, fb)}")
-    if moved:
-        for fs in sorted(set(sets_a) - set(sets_b), key=lambda s: sorted(s)):
-            info.append(f"net only in before: {_fmt_net(sets_a[fs], fs)}")
-        for fs in sorted(set(sets_b) - set(sets_a), key=lambda s: sorted(s)):
-            info.append(f"net only in after:  {_fmt_net(sets_b[fs], fs)}")
+    failures += _connectivity_changes(a, pa, pb, sets_b)
 
     # ---- net names (same pin set, different name) ----
     for fs in sorted(set(sets_a) & set(sets_b), key=lambda s: sorted(s)):
@@ -371,6 +417,16 @@ def git(*args: str, cwd: Path = REPO, binary: bool = False, check: bool = True):
         err = r.stderr if not binary else r.stderr.decode(errors="replace")
         raise ToolError(f"git {' '.join(args)} failed: {err.strip()}")
     return r
+
+
+def extract_head_project(dest: Path) -> Path:
+    """Write HEAD's committed project directory under `dest`; return that project dir."""
+    z = git("archive", "--format=zip", "HEAD", "--", PROJECT_DIR_REL, binary=True)
+    zipfile.ZipFile(io.BytesIO(z.stdout)).extractall(dest)
+    proj = dest / PROJECT_DIR_REL
+    if not (proj / ROOT_SHEET_NAME).is_file():
+        raise ToolError(f"HEAD has no {PROJECT_DIR_REL}/{ROOT_SHEET_NAME}")
+    return proj
 
 
 def git_dirty_paths(pathspec: str) -> list[str]:
@@ -544,17 +600,28 @@ def cmd_snapshot(a) -> int:
         if not f.startswith(KICAD_DIR_REL + "/") or ".." in f.split("/"):
             raise ToolError(f"--files entries must be repo-relative paths under {KICAD_DIR_REL}/: {f!r}")
     dirty = git_dirty_paths(KICAD_DIR_REL)
-    if dirty:
-        raise ToolError("hardware/KiCAD has uncommitted changes; commit or restore them first:\n  "
-                        + "\n  ".join(dirty))
+    if a.from_head:
+        proj_rel = PROJECT_DIR_REL.rstrip("/") + "/"
+        allowed = {proj_rel + s for s in declared} | set(declared_files)
+        outside = [p for p in dirty if p not in allowed]
+        if outside:
+            raise ToolError("--from-head: these files have uncommitted changes but are not declared "
+                            "(--sheets/--files); declare them or restore them first:\n  " + "\n  ".join(outside))
+    elif dirty:
+        raise ToolError("hardware/KiCAD has uncommitted changes; commit or restore them first "
+                        "(or, if they are the edits to verify, use --from-head):\n  " + "\n  ".join(dirty))
     cli = find_kicad_cli()
     version = kicad_version(cli)
     work.mkdir(parents=True, exist_ok=True)
     for old in work.iterdir():
         if old.is_file():
             old.unlink()
-    st = _export_state(cli, root, work, "before")
-    invalid = validate_sheets(cli, proj, st["sheets"])
+    with tempfile.TemporaryDirectory(prefix="netcheck-head-") as t:
+        # "before" is the clean worktree, or with --from-head HEAD's committed files.
+        src = extract_head_project(Path(t)) if a.from_head else proj
+        st = _export_state(cli, src / ROOT_SHEET_NAME, work, "before")
+        invalid = validate_sheets(cli, src, st["sheets"])
+        offgrid = offgrid_counts(src, st["sheets"])
     if invalid:
         raise ToolError("the starting schematic does not validate:\n  " + "\n  ".join(invalid))
     for s in declared:
@@ -579,11 +646,16 @@ def cmd_snapshot(a) -> int:
         "netlist_sha256": netlist_hash(st["netlist"]),
         "erc_by_type": dict(sorted(st["erc"]["by_type"].items())),
         "erc_total": st["erc"]["total"],
-        "offgrid": offgrid_counts(proj, st["sheets"]),
+        "offgrid": offgrid,
+        "from_head": bool(a.from_head),
+        "edits_before_snapshot": dirty if a.from_head else [],
         "created": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
     }
     (work / "batch.json").write_text(json.dumps(batch, indent=2), encoding="utf-8")
     print(f"snapshot '{a.batch}' ({a.kind}) at {head_sha[:12]} on {branch}")
+    if a.from_head:
+        print(f"  before = HEAD's committed project; edits already in the worktree: "
+              f"{', '.join(dirty) if dirty else '(none)'}")
     print(f"  kicad-cli {version}: {cli}")
     print(f"  netlist sha256 {batch['netlist_sha256']}")
     print(f"  ERC violations {batch['erc_total']}")
@@ -631,14 +703,21 @@ def run_check(with_pdf: bool = True) -> dict:
     warnings: list[str] = []
     info: list[str] = []
 
+    head_sha = git("rev-parse", "HEAD").stdout.strip()
+    if head_sha != batch["start_sha"]:
+        # Not a verdict on the edit: the snapshot belongs to an earlier batch (or HEAD was
+        # moved mid-batch), so comparing against it would report meaningless differences.
+        raise ToolError(
+            f"stale snapshot: batch '{batch['slug']}' was snapshotted at {batch['start_sha'][:12]}, "
+            f"but HEAD is now {head_sha[:12]}. Its 'before' is not the state your edit started from.\n"
+            f"  To see what changed against HEAD:  kicad_netcheck.py status\n"
+            f"  To verify edits as a batch:        kicad_netcheck.py snapshot --batch <slug> --sheets <...> "
+            f"[--from-head if the edits are already made]")
+
     cli = find_kicad_cli()
     version = kicad_version(cli)
     if version != batch["kicad_cli_version"]:
         failures.append(f"kicad-cli version changed since snapshot: {batch['kicad_cli_version']} -> {version}")
-
-    head_sha = git("rev-parse", "HEAD").stdout.strip()
-    if head_sha != batch["start_sha"]:
-        failures.append(f"HEAD moved since snapshot: {batch['start_sha'][:12]} -> {head_sha[:12]}")
 
     proj_rel = PROJECT_DIR_REL.rstrip("/") + "/"
     allowed = {proj_rel + s for s in batch["declared_sheets"]} | set(batch.get("declared_files", []))
@@ -916,6 +995,59 @@ def cmd_diff(a) -> int:
     return d["status"]
 
 
+def cmd_status(a) -> int:
+    """Working tree vs HEAD, read-only: no snapshot needed, nothing written to the repo."""
+    proj, root, _work = project_paths()
+    cli = find_kicad_cli()
+    head_sha = git("rev-parse", "HEAD").stdout.strip()
+    changed = git_dirty_paths(KICAD_DIR_REL)
+    audit_failures: list[str] = []
+    info: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="netcheck-status-") as t:
+        tmp = Path(t)
+        head_proj = extract_head_project(tmp / "head")
+        export_netlist(cli, head_proj / ROOT_SHEET_NAME, tmp / "head.xml")
+        export_netlist(cli, root, tmp / "work.xml")
+        export_erc(cli, root, tmp / "erc.json")
+        head_nl, work_nl = load_netlist(tmp / "head.xml"), load_netlist(tmp / "work.xml")
+        invalid = validate_sheets(cli, proj, hierarchy_sheet_files(work_nl))
+        _run_audit(work_nl, tmp / "erc.json", audit_failures, info)
+    d = diff_netlists(head_nl, work_nl)
+
+    print(f"netcheck status: working tree vs HEAD {head_sha[:12]}")
+    for p in changed:
+        print(f"  changed {p}")
+    if not changed:
+        print("  (no uncommitted changes under hardware/KiCAD)")
+    print(f"  netlist sha256 HEAD     {d['hash_a']}")
+    print(f"                 worktree {d['hash_b']}")
+    for v in invalid:
+        print(f"  INVALID  {v}")
+    for f in d["failures"]:
+        print(f"  CIRCUIT  {f}")
+    for w in d["warnings"]:
+        print(f"  WARN     {w}")
+    for f in audit_failures:
+        print(f"  AUDIT    {f}")
+    for i in info:
+        print(f"  info     {i}")
+
+    circuit = d["status"] == FAIL
+    if invalid:
+        print("=> a sheet does not validate: fix it before anything else.")
+    if circuit:
+        print("=> the circuit differs from HEAD (CIRCUIT lines). If every change is intended, commit with\n"
+              "   an `Intentional-Circuit-Change: <why>` trailer; otherwise fix the schematic.")
+    else:
+        print("=> the circuit is identical to HEAD (only layout, text or net names differ).")
+    if audit_failures:
+        print("=> the audit baseline does not match (AUDIT lines): `sch_audit.py prune` for fixed findings;\n"
+              "   new findings need a fix or an explicit `sch_audit.py accept --reason ...`.")
+    if invalid or circuit or audit_failures:
+        return FAIL
+    return WARN if d["warnings"] else PASS
+
+
 def cmd_hash(a) -> int:
     holder: list = []
     with tempfile.TemporaryDirectory() as t:
@@ -1052,7 +1184,12 @@ def main(argv=None) -> int:
     p.add_argument("--files", default="", help="comma-separated extra repo-relative files under hardware/KiCAD "
                                                "this batch may change (e.g. the audit baseline, .kicad_pro)")
     p.add_argument("--expect", help="JSON spec of the intended merges (required for --kind circuit)")
+    p.add_argument("--from-head", action="store_true",
+                   help="take 'before' from HEAD's committed files, so edits already in the worktree "
+                        "(only the declared sheets/files) can be verified as this batch")
     p.set_defaults(fn=cmd_snapshot)
+    p = sub.add_parser("status", help="compare the working tree's schematic with HEAD (read-only)")
+    p.set_defaults(fn=cmd_status)
     p = sub.add_parser("check")
     p.add_argument("--json", action="store_true")
     p.add_argument("--no-pdf", action="store_true", help="skip the PDF export (faster repair iterations)")

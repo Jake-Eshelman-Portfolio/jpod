@@ -85,8 +85,16 @@ class UnitTests(unittest.TestCase):
         self.assertIn("(justify right)", sda[1])
         self.assertIn("(shape bidirectional)", sda[1])
         si.parse_sexpr(new)
-        # everything else is byte-identical
-        self.assertIn(SHEET[SHEET.index("\t(label \"I{slash}01\""):], new)
+        # every other block is byte-identical, and the result is in KiCad's save order
+        # (the new global labels sit in the global_label group, sorted by uuid)
+        for kind in ("label", "global_label"):
+            for s, e in se.top_level_blocks(SHEET, kind):
+                if '"SDA"' not in SHEET[s:e]:
+                    self.assertIn("\t" + SHEET[s:e] + "\n", new)
+        self.assertEqual(se.kicad_order_problems(new), [])
+        self.assertEqual([k for _p, k, _u in se.top_items(new)],
+                         ["version", "generator", "label", "global_label", "global_label", "global_label",
+                          "sheet_instances"])
 
     def test_label_to_global_with_rename(self):
         new, _ = se.op_label_to_global(SHEET, "I{slash}01", "USB_DP", "bidirectional")
@@ -123,6 +131,20 @@ class UnitTests(unittest.TestCase):
             self.assertEqual(p.read_bytes(), raw, "a refused write must leave the file untouched")
             self.assertEqual(sorted(x.name for x in Path(t).iterdir()), ["x.kicad_sch"], "no temp files left")
 
+    def test_insert_refuses_unverified_kind_and_unordered_sheet(self):
+        bus = '(bus\n\t\t(pts\n\t\t\t(xy 0 0) (xy 2.54 0)\n\t\t)\n\t\t(uuid "99999999-9999-9999-9999-999999999999")\n\t)'
+        with self.assertRaises(se.EditError) as cm:
+            se.insert_sorted(SHEET, bus)
+        self.assertIn("not verified", str(cm.exception))
+        # swap the first two labels: no longer uuid-sorted, so there is no well-defined place
+        blocks = se.top_level_blocks(SHEET, "label")
+        (s1, e1), (s2, e2) = blocks[0], blocks[1]
+        swapped = SHEET[:s1] + SHEET[s2:e2] + SHEET[e1:s2] + SHEET[s1:e1] + SHEET[e2:]
+        self.assertNotEqual(se.kicad_order_problems(swapped), [])
+        with self.assertRaises(se.EditError) as cm:
+            se.op_label_to_global(swapped, "I{slash}01", None, "passive")
+        self.assertIn("not in KiCad's save order", str(cm.exception))
+
     def test_cli_dry_run_writes_nothing_and_accepts_slash(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t) / "x.kicad_sch"
@@ -136,6 +158,63 @@ class UnitTests(unittest.TestCase):
                                 "--name", "NOPE", "--new-name", "X"], capture_output=True, text=True)
             self.assertEqual(r.returncode, 3)
             self.assertIn("nothing written", r.stderr)
+
+
+class KiCadOrderTests(unittest.TestCase):
+    """The insertion rule is checked against files KiCad itself wrote: taking any item
+    out of a KiCad-saved sheet and inserting it again must reproduce the file exactly."""
+
+    SUB_SHEETS = sorted(p for p in PROJECT.glob("*.kicad_sch") if p.name != nc.ROOT_SHEET_NAME)
+
+    @staticmethod
+    def body_items(text: str):
+        """(item text with its tab and newline, block text) for each body item."""
+        items = se.top_items(text)
+        out = []
+        for pos, kind, _uid in items:
+            if kind in se.BODY_ORDER:
+                end = se.balanced_end(text, pos + 1)
+                assert text[end] == "\n"
+                out.append((pos, end + 1, text[pos + 1:end]))
+        return out
+
+    def test_project_sheets_are_in_kicad_order(self):
+        self.assertGreaterEqual(len(self.SUB_SHEETS), 7)
+        for p in self.SUB_SHEETS:
+            text, _ = se.read_sheet(p)
+            self.assertEqual(se.kicad_order_problems(text), [], p.name)
+
+    def test_reinserting_any_item_reproduces_the_kicad_file(self):
+        naive_differs = 0
+        n = 0
+        for p in self.SUB_SHEETS:
+            text, _ = se.read_sheet(p)
+            for start, end, block in self.body_items(text):
+                without = text[:start] + text[end:]
+                self.assertEqual(se.insert_sorted(without, block), text, f"{p.name}: {block[:60]!r}")
+                n += 1
+                # the old rule (append before the end) would not reproduce most of them
+                naive = without.rstrip()[:-1] + "\t" + block + "\n)\n"
+                naive_differs += naive != text
+        self.assertGreater(n, 300)
+        self.assertGreater(naive_differs, n // 2, "test has no teeth: appending would also pass")
+
+    def test_rebuilding_whole_groups_in_any_order_reproduces_the_file(self):
+        import random
+        rng = random.Random(1234)
+        text, _ = se.read_sheet(PROJECT / "power.kicad_sch")
+        for kind in ("label", "wire", "junction", "global_label"):
+            items = [it for it in self.body_items(text) if it[2].startswith(f"({kind}")]
+            self.assertGreater(len(items), 3, kind)
+            stripped = text
+            for start, end, _b in reversed(items):        # remove the whole group
+                stripped = stripped[:start] + stripped[end:]
+            blocks = [b for _s, _e, b in items]
+            rng.shuffle(blocks)
+            rebuilt = stripped
+            for b in blocks:                              # first insert lands with no group present
+                rebuilt = se.insert_sorted(rebuilt, b)
+            self.assertEqual(rebuilt, text, kind)
 
 
 class PinDirectionTests(unittest.TestCase):
@@ -235,6 +314,7 @@ class IntegrationTests(unittest.TestCase):
             sheet = si.load_sheet(sheet_path)
             text, _ = se.read_sheet(sheet_path)
             text, log = se.op_add_global_at_pin(text, sheet, ref, pin, "EDIT_TEST", "passive")
+            self.assertEqual(se.kicad_order_problems(text), [], "the new label must sit where KiCad puts it")
             se.write_sheet(sheet_path, text, crlf)
             # the new label sits exactly on the pin end
             sheet = si.load_sheet(sheet_path)

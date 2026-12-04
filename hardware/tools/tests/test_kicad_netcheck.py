@@ -114,19 +114,38 @@ class UnitDiffTests(unittest.TestCase):
                 ("/SCL", [("R1", "1", "passive"), ("R2", "1", "passive"), ("U1", "4", "bidirectional")]),
                 *NETS[2:]]
         d = self.diff(mk_xml(), mk_xml(nets=nets))
-        self.assertFailMentions(d, "connectivity: pin R1.1 was on /SDA {R1.1, U1.3}",
-                                "now on /SCL {R1.1, R2.1, U1.4}")
+        # one line per changed net, each naming the moved pin and where it went / came from
+        self.assertEqual([f for f in d["failures"] if f.startswith("connectivity:")], [
+            "connectivity: net /SCL {R2.1, U1.4} is now /SCL {R1.1, R2.1, U1.4}; joined: R1.1 (from /SDA)",
+            "connectivity: net /SDA {R1.1, U1.3} is now /SDA {U1.3}; moved away: R1.1 (to /SCL)",
+        ])
 
     def test_nets_merged(self):
         merged = [("/SDA", NETS[0][1] + NETS[1][1]), *NETS[2:]]
         d = self.diff(mk_xml(), mk_xml(nets=merged))
-        self.assertFailMentions(d, "pin R2.1", "pin U1.4")
+        # a plain merge is one line: the absorbed net is listed under "joined"
+        self.assertEqual([f for f in d["failures"] if f.startswith("connectivity:")], [
+            "connectivity: net /SCL {R2.1, U1.4} is now /SDA {R1.1, R2.1, U1.3, U1.4}; "
+            "joined: R1.1, U1.3 (from /SDA)",
+        ])
 
     def test_pin_disconnected(self):
         nets = [("/SDA", [("U1", "3", "bidirectional")]), ("unconnected-(R1-Pad1)", [("R1", "1", "passive")]),
                 *NETS[1:]]
         d = self.diff(mk_xml(), mk_xml(nets=nets))
-        self.assertFailMentions(d, "pin R1.1 was on /SDA", "now on unconnected-(R1-Pad1) {R1.1}")
+        self.assertFailMentions(d, "connectivity: net /SDA {R1.1, U1.3} is now /SDA {U1.3}; "
+                                   "moved away: R1.1 (to unconnected-(R1-Pad1))")
+
+    def test_large_net_is_summarised_but_moved_pins_are_named(self):
+        big = [("C1", "1", "passive")] + [(f"C{i}", "1", "passive") for i in range(10, 22)]
+        comps = {**COMPS, **{f"C{i}": dict(value="1u", footprint="C", tstamp=f"c{i}") for i in range(10, 22)}}
+        a = [n for n in NETS if n[0] != "+3V3"] + [("+3V3", NETS[2][1] + big[1:])]
+        b = [n for n in NETS if n[0] != "+3V3"] + [("+3V3", [x for x in a[-1][1] if x[0] != "C15"]),
+                                                    ("Net-(C15-Pad1)", [("C15", "1", "passive")])]
+        d = self.diff(mk_xml(comps, a), mk_xml(comps, b))
+        self.assertFailMentions(d, "connectivity: net +3V3 (16 pins) is now +3V3 (15 pins); "
+                                   "moved away: C15.1 (to Net-(C15-Pad1))")
+        self.assertEqual(len(d["failures"]), 1, d["failures"])
 
     def test_value_changed(self):
         comps = {**COMPS, "C1": {**COMPS["C1"], "value": "1uF"}}
@@ -226,6 +245,14 @@ class IntegrationTests(unittest.TestCase):
         for n in needles:
             self.assertIn(n, text, text)
 
+    def assertConnectivityLineNames(self, d, *needles):
+        """FAIL, and one single connectivity line mentions every needle (as a whole token)."""
+        self.assertFail(d)
+        pats = [re.compile(r"(?<![\w.])" + re.escape(n) + r"(?![\w])") for n in needles]
+        lines = [f for f in d["failures"] if f.startswith("connectivity: ")]
+        self.assertTrue(any(all(p.search(f) for p in pats) for f in lines),
+                        f"no connectivity line names all of {needles}:\n" + "\n".join(lines))
+
     def power_nets(self) -> dict[str, list]:
         return {n["name"]: n["nodes"] for n in self.baseline["nets"]}
 
@@ -302,7 +329,7 @@ class IntegrationTests(unittest.TestCase):
         w, end, other, new_end, (ref, pin) = choice
         pts = (new_end, other) if end == w.points[0] else (other, new_end)
         d, _ = self.mutate(set_wire_points(self.text, w.uuid, *pts))
-        self.assertFail(d, f"connectivity: pin {ref}.{pin} was on")
+        self.assertConnectivityLineNames(d, f"{ref}.{pin}")
 
     def test_fail_label_renamed_to_another_net(self):
         nets = self.power_nets()
@@ -314,7 +341,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertGreaterEqual(n, 1)
         d, _ = self.mutate(self.text.replace(f'(label "{a}"\n', f'(label "{b}"\n'))
         moved = nets[f"/power/{a}"][0]
-        self.assertFail(d, f"connectivity: pin {moved[0]}.{moved[1]} was on /power/{a}")
+        self.assertConnectivityLineNames(d, f"/power/{a}", f"{moved[0]}.{moved[1]}")
 
     def test_fail_capacitor_value_changed(self):
         ref = self.power_refs("C")[0]
@@ -423,7 +450,11 @@ class IntegrationTests(unittest.TestCase):
         self.assertIsNotNone(cand)
         s, delta, _ = cand
         d, _ = self.mutate(self._apply_symbol_move(self.text, s, delta))
-        self.assertFail(d, f"connectivity: pin {s.ref}.")
+        self.assertFail(d)
+        # the symbol's pins are reported as having moved away from their nets
+        pat = re.compile(r"moved away: [^;]*(?<![\w.])" + re.escape(s.ref) + r"\.\w+")
+        self.assertTrue(any(pat.search(f) for f in d["failures"] if f.startswith("connectivity: ")),
+                        "\n".join(d["failures"]))
 
 
 if __name__ == "__main__":

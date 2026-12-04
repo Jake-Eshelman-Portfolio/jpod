@@ -203,13 +203,57 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(r.returncode, nc.ERROR)
         self.assertIn("changed after the last check", r.stderr)
 
-    def test_check_fails_if_head_moved(self):
+    def test_check_refuses_stale_snapshot(self):
+        # A snapshot left over from an earlier batch must not be used as "before":
+        # check stops with an error (exit 3) instead of reporting meaningless FAILs.
         self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch")
         self.write("notes.txt", "edited\n")
         git(self.repo, "commit", "-q", "-am", "unrelated", env=self.env)
+        self.add_note()
         r = self.netcheck("check", "--no-pdf")
-        self.assertEqual(r.returncode, nc.FAIL)
-        self.assertIn("HEAD moved since snapshot", r.stdout)
+        self.assertEqual(r.returncode, nc.ERROR, r.stdout + r.stderr)
+        self.assertIn("stale snapshot", r.stderr)
+        self.assertEqual(r.stdout, "", "no verdict may be printed for a stale snapshot")
+
+    # -- edits made before the snapshot (e.g. in KiCad) --
+    def test_from_head_verifies_edits_already_in_the_worktree(self):
+        self.add_note()                                   # cosmetic edit, made before any snapshot
+        r = self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch", "--from-head")
+        self.assertEqual(r.returncode, nc.PASS, r.stdout + r.stderr)
+        self.assertIn("edits already in the worktree: " + POWER_REL, r.stdout)
+        batch = json.loads((self.repo / nc.WORK_DIR_REL / "batch.json").read_text(encoding="utf-8"))
+        self.assertTrue(batch["from_head"])
+        self.assertEqual(batch["netlist_sha256"], self.project_hash, "before must be HEAD's circuit")
+        r = self.netcheck("check", "--no-pdf")
+        self.assertEqual(r.returncode, nc.PASS, r.stdout + r.stderr)
+        self.assertIn(f"changed {POWER_REL}", r.stdout)
+        ref = self.change_cap()                           # now a real circuit change on top
+        r = self.netcheck("check", "--no-pdf")
+        self.assertEqual(r.returncode, nc.FAIL, r.stdout)
+        self.assertIn(f"component {ref} changed value", r.stdout)
+
+    def test_from_head_refuses_undeclared_edits(self):
+        self.add_note(rel=INPUT_REL)
+        r = self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch", "--from-head")
+        self.assertEqual(r.returncode, nc.ERROR, r.stdout + r.stderr)
+        self.assertIn("not declared", r.stderr)
+        self.assertIn(INPUT_REL, r.stderr)
+
+    def test_status_compares_worktree_with_head(self):
+        r = self.netcheck("status")
+        self.assertEqual(r.returncode, nc.PASS, r.stdout + r.stderr)
+        self.assertIn("no uncommitted changes", r.stdout)
+        self.add_note()
+        r = self.netcheck("status")
+        self.assertEqual(r.returncode, nc.PASS, r.stdout + r.stderr)
+        self.assertIn(f"changed {POWER_REL}", r.stdout)
+        self.assertIn("the circuit is identical to HEAD", r.stdout)
+        ref = self.change_cap()
+        r = self.netcheck("status")
+        self.assertEqual(r.returncode, nc.FAIL, r.stdout + r.stderr)
+        self.assertIn(f"CIRCUIT  component {ref} changed value", r.stdout)
+        self.assertIn("the circuit differs from HEAD", r.stdout)
+        self.assertFalse((self.repo / nc.WORK_DIR_REL).exists(), "status must not write batch files")
 
     def test_check_fails_on_corrupt_sheet(self):
         self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch")

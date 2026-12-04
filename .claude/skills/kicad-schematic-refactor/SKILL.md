@@ -27,6 +27,13 @@ storage, input). What each tool does and why: `hardware/tools/README.md`.
 | Test suite | `python -m unittest discover -s hardware/tools/tests` | `OK`, 0 skipped (run once per session, ~3 min) |
 | Eeschema closed | ask the user | the user confirms the sheet is not open in KiCad (Eeschema does not reload external edits and would overwrite them on save) |
 
+If the KiCad tree is not clean because the user edited in KiCad, do not snapshot over it and
+do not run `check` against an old snapshot (it is refused as stale). Run
+`python hardware/tools/kicad_netcheck.py status`, report what it says (circuit identical to
+HEAD or not, net by net), and agree with the user what to do. To verify, finish or fix those
+edits as a batch, use `snapshot --from-head` with the edited sheets declared: "before" is
+then HEAD's committed circuit.
+
 If kicad-cli is not found, the fix is PATH (it must contain the KiCad **bin directory**,
 e.g. `C:\Program Files\KiCad\10.0\bin`) or `KICAD_CLI=<full path to kicad-cli>`.
 Never guess an install path silently.
@@ -62,6 +69,11 @@ Hard rules:
 - Coordinates: millimetres, at most 4 decimals, no trailing zeros (`255.27`, not `255.2700`).
 - Keep each item's original text layout (tabs/newlines); change only the numbers you mean to change.
 - Do not delete or merge nets; do not add or remove no-connect flags (they are part of the hash).
+- New top-level items go where KiCad would save them: grouped by kind (text, junction,
+  no_connect, wire, label, global_label, symbol), sorted by uuid within the group.
+  `sch_edit.py` does this (`insert_sorted`); after any hand edit,
+  `sch_edit.kicad_order_problems(text)` must be empty. Otherwise KiCad's next save
+  reshuffles the file and buries the real change in noise.
 
 Moving a symbol (also how grid snapping works):
 1. `pins <sheet> <REF> --attached` and note the offset `dx, dy` (for grid batches: the printed snap offset).
@@ -86,7 +98,8 @@ python hardware/tools/kicad_netcheck.py check
 ```
 - Exit 0 PASS: continue.
 - Exit 2 WARN (user-named net renamed): continue, but the user must accept each warning explicitly.
-- Exit 1 FAIL: read the per-pin report (`pin X.n was on {...} -> now on {...}`), repair, and
+- Exit 1 FAIL: read the per-net report (`net N {...} is now M {...}; moved away: X.n (to K);
+  joined: Y.m (from L)`), repair, and
   re-check. At most **3** repair attempts. Then revert (step 6, rejected path) and report
   what failed and why.
 - Exit 3 ERROR: the check could not run. Fix the cause (tool, state). Never treat it as a pass.
