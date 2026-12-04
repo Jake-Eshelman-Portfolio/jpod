@@ -1,0 +1,120 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "connections approved by the user in session (pin-map / datasheet matched); result verified equal to the declared merges",
+  "status": "PASS",
+  "checked": "2026-12-03T19:27:14-06:00",
+  "head_sha": "85a78779cb38b5fd5f93aacdf62f9b35e00c974a",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "f5c148d07f6a48368808f476257f713c789549e23bd3270e4f5d71e01365e4c4",
+  "netlist_sha256_expected": "49b14942ff663b32fd47b372f5b7d9e53b405b7bfc5d716d1b7d06f909957b72",
+  "netlist_sha256_after": "49b14942ff663b32fd47b372f5b7d9e53b405b7bfc5d716d1b7d06f909957b72",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 24,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 12
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 24,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 10
+    },
+    "total_before": 59,
+    "total_after": 57
+  },
+  "audit": {
+    "total": 91,
+    "known": 91,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/audit_baseline.json": {
+      "before_blob": "5561629da13c6d551d79041b76e41ab357098652",
+      "after_blob": "92f81b4f3632522a601f5ded510940850071064f",
+      "after_worktree_sha256": "f838ba83dbb9e8eb3484856a0b81ca0b2250dbde627aa7af904e6b11d53144ac"
+    },
+    "hardware/KiCAD/jpod-v1.0/audio.kicad_sch": {
+      "before_blob": "26802bb1e6cc6d264a91fd2feea68c47d9e5a829",
+      "after_blob": "c55c302b5a5e0339e2972c6517623a7efc5a1851",
+      "after_worktree_sha256": "fb45ff1c8a0ec194e50f38ba2ca42e552dc713682e9c8e0c539730f5d84ac38e"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [
+    "intended circuit change: 2 declared merge(s); everything else must be unchanged",
+    "ERC resolved warning 'same_local_global_label' on /power/: Global Label 'SCL'; Label 'SCL' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /power/: Global Label 'SDA'; Label 'SDA' (x1)"
+  ],
+  "batch": {
+    "slug": "connect-codec-i2c",
+    "kind": "circuit",
+    "declared_sheets": [
+      "audio.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/audit_baseline.json"
+    ],
+    "expect": {
+      "description": "connect the audio codec I2C (SCL/SDA) to the shared ESP32 I2C bus",
+      "merges": [
+        {
+          "name": "SCL",
+          "why": "hardware/pinmap.md: I2C SCL shared by codec and fuel gauge",
+          "pins": [
+            "U3.10",
+            "U1.36"
+          ],
+          "nets_before": [
+            "/audio/SCL",
+            "SCL"
+          ]
+        },
+        {
+          "name": "SDA",
+          "why": "hardware/pinmap.md: I2C SDA shared by codec and fuel gauge",
+          "pins": [
+            "U3.9",
+            "U1.33"
+          ],
+          "nets_before": [
+            "/audio/SDA",
+            "SDA"
+          ]
+        }
+      ],
+      "no_connect_removed": []
+    },
+    "start_sha": "85a78779cb38b5fd5f93aacdf62f9b35e00c974a",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T19:27:05-06:00"
+  }
+}

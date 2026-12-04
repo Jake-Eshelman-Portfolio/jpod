@@ -2434,35 +2434,77 @@
 		)
 		(uuid "2b2d2402-fd34-479a-ad4e-ea6b0df50e34")
 	)
-	(label "SDA"
-		(at 143.129 113.03 0)
+	(global_label "SDA"
+		(shape bidirectional)
+		(at 143.129 113.03 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 		(uuid "4373a824-5eb3-4450-8aac-dddedf20313b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 143.129 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
-	(label "SCL"
-		(at 139.827 92.71 0)
+	(global_label "SCL"
+		(shape bidirectional)
+		(at 139.827 92.71 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 		(uuid "5a78d921-3e87-4462-8da8-2464c1ab9d61")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 139.827 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
-	(label "SDA"
-		(at 107.95 97.663 0)
+	(global_label "SDA"
+		(shape bidirectional)
+		(at 107.95 97.663 270)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 		(uuid "9cc09e98-e00a-48ff-bd40-c5045154c8b6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 107.95 97.663 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(label "HPL"
 		(at 112.268 130.429 0)
@@ -2474,15 +2516,29 @@
 		)
 		(uuid "cd61d1dd-1383-4910-a379-d6b5558036c3")
 	)
-	(label "SCL"
-		(at 97.028 97.663 0)
+	(global_label "SCL"
+		(shape bidirectional)
+		(at 97.028 97.663 270)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 		(uuid "d1038776-fc9e-4923-b28d-f9405390bb4d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 97.028 97.663 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(label "HPR"
 		(at 180.848 82.55 0)

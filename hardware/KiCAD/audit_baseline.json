@@ -246,16 +246,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning same_local_global_label on /mcu/: Global Label 'SD_CS'; Label 'SD_CS'"
     },
-    "erc:same_local_global_label:43289e74d321": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /power/: Global Label 'SDA'; Label 'SDA'"
-    },
-    "erc:same_local_global_label:50f5189f82cc": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /power/: Global Label 'SCL'; Label 'SCL'"
-    },
     "erc:same_local_global_label:54f406aa6800": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -450,16 +440,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "'MOSI' exists as 3 separate nets (not connected to each other): /display/MOSI {J3.21}; /storage/MOSI {J1.3, J2.3, R7.1}; MOSI {U1.37}"
-    },
-    "split-name:SCL": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'SCL' exists as 2 separate nets (not connected to each other): /audio/SCL {R14.1, U3.10}; SCL {U1.36, U6.7}"
-    },
-    "split-name:SDA": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'SDA' exists as 2 separate nets (not connected to each other): /audio/SDA {R15.1, U3.9}; SDA {U1.33, U6.8}"
     },
     "split-name:SD_CS": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
