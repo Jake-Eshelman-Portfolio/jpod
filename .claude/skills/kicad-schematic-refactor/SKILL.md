@@ -91,8 +91,9 @@ python hardware/tools/kicad_netcheck.py check
   what failed and why.
 - Exit 3 ERROR: the check could not run. Fix the cause (tool, state). Never treat it as a pass.
 
-PASS also guarantees that the sheets validate, ERC did not gain any violation, no file
-outside the declared sheets changed, HEAD did not move, the kicad-cli version did not
+PASS also guarantees that the sheets validate, ERC did not gain any violation, the
+`sch_audit.py` ratchet holds (no new finding, no fixed finding left in the baseline), no file
+outside the declared sheets/files changed, HEAD did not move, the kicad-cli version did not
 change, off-grid points did not increase anywhere, and (for `grid`) they decreased on the
 declared sheet.
 
@@ -129,8 +130,25 @@ git restore --source=HEAD --staged --worktree -- hardware/KiCAD/jpod-v1.0/<sheet
 git status --porcelain -- hardware/KiCAD      # must be empty
 ```
 
-## Intentional circuit changes
+## Intentional circuit changes (`--kind circuit`)
 
-This skill never changes the circuit. If the user asks for a real circuit change, do it as
-a separate commit that carries `Intentional-Circuit-Change: <reason>` (the hook requires
-it), not inside a refactor batch.
+Refactor batches never change the circuit. A real circuit change is its own batch and its
+own commit, and only after the user has confirmed **each connection's intent** (cite the
+evidence: `hardware/pinmap.md`, datasheet pin functions, the audit finding).
+
+1. Write the spec (JSON, outside the repo, e.g. in the scratchpad):
+   `{"description": "<one line; becomes Intentional-Circuit-Change>",
+     "merges": [{"name": "<joined net name as KiCad will export it>", "why": "<evidence>",
+                 "pins": ["<one REF.PIN from every net to join>", ...]}],
+     "no_connect_removed": ["<REF.PIN>", ...]}`
+   Global net names have no sheet prefix (`ESP_IO0`); local ones do (`/power/VBUS`).
+2. `python hardware/tools/kicad_netcheck.py snapshot --batch <slug> --kind circuit --expect <spec>
+   --sheets <sheets> --files hardware/KiCAD/audit_baseline.json`. It refuses a spec that does
+   not fit the current netlist; fix the spec, never the check.
+3. Edit with `hardware/tools/sch_edit.py` (dry-run first, then for real), not by hand.
+4. `python hardware/tools/sch_audit.py prune` to remove the findings the change fixed. If
+   `check` reports *new* findings, they need the user's decision (fix, or `accept` with their
+   reason); never accept on your own.
+5. `check` must PASS: the result equals before + exactly the declared merges.
+6. Steps 5-6 above (review, user decision, `report`, commit with the three trailers `report`
+   prints). Stage the sheets, the baseline and the report.

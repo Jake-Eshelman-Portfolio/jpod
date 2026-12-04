@@ -1,9 +1,13 @@
-# Schematic tools: netlist-equivalence guard
+# Schematic tools: netlist-equivalence guard and audit
 
-These tools answer one question: **did the circuit described by the schematic change between
-two states?** They let people and LLMs tidy the KiCad schematics (grid snapping, layout,
-labels, notes) and prove that the circuit stayed the same. Real circuit changes are still
-allowed, but they have to be declared.
+These tools answer two questions:
+1. **Did the circuit change?** (`kicad_netcheck.py`) People and LLMs can tidy the KiCad
+   schematics (grid snapping, layout, labels, notes) and prove the circuit stayed the same.
+   Real circuit changes are allowed, but they are declared, and for a circuit batch the tool
+   proves the result is *exactly* the declared change.
+2. **Does the circuit break a rule we wrote down?** (`sch_audit.py`) For example, a signal
+   that looks connected by name but is not. Known problems are listed in a committed
+   baseline that may only shrink.
 
 The netlist is never stored or edited by hand. KiCad derives it from the `.kicad_sch`
 files on every `kicad-cli` export, so KiCad itself is the authority these tools rely on.
@@ -45,6 +49,14 @@ Around that comparison it provides a batch workflow:
   - HEAD moved or the kicad-cli version changed;
   - off-grid points increased (or, for a `grid` batch, did not decrease).
 - `report` writes the audit report that gets committed to [`../KiCAD/netcheck_reports/`](../KiCAD/netcheck_reports/).
+- `snapshot --kind circuit --expect spec.json` declares an intended circuit change as a list
+  of merges ("these pins must end up on one net named N"), optionally with pins whose
+  no-connect flag is removed. `check` then builds the *expected* netlist (before + exactly
+  those merges) and requires the result to equal it. Any extra or missing connection fails.
+  The spec's `description` becomes the commit's `Intentional-Circuit-Change:` line.
+- `--files` lets a batch also change named non-sheet files (e.g. the audit baseline or
+  `.kicad_pro`); anything else outside the declared sheets still fails the scope check.
+- `check` also runs the `sch_audit.py` ratchet when a baseline exists.
 - `diff A B` and `hash X` compare or hash netlists directly.
 - `hook-commit-msg` is the entry point for the git hook.
 
@@ -73,10 +85,50 @@ Its subcommands:
 - `offgrid <sheet>`: everything off the 1.27 mm grid
 - `symbols <sheet>`: every symbol's position, rotation and mirroring
 
-`kicad_netcheck.py` uses it to count off-grid points.
+`kicad_netcheck.py` uses it to count off-grid points. It also knows which way each pin
+points (towards its symbol's body), which `sch_edit.py` uses to orient new labels.
 
 > **TL;DR:** Calculates exact pin positions and what is attached to them, so moving things
 > does not depend on mental math. Its math is verified against KiCad by the tests.
+
+### [`sch_audit.py`](sch_audit.py): does the circuit break a written-down rule?
+Never edits anything. It exports the netlist and ERC with KiCad and applies rules, each
+giving findings with a **stable id** (the same problem always has the same id):
+- `split-name`: one signal name exists as two or more *separate* nets. Example: a local label
+  `BTN_UP` on the input sheet and a global label `BTN_UP` on the MCU sheet. KiCad never joins
+  labels of different kinds, so the button is not connected, even though it looks like it is.
+- `isolated-net`: a net named by a label that has only one pin, i.e. it connects to nothing.
+- `erc`: every ERC violation, identified by type, sheet and the items involved.
+
+The **ratchet**: [`../KiCAD/audit_baseline.json`](../KiCAD/audit_baseline.json) lists the accepted
+findings, each with a reason and the commit at which it was accepted.
+- A finding not in the baseline fails (nothing new slips in).
+- A baseline entry that no longer occurs also fails until `prune` removes it, so a fix is
+  recorded in the same commit as the baseline shrinking.
+- Adding to the baseline is always explicit: `accept --id <id> --reason <why>`.
+
+`kicad_netcheck.py check` and the commit hook both run it (the hook against the **staged**
+baseline).
+
+> **TL;DR:** Lists rule violations (split signals, dangling labels, ERC) with stable ids and
+> fails on anything new or anything fixed but not yet removed from the baseline.
+
+### [`sch_edit.py`](sch_edit.py): small, exact edits
+Editing S-expression text by hand is where mistakes happen. Each operation finds exactly
+what it targets (by label text or by a pin found with `sch_inspect.py`), refuses if the match
+is ambiguous or missing, keeps the file's line endings, refuses to write text that does not
+parse, writes atomically and prints every change. `--dry-run` writes nothing.
+- `label-to-global`: turn every local label with a given name on a sheet into a global label
+  (optionally renamed). Position, rotation and UUID are kept.
+- `rename-label` / `rename-global`: rename labels of one kind.
+- `add-global-at-pin`: put a new global label exactly on a pin's end, pointing away from the
+  symbol. Refuses if anything already touches that pin end.
+- `remove-no-connect`: delete the no-connect flag (X) on a pin so it can be connected.
+
+It does not decide whether an edit is right; `kicad_netcheck.py` verifies the result.
+
+> **TL;DR:** Does the text surgery for label changes exactly and loudly, so the only thing
+> left to judge is whether the resulting connections are the intended ones.
 
 ### [`tests/_support.py`](tests/_support.py): shared test helpers
 - Finds kicad-cli (failing, never skipping, when it is missing).
@@ -120,6 +172,30 @@ The printed CLI output is not tested; the logic underneath it is.
 > **TL;DR:** Proves the pin-position math matches KiCad's behaviour, both on purpose-built
 > cases and on our real project.
 
+### [`tests/test_sch_audit.py`](tests/test_sch_audit.py): are the rules and the declared-change model right?
+1. **Rules on handmade netlists:** split names (including a label with `/` in its text),
+   isolated nets, stable and distinct ERC ids.
+2. **Ratchet:** all-known passes; new fails; resolved fails until pruned; baseline format.
+3. **Declared changes:** the expected netlist is exactly "before + the declared merges"; an
+   extra merge, a missing merge, and ten kinds of malformed spec are all refused.
+4. **Real KiCad:** on a copy of the project, a split net is created (the audit must report
+   it), then fixed with `sch_edit.py` (the finding must disappear, and the netlist must equal
+   the before netlist plus exactly the declared merge). Also: the audit is deterministic.
+
+> **TL;DR:** Proves the audit finds what it claims, the ratchet refuses what it should, and a
+> declared circuit change is checked exactly.
+
+### [`tests/test_sch_edit.py`](tests/test_sch_edit.py): do the edits do exactly what they say?
+1. **Unit:** each operation on a handwritten sheet: what changes, what stays byte-identical,
+   CRLF kept, unparsable output refused without touching the file, missing targets refused,
+   `--dry-run` writes nothing.
+2. **Pin direction:** for every resistor and capacitor in the project, each pin's direction
+   points at the other pin. A deliberately wrong direction table fails this test (checked).
+3. **Real KiCad:** remove a no-connect flag and put a global label on that pin in a copy of
+   the project; KiCad must put the pin on that net, and nothing else may change.
+
+> **TL;DR:** Proves each edit changes exactly what it claims, and KiCad agrees.
+
 ### [`tests/test_workflow.py`](tests/test_workflow.py): does the whole cycle and the hook behave?
 Builds a throwaway git repo containing a copy of the project, the tools and the hook, with
 the hook enabled and a placeholder git identity. Every test gets a fresh clone and runs the
@@ -128,11 +204,14 @@ real commands and real `git commit`s:
 - `check` passes when nothing changed and fails on scope violations, a moved HEAD, corrupt
   sheets, or a grid batch that does not reduce off-grid points.
 - `report` refuses after a failed check, or when a file changed after the check.
+- A declared circuit batch passes, reports and commits; doing a different change, or none,
+  fails. `--kind circuit` and `--expect` must go together. `--files` widens the scope.
 - The hook:
   - rejects an undeclared circuit change, a wrong hash in the message, and a corrupt staged sheet;
   - accepts a declared circuit change;
   - ignores commits without schematics;
-  - checks the **staged** content, not the working folder (tested in both directions).
+  - checks the **staged** content, not the working folder (tested in both directions);
+  - enforces the audit ratchet: a new finding is rejected until accepted, a fixed one until pruned.
 
 > **TL;DR:** Runs the whole snapshot → check → report → commit cycle and the hook in a
 > throwaway repo, including the ways it must refuse.
@@ -148,8 +227,9 @@ checked out with CRLF and fail under Linux/WSL. It does not need kicad-cli.
 
 ### Related files outside this folder
 - [`../../.githooks/commit-msg`](../../.githooks/commit-msg): the hook. For commits that stage
-  `.kicad_sch` files it validates them, adds or verifies `Netlist-SHA256:`, and rejects circuit
-  changes not declared with `Intentional-Circuit-Change:`.
+  `.kicad_sch` files or the audit baseline it validates the sheets, runs the audit ratchet,
+  adds or verifies `Netlist-SHA256:`, and rejects circuit changes not declared with
+  `Intentional-Circuit-Change:`.
 - [`../../.claude/skills/kicad-schematic-refactor/SKILL.md`](../../.claude/skills/kicad-schematic-refactor/SKILL.md):
   the step-by-step procedure an LLM follows (workflow B below, in detail).
 - [`../KiCAD/netcheck_reports/`](../KiCAD/netcheck_reports/): committed audit reports, one per approved batch.
@@ -180,6 +260,17 @@ checked out with CRLF and fail under Linux/WSL. It does not need kicad-cli.
 Never mix it into a cosmetic batch. Make it its own commit carrying
 `Intentional-Circuit-Change: <reason>`, so history shows exactly when the circuit changed.
 
+With the paperwork (how the LLM does it, and recommended for anyone):
+1. Write a spec with the description and the merges, each listing one pin from every net
+   that must be joined and the joined net's name, e.g.
+   `{"description": "...", "merges": [{"name": "ESP_IO0", "why": "...", "pins": ["Q16.3", "U1.25"]}],
+   "no_connect_removed": ["U1.25"]}`. `snapshot` refuses specs that do not fit the current
+   netlist (unknown pin, pins already joined, a net in two merges, ...).
+2. `snapshot --kind circuit --expect spec.json --sheets ... [--files hardware/KiCAD/audit_baseline.json]`
+3. Edit (e.g. with `sch_edit.py`), then `sch_audit.py prune` if the change fixes findings.
+4. `check`: passes only if the result is exactly the declared change.
+5. `report`, then commit with the three trailer lines it prints.
+
 ## What a valid schematic commit looks like
 - **Cosmetic:** the hook adds `Netlist-SHA256:` (or verifies it if you wrote one). Batches from
   workflow B also carry `Netcheck-Report: <path>`.
@@ -190,7 +281,9 @@ Never mix it into a cosmetic batch. Make it its own commit carrying
 - **What the hash ignores:** graphics, text and positions. That is the point: it only sees the circuit.
 - **Net renames:** `check` warns about them, but **the hook does not**. A renamed net passes
   the hook without comment.
-- **ERC:** only `check` runs ERC; the hook does not.
+- **ERC:** `check` compares ERC before/after. The hook sees ERC only through the audit
+  ratchet, and only once [`../KiCAD/audit_baseline.json`](../KiCAD/audit_baseline.json) exists.
+- **The audit is not a design review:** it knows only the rules written in `sch_audit.py`.
 - **Bypass:** `git commit --no-verify` skips the hook. The skill never uses it.
 - **KiCad is trusted:** everything rests on kicad-cli's netlist being right. Sheet validation
   exists because that trust has known limits.

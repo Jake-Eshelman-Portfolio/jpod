@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""
+Small, deterministic edits to KiCad 10 schematic sheets (.kicad_sch).
+
+Why this exists: editing S-expression text by hand (or by LLM) is where mistakes
+creep in: a coordinate typed wrong, a block matched twice, line endings changed.
+Every operation here:
+  * touches only the top-level blocks it targets, found by uuid or by label text;
+  * requires the exact number of matches it expects (otherwise nothing is written);
+  * keeps the file's line endings (CRLF stays CRLF) and writes atomically;
+  * prints every change it makes, and with --dry-run writes nothing.
+Whether an edit kept (or intentionally changed) the circuit is NOT this tool's
+job: verify with kicad_netcheck.py.
+
+Operations:
+  label-to-global <sheet> --name N [--new-name M] [--shape S]
+      Convert every *local* label with text N on the sheet into a global label
+      (optionally renamed to M). Position, orientation and uuid are kept.
+  rename-global <sheet> --name N --new-name M
+      Rename every global label with text N on the sheet.
+  rename-label <sheet> --name N --new-name M
+      Rename every local label with text N on the sheet.
+  add-global-at-pin <sheet> <REF> <PIN> --name N [--shape S]
+      Add a global label exactly on a pin's end, pointing away from the symbol
+      body. Refuses if anything else already sits on that pin end.
+  remove-no-connect <sheet> <REF> <PIN>
+      Delete the no-connect flag (X) on a pin's end, so the pin can be connected.
+
+Label text is matched exactly. KiCad stores '/' as {slash}; on the command line
+either form works ('I/01' is converted to 'I{slash}01').
+Shapes: input, output, bidirectional, tri_state, passive.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sys
+import tempfile
+import uuid as _uuid
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sch_inspect as si  # noqa: E402
+
+SHAPES = ("input", "output", "bidirectional", "tri_state", "passive")
+
+
+class EditError(RuntimeError):
+    pass
+
+
+# --------------------------------------------------------------------------- #
+# Text helpers (the file is handled with '\n'; CRLF is restored on write)
+# --------------------------------------------------------------------------- #
+def read_sheet(path: Path) -> tuple[str, bool]:
+    raw = path.read_bytes()
+    crlf = b"\r\n" in raw
+    return raw.decode("utf-8").replace("\r\n", "\n"), crlf
+
+
+def write_sheet(path: Path, text: str, crlf: bool) -> None:
+    si.parse_sexpr(text)                       # never write something that does not parse
+    data = (text.replace("\n", "\r\n") if crlf else text).encode("utf-8")
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".sch_edit-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def balanced_end(text: str, start: int) -> int:
+    depth, i, in_str = 0, start, False
+    while i < len(text):
+        c = text[i]
+        if in_str:
+            if c == "\\":
+                i += 1
+            elif c == '"':
+                in_str = False
+        elif c == '"':
+            in_str = True
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    raise EditError("unbalanced block")
+
+
+def top_level_blocks(text: str, kind: str) -> list[tuple[int, int]]:
+    """(start, end) of top-level `(kind ...)` items; KiCad indents them with one tab."""
+    return [(m.start() + 2, balanced_end(text, m.start() + 2))
+            for m in re.finditer(r"\n\t\(" + re.escape(kind) + r"\b", text)]
+
+
+def esc(s: str) -> str:
+    return s.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def label_text(block: str) -> str:
+    m = re.match(r'\((?:label|global_label) "((?:[^"\\]|\\.)*)"', block)
+    if not m:
+        raise EditError(f"cannot read label text from {block[:60]!r}")
+    return si._unescape(m.group(1))
+
+
+def _field(block: str, name: str) -> re.Match:
+    m = re.search(r"\n\t\t\(" + name + r" ([^()\n]*)\)", block)
+    if not m:
+        raise EditError(f"label block has no ({name} ...): {block[:80]!r}")
+    return m
+
+
+def _justify_for(rot: int) -> str:
+    # A global label's anchor is its flag tip; text runs right for 0/90, left for 180/270.
+    return "left" if rot % 360 in (0, 90) else "right"
+
+
+def global_label_block(name: str, shape: str, x: str, y: str, rot: int, uid: str) -> str:
+    j = _justify_for(rot)
+    return (f'(global_label "{esc(name)}"\n'
+            f"\t\t(shape {shape})\n"
+            f"\t\t(at {x} {y} {rot})\n"
+            f"\t\t(fields_autoplaced yes)\n"
+            f"\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t\t(justify {j})\n\t\t)\n"
+            f'\t\t(uuid "{uid}")\n'
+            f'\t\t(property "Intersheetrefs" "${{INTERSHEET_REFS}}"\n'
+            f"\t\t\t(at {x} {y} 0)\n\t\t\t(hide yes)\n\t\t\t(show_name no)\n\t\t\t(do_not_autoplace no)\n"
+            f"\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t\t(justify {j})\n\t\t\t)\n"
+            f"\t\t)\n\t)")
+
+
+# --------------------------------------------------------------------------- #
+# Operations (pure: text in, text out, plus a change log)
+# --------------------------------------------------------------------------- #
+def op_label_to_global(text: str, name: str, new_name: str | None, shape: str) -> tuple[str, list[str]]:
+    if shape not in SHAPES:
+        raise EditError(f"shape must be one of {SHAPES}")
+    spans = [(s, e) for s, e in top_level_blocks(text, "label") if label_text(text[s:e]) == name]
+    if not spans:
+        raise EditError(f"no local label with text {name!r}")
+    log = []
+    for s, e in reversed(spans):
+        block = text[s:e]
+        at = _field(block, "at").group(1).split()
+        x, y, rot = at[0], at[1], int(round(float(at[2]))) if len(at) > 2 else 0
+        uid = re.search(r'\(uuid "([^"]+)"\)', block).group(1)
+        new = global_label_block(new_name or name, shape, x, y, rot, uid)
+        text = text[:s] + new + text[e:]
+        log.append(f"label {name!r} at ({x}, {y}) -> global_label {new_name or name!r} ({shape}) uuid {uid}")
+    return text, list(reversed(log))
+
+
+def op_rename(text: str, kind: str, name: str, new_name: str) -> tuple[str, list[str]]:
+    spans = [(s, e) for s, e in top_level_blocks(text, kind) if label_text(text[s:e]) == name]
+    if not spans:
+        raise EditError(f"no {kind} with text {name!r}")
+    log = []
+    opener = f'({kind} "{esc(name)}"'
+    for s, e in reversed(spans):
+        block = text[s:e]
+        if not block.startswith(opener):
+            raise EditError(f"unexpected label opener {block[:60]!r}")
+        uid = re.search(r'\(uuid "([^"]+)"\)', block).group(1)
+        text = text[:s] + f'({kind} "{esc(new_name)}"' + block[len(opener):] + text[e:]
+        log.append(f"{kind} {name!r} -> {new_name!r} uuid {uid}")
+    return text, list(reversed(log))
+
+
+def _rot_pointing(dx: int, dy: int) -> int:
+    """Label rotation whose text runs in screen direction (dx, dy) (Y down)."""
+    return {(1, 0): 0, (0, -1): 90, (-1, 0): 180, (0, 1): 270}[(dx, dy)]
+
+
+def op_add_global_at_pin(text: str, sheet: si.Sheet, ref: str, pin: str, name: str,
+                         shape: str) -> tuple[str, list[str]]:
+    if shape not in SHAPES:
+        raise EditError(f"shape must be one of {SHAPES}")
+    insts = si.find_symbol(sheet, ref)
+    hits = [(s, pos) for s in insts for (num, _n, pos) in s.pins if num == pin]
+    if len(hits) != 1:
+        raise EditError(f"{ref}.{pin}: found {len(hits)} times on {sheet.path.name}")
+    s, pos = hits[0]
+    others = si.things_at(sheet, pos, exclude=("pin", s.uuid, pin))
+    if others:
+        raise EditError(f"{ref}.{pin} at {si.fmt_pt(pos)} is not free: {others}")
+    bx, by = s.pin_dirs[pin]                       # towards the body
+    rot = _rot_pointing(-bx, -by)                  # label points away from the body
+    uid = str(_uuid.uuid4())
+    block = global_label_block(name, shape, si.mm_str(pos[0]), si.mm_str(pos[1]), rot, uid)
+    body = text.rstrip()
+    if not body.endswith(")"):
+        raise EditError("sheet does not end with ')'")
+    # Insert before the trailing (sheet_instances ...)/(embedded_fonts ...) if present, else at the end.
+    m = re.search(r"\n\t\((?:sheet_instances|embedded_fonts)\b", body)
+    cut = m.start() + 1 if m else len(body) - 1
+    text = body[:cut] + "\t" + block + "\n" + body[cut:] + "\n"
+    return text, [f"added global_label {name!r} ({shape}) at {si.fmt_pt(pos)} rot {rot} on {ref}.{pin} uuid {uid}"]
+
+
+def op_remove_no_connect(text: str, sheet: si.Sheet, ref: str, pin: str) -> tuple[str, list[str]]:
+    insts = si.find_symbol(sheet, ref)
+    hits = [pos for s in insts for (num, _n, pos) in s.pins if num == pin]
+    if len(hits) != 1:
+        raise EditError(f"{ref}.{pin}: found {len(hits)} times on {sheet.path.name}")
+    pos = hits[0]
+    want = f"(at {si.mm_str(pos[0])} {si.mm_str(pos[1])})"
+    spans = []
+    for s_, e in top_level_blocks(text, "no_connect"):
+        at = _field(text[s_:e], "at").group(1).split()
+        if (si.to_iu(at[0]), si.to_iu(at[1])) == pos:
+            spans.append((s_, e))
+    if len(spans) != 1:
+        raise EditError(f"{ref}.{pin} at {si.fmt_pt(pos)}: expected exactly one no-connect flag, found {len(spans)}")
+    s_, e = spans[0]
+    uid = re.search(r'\(uuid "([^"]+)"\)', text[s_:e]).group(1)
+    # remove the block together with its leading newline + tab
+    if text[s_ - 2:s_] != "\n\t":
+        raise EditError("unexpected indentation before the no-connect block")
+    return text[:s_ - 2] + text[e:], [f"removed no_connect {want} on {ref}.{pin} uuid {uid}"]
+
+
+# --------------------------------------------------------------------------- #
+# CLI
+# --------------------------------------------------------------------------- #
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dry-run", action="store_true", help="print the changes, write nothing")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("label-to-global")
+    p.add_argument("sheet"); p.add_argument("--name", required=True); p.add_argument("--new-name")
+    p.add_argument("--shape", default="passive", choices=SHAPES)
+    for kind in ("rename-global", "rename-label"):
+        p = sub.add_parser(kind)
+        p.add_argument("sheet"); p.add_argument("--name", required=True); p.add_argument("--new-name", required=True)
+    p = sub.add_parser("add-global-at-pin")
+    p.add_argument("sheet"); p.add_argument("ref"); p.add_argument("pin"); p.add_argument("--name", required=True)
+    p.add_argument("--shape", default="passive", choices=SHAPES)
+    p = sub.add_parser("remove-no-connect")
+    p.add_argument("sheet"); p.add_argument("ref"); p.add_argument("pin")
+    a = ap.parse_args(argv)
+    # KiCad stores '/' in label text as {slash}; accept the readable form on the command line.
+    for attr in ("name", "new_name"):
+        if getattr(a, attr, None):
+            setattr(a, attr, getattr(a, attr).replace("/", "{slash}"))
+
+    path = Path(a.sheet)
+    try:
+        text, crlf = read_sheet(path)
+        if a.cmd == "label-to-global":
+            text, log = op_label_to_global(text, a.name, a.new_name, a.shape)
+        elif a.cmd == "rename-global":
+            text, log = op_rename(text, "global_label", a.name, a.new_name)
+        elif a.cmd == "rename-label":
+            text, log = op_rename(text, "label", a.name, a.new_name)
+        elif a.cmd == "remove-no-connect":
+            text, log = op_remove_no_connect(text, si.load_sheet(path), a.ref, a.pin)
+        else:
+            text, log = op_add_global_at_pin(text, si.load_sheet(path), a.ref, a.pin, a.name, a.shape)
+        for line in log:
+            print(f"{path.name}: {line}")
+        if a.dry_run:
+            print("(dry run: nothing written)")
+        else:
+            write_sheet(path, text, crlf)
+        return 0
+    except (EditError, ValueError) as e:
+        print(f"sch_edit ERROR: {e} (nothing written)", file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

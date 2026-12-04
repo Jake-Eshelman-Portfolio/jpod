@@ -16,8 +16,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from _support import (REPO, TOOLS, TOOLS_REL, append_top_level, change_first_cap_value, copy_project_to, git, nc,
+from _support import (REPO, TOOLS, TOOLS_REL, append_top_level, change_first_cap_value, copy_project_to, git, nc, si,
                       require_kicad_cli, text_note)
+import sch_edit as se  # noqa: E402  (path set up by _support)
 
 PROJ_REL = nc.PROJECT_DIR_REL
 POWER_REL = f"{PROJ_REL}/power.kicad_sch"
@@ -47,7 +48,7 @@ class WorkflowTests(unittest.TestCase):
         cls._tmp = tempfile.TemporaryDirectory()
         t = Path(cls._tmp.name) / "template"
         (t / TOOLS_REL).mkdir(parents=True)          # same layout as the real repo
-        for f in ("kicad_netcheck.py", "sch_inspect.py"):
+        for f in ("kicad_netcheck.py", "sch_inspect.py", "sch_audit.py", "sch_edit.py"):
             shutil.copy2(TOOLS / f, t / TOOLS_REL / f)
         (t / ".githooks").mkdir()
         shutil.copy2(REPO / ".githooks" / "commit-msg", t / ".githooks" / "commit-msg")
@@ -60,7 +61,8 @@ class WorkflowTests(unittest.TestCase):
         git(t, "update-index", "--chmod=+x", ".githooks/commit-msg", env=cls.env)
         cls.init_commit = git(t, "commit", "-q", "-m", "initial import", env=cls.env)
         cls.template = t
-        cls.project_hash = nc.netlist_hash(nc.load_netlist(cls._export(t)))
+        cls.template_nl = nc.load_netlist(cls._export(t))
+        cls.project_hash = nc.netlist_hash(cls.template_nl)
 
     @classmethod
     def tearDownClass(cls):
@@ -282,6 +284,147 @@ class WorkflowTests(unittest.TestCase):
         c = self.commit("cosmetic only staged")
         self.assertEqual(c.returncode, 0, c.stderr)
         self.assertIn(f"Netlist-SHA256: {self.project_hash}", self.last_message())
+
+
+    # -- circuit batches (declared merges) and the audit ratchet --
+    def tool(self, name: str, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(self.repo / TOOLS_REL / name), *args],
+                              cwd=str(self.repo), env=self.env, capture_output=True, text=True)
+
+    def power_local_nets(self) -> list[tuple[str, tuple[str, str]]]:
+        """Local labels on the power sheet that name a net: (label text as stored, one pin of it)."""
+        text, _ = se.read_sheet(self.template / POWER_REL)
+        names = sorted({se.label_text(text[s:e]) for s, e in se.top_level_blocks(text, "label")})
+        nets = {n["name"]: n["nodes"] for n in self.template_nl["nets"]}
+        out = [(x, nets[f"/power/{si._unescape(x)}"][0]) for x in names if f"/power/{si._unescape(x)}" in nets]
+        self.assertGreaterEqual(len(out), 3, "test needs three named local nets on the power sheet")
+        return out
+
+    def unsplit_global(self) -> str:
+        """A global label on the MCU sheet that names a real net and is not split today."""
+        r = self.tool("sch_audit.py", "run", "--json")
+        report = json.loads(r.stdout)
+        self.assertEqual(report["known"], 0, "call this before an audit baseline exists")
+        split = {f["key"] for f in report["new"] if f["rule"] == "split-name"}
+        text, _ = se.read_sheet(self.repo / f"{PROJ_REL}/mcu.kicad_sch")
+        glob = sorted({se.label_text(text[s:e]) for s, e in se.top_level_blocks(text, "global_label")})
+        ptext, _ = se.read_sheet(self.repo / POWER_REL)
+        local = {se.label_text(ptext[s:e]) for s, e in se.top_level_blocks(ptext, "label")}
+        nets = {n["name"] for n in self.template_nl["nets"]}
+        return next(g for g in glob if g not in local and g not in split and si._unescape(g) in nets)
+
+    def spec_file(self, spec: dict) -> str:
+        p = self.repo.parent / "expect.json"          # outside the repo: not part of the scope check
+        p.write_text(json.dumps(spec), encoding="utf-8")
+        return str(p)
+
+    def test_circuit_kind_and_expect_go_together(self):
+        r = self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch", "--kind", "circuit")
+        self.assertEqual(r.returncode, nc.ERROR)
+        self.assertIn("--expect", r.stderr)
+        spec = self.spec_file({"description": "x", "merges": []})
+        r = self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch", "--expect", spec)
+        self.assertEqual(r.returncode, nc.ERROR)
+
+    def test_declared_circuit_batch_passes_reports_and_commits(self):
+        (a, pa), (b, pb) = self.power_local_nets()[:2]
+        target = f"/power/{si._unescape(b)}"
+        spec = self.spec_file({"description": "join two power-sheet nets (test)",
+                               "merges": [{"name": target, "why": "test", "pins": [f"{pa[0]}.{pa[1]}",
+                                                                                   f"{pb[0]}.{pb[1]}"]}]})
+        r = self.netcheck("snapshot", "--batch", "join", "--sheets", "power.kicad_sch", "--kind", "circuit",
+                          "--expect", spec)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = self.tool("sch_edit.py", "rename-label", POWER_REL, "--name", a, "--new-name", b)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = self.netcheck("check", "--no-pdf")
+        self.assertEqual(r.returncode, nc.PASS, r.stdout + r.stderr)
+        self.assertIn("expect ", r.stdout)
+        r = self.netcheck("report", "--decision", "approved")
+        self.assertEqual(r.returncode, nc.PASS, r.stdout + r.stderr)
+        trailers = [l for l in r.stdout.splitlines()
+                    if l.startswith(("Intentional-Circuit-Change:", "Netlist-SHA256:", "Netcheck-Report:"))]
+        self.assertEqual(trailers[0], "Intentional-Circuit-Change: join two power-sheet nets (test)")
+        rep = json.loads(self.read(trailers[2].split(": ", 1)[1]))
+        self.assertEqual(rep["netlist_sha256_expected"], rep["netlist_sha256_after"])
+        self.assertNotEqual(rep["netlist_sha256_before"], rep["netlist_sha256_after"])
+        git(self.repo, "add", POWER_REL, nc.REPORTS_DIR_REL, env=self.env)
+        c = self.commit("schematic(power): join nets\n\n" + "\n".join(trailers))
+        self.assertEqual(c.returncode, 0, c.stderr)
+
+    def test_circuit_batch_fails_when_result_differs_from_declaration(self):
+        (a, pa), (b, pb), (c_, _pc) = self.power_local_nets()[:3]
+        spec = self.spec_file({"description": "t", "merges": [{"name": f"/power/{si._unescape(b)}",
+                                                               "pins": [f"{pa[0]}.{pa[1]}", f"{pb[0]}.{pb[1]}"]}]})
+        self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch", "--kind", "circuit", "--expect", spec)
+        # declared A+B, but join A to C instead
+        self.assertEqual(self.tool("sch_edit.py", "rename-label", POWER_REL, "--name", a, "--new-name", c_).returncode, 0)
+        r = self.netcheck("check", "--no-pdf")
+        self.assertEqual(r.returncode, nc.FAIL, r.stdout)
+        self.assertIn("not as declared:", r.stdout)
+        # and doing nothing at all also fails
+        git(self.repo, "restore", "--", POWER_REL, env=self.env)
+        r = self.netcheck("check", "--no-pdf")
+        self.assertEqual(r.returncode, nc.FAIL, r.stdout)
+
+    def test_files_option_extends_scope(self):
+        pro_rel = f"{PROJ_REL}/jpod-v1.0.kicad_pro"
+        self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch")
+        self.write(pro_rel, self.read(pro_rel) + "\n")
+        r = self.netcheck("check", "--no-pdf")
+        self.assertEqual(r.returncode, nc.FAIL)
+        self.assertIn(f"scope: {pro_rel} changed", r.stdout)
+        git(self.repo, "restore", "--", pro_rel, env=self.env)
+        self.netcheck("snapshot", "--batch", "t", "--sheets", "power.kicad_sch", "--files", pro_rel)
+        self.write(pro_rel, self.read(pro_rel) + "\n")
+        r = self.netcheck("check", "--no-pdf")
+        self.assertEqual(r.returncode, nc.PASS, r.stdout + r.stderr)
+
+    def test_hook_enforces_audit_baseline(self):
+        base_rel = nc.AUDIT_BASELINE_REL
+        g = self.unsplit_global()          # before the baseline exists, `run` lists every finding as new
+        victim = self.power_local_nets()[0][0]
+        r = self.tool("sch_audit.py", "accept", "--all-current", "--reason", "pre-existing (test)")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        git(self.repo, "add", base_rel, env=self.env)
+        c = self.commit("audit baseline")                 # baseline-only commit is checked too
+        self.assertEqual(c.returncode, 0, c.stderr)
+        self.assertIn("Netlist-SHA256:", self.last_message())
+
+        # 1. a new problem: a power-sheet local label renamed onto a global name (split net)
+        self.assertEqual(self.tool("sch_edit.py", "rename-label", POWER_REL, "--name", victim,
+                                   "--new-name", g).returncode, 0)
+        git(self.repo, "add", POWER_REL, env=self.env)
+        c = self.commit("rename\n\nIntentional-Circuit-Change: test")
+        self.assertNotEqual(c.returncode, 0)
+        self.assertIn("audit baseline", c.stderr)
+        self.assertIn(f"NEW       split-name:{si._unescape(g)}", c.stderr)
+        # accepting it explicitly lets the commit through
+        new_ids = [f["id"] for f in json.loads(self.tool("sch_audit.py", "run", "--json").stdout)["new"]]
+        self.assertIn(f"split-name:{si._unescape(g)}", new_ids)
+        r = self.tool("sch_audit.py", "accept", "--id", *new_ids, "--reason", "test")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        git(self.repo, "add", base_rel, env=self.env)
+        c = self.commit("rename\n\nIntentional-Circuit-Change: test")
+        self.assertEqual(c.returncode, 0, c.stderr)
+
+        # 2. fixing it resolves the finding: rejected until the baseline is pruned
+        self.assertEqual(self.tool("sch_edit.py", "label-to-global", POWER_REL, "--name", g).returncode, 0)
+        git(self.repo, "add", POWER_REL, env=self.env)
+        c = self.commit("fix\n\nIntentional-Circuit-Change: test")
+        self.assertNotEqual(c.returncode, 0)
+        self.assertIn(f"RESOLVED  split-name:{si._unescape(g)}", c.stderr)
+        r = self.tool("sch_audit.py", "prune")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"pruned split-name:{si._unescape(g)}", r.stdout)
+        # joining nets can surface other findings (e.g. ERC); those must be accepted explicitly
+        new_ids = [f["id"] for f in json.loads(self.tool("sch_audit.py", "run", "--json").stdout)["new"]]
+        if new_ids:
+            self.assertEqual(self.tool("sch_audit.py", "accept", "--id", *new_ids, "--reason", "test").returncode, 0)
+        git(self.repo, "add", base_rel, env=self.env)
+        c = self.commit("fix\n\nIntentional-Circuit-Change: test")
+        self.assertEqual(c.returncode, 0, c.stderr)
+        self.assertEqual(self.tool("sch_audit.py", "run").returncode, nc.PASS)
 
 
 if __name__ == "__main__":

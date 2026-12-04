@@ -1,0 +1,221 @@
+"""Tests for sch_edit.py.
+
+Unit tests run each operation on small hand-written sheet text. Integration tests
+run them on a copy of the real project and ask KiCad (kicad-cli, never skipped)
+whether the result is connected the way the operation claims.
+"""
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from _support import PROJECT, TOOLS, copy_project, nc, require_kicad_cli, si
+import sch_edit as se  # noqa: E402
+
+SHEET = """(kicad_sch
+\t(version 20260306)
+\t(generator "eeschema")
+\t(label "SDA"
+\t\t(at 10.16 20.32 0)
+\t\t(effects
+\t\t\t(font
+\t\t\t\t(size 1.27 1.27)
+\t\t\t)
+\t\t\t(justify left bottom)
+\t\t)
+\t\t(uuid "11111111-1111-1111-1111-111111111111")
+\t)
+\t(label "SDA"
+\t\t(at 30.48 20.32 180)
+\t\t(effects
+\t\t\t(font
+\t\t\t\t(size 1.27 1.27)
+\t\t\t)
+\t\t\t(justify right bottom)
+\t\t)
+\t\t(uuid "22222222-2222-2222-2222-222222222222")
+\t)
+\t(label "I{slash}01"
+\t\t(at 40.64 20.32 0)
+\t\t(effects
+\t\t\t(font
+\t\t\t\t(size 1.27 1.27)
+\t\t\t)
+\t\t\t(justify left bottom)
+\t\t)
+\t\t(uuid "33333333-3333-3333-3333-333333333333")
+\t)
+\t(global_label "EN"
+\t\t(shape input)
+\t\t(at 50.8 20.32 0)
+\t\t(fields_autoplaced yes)
+\t\t(effects
+\t\t\t(font
+\t\t\t\t(size 1.27 1.27)
+\t\t\t)
+\t\t\t(justify left)
+\t\t)
+\t\t(uuid "44444444-4444-4444-4444-444444444444")
+\t)
+\t(sheet_instances
+\t\t(path "/"
+\t\t\t(page "1")
+\t\t)
+\t)
+)
+"""
+
+
+class UnitTests(unittest.TestCase):
+    def test_label_to_global_keeps_position_rotation_uuid(self):
+        new, log = se.op_label_to_global(SHEET, "SDA", None, "bidirectional")
+        self.assertEqual(len(log), 2)
+        self.assertEqual(len(re.findall(r'\(label "SDA"', new)), 0)
+        blocks = [new[s:e] for s, e in se.top_level_blocks(new, "global_label")]
+        sda = [b for b in blocks if b.startswith('(global_label "SDA"')]
+        self.assertEqual(len(sda), 2)
+        self.assertIn("(at 10.16 20.32 0)", sda[0])
+        self.assertIn('(uuid "11111111-1111-1111-1111-111111111111")', sda[0])
+        self.assertIn("(justify left)", sda[0])
+        self.assertIn("(at 30.48 20.32 180)", sda[1])
+        self.assertIn("(justify right)", sda[1])
+        self.assertIn("(shape bidirectional)", sda[1])
+        si.parse_sexpr(new)
+        # everything else is byte-identical
+        self.assertIn(SHEET[SHEET.index("\t(label \"I{slash}01\""):], new)
+
+    def test_label_to_global_with_rename(self):
+        new, _ = se.op_label_to_global(SHEET, "I{slash}01", "USB_DP", "bidirectional")
+        self.assertIn('(global_label "USB_DP"', new)
+        self.assertNotIn("I{slash}01", new)
+        self.assertIn('(uuid "33333333-3333-3333-3333-333333333333")', new)
+
+    def test_rename_global_only_touches_globals(self):
+        new, log = se.op_rename(SHEET, "global_label", "EN", "ESP_EN")
+        self.assertEqual(log, ["global_label 'EN' -> 'ESP_EN' uuid 44444444-4444-4444-4444-444444444444"])
+        self.assertEqual(new.replace('(global_label "ESP_EN"', '(global_label "EN"'), SHEET)
+
+    def test_missing_targets_are_errors(self):
+        with self.assertRaises(se.EditError):
+            se.op_label_to_global(SHEET, "SCL", None, "passive")
+        with self.assertRaises(se.EditError):
+            se.op_rename(SHEET, "label", "EN", "X")          # EN is global, not local
+        with self.assertRaises(se.EditError):
+            se.op_label_to_global(SHEET, "SDA", None, "round")
+
+    def test_write_keeps_crlf_and_refuses_unparsable_text(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "x.kicad_sch"
+            p.write_bytes(SHEET.replace("\n", "\r\n").encode())
+            text, crlf = se.read_sheet(p)
+            self.assertTrue(crlf)
+            self.assertNotIn("\r", text)
+            new, _ = se.op_rename(text, "label", "SDA", "SDA2")
+            se.write_sheet(p, new, crlf)
+            raw = p.read_bytes()
+            self.assertEqual(raw.count(b"\r\n"), raw.count(b"\n"))
+            with self.assertRaises(ValueError):
+                se.write_sheet(p, new[:-3], crlf)
+            self.assertEqual(p.read_bytes(), raw, "a refused write must leave the file untouched")
+            self.assertEqual(sorted(x.name for x in Path(t).iterdir()), ["x.kicad_sch"], "no temp files left")
+
+    def test_cli_dry_run_writes_nothing_and_accepts_slash(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "x.kicad_sch"
+            p.write_text(SHEET, encoding="utf-8")
+            r = subprocess.run([sys.executable, str(TOOLS / "sch_edit.py"), "--dry-run", "label-to-global",
+                                str(p), "--name", "I/01", "--new-name", "USB_DP"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("USB_DP", r.stdout)
+            self.assertEqual(p.read_text(encoding="utf-8"), SHEET)
+            r = subprocess.run([sys.executable, str(TOOLS / "sch_edit.py"), "rename-label", str(p),
+                                "--name", "NOPE", "--new-name", "X"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 3)
+            self.assertIn("nothing written", r.stderr)
+
+
+class PinDirectionTests(unittest.TestCase):
+    def test_two_pin_passive_pins_point_into_their_body(self):
+        """For every R/C on every sheet: the direction from each pin end towards the body
+        must point at the other pin (they face each other across the body)."""
+        checked = 0
+        for sheet_path in sorted(PROJECT.glob("*.kicad_sch")):
+            sheet = si.load_sheet(sheet_path)
+            for s in sheet.symbols:
+                if s.is_power or not re.match(r"^[RC]\d+$", s.ref) or len(s.pins) != 2:
+                    continue
+                (n1, _, p1), (n2, _, p2) = s.pins
+                d1, d2 = s.pin_dirs[n1], s.pin_dirs[n2]
+                v = (p2[0] - p1[0], p2[1] - p1[1])
+                with self.subTest(sheet=sheet_path.name, ref=s.ref, rot=s.rot, mirror=s.mirror):
+                    self.assertGreater(d1[0] * v[0] + d1[1] * v[1], 0)
+                    self.assertLess(d2[0] * v[0] + d2[1] * v[1], 0)
+                checked += 1
+        self.assertGreater(checked, 50)
+
+
+class IntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cli = require_kicad_cli()
+
+    def export(self, proj: Path, tag: str) -> dict:
+        out = proj.parent / f"{tag}.xml"
+        nc.export_netlist(self.cli, proj / nc.ROOT_SHEET_NAME, out)
+        return nc.load_netlist(out)
+
+    def test_remove_no_connect_then_add_global_connects_the_pin(self):
+        with tempfile.TemporaryDirectory() as t:
+            proj = copy_project(Path(t))
+            sheet_path = proj / "power.kicad_sch"
+            sheet = si.load_sheet(sheet_path)
+            # find a pin that carries a no-connect flag
+            target = None
+            for s in sheet.symbols:
+                for num, _n, pos in s.pins:
+                    if any(x["kind"] == "no_connect" for x in si.things_at(sheet, pos)):
+                        target = (s.ref, num)
+                        break
+                if target:
+                    break
+            self.assertIsNotNone(target, "power.kicad_sch has no no-connect flag to test with")
+            ref, pin = target
+            before = self.export(proj, "before")
+            self.assertTrue(before["pins"][(ref, pin)][1].endswith("+no_connect"))
+
+            text, crlf = se.read_sheet(sheet_path)
+            with self.assertRaises(se.EditError):                  # the flag occupies the pin end
+                se.op_add_global_at_pin(text, sheet, ref, pin, "EDIT_TEST", "passive")
+            text, log = se.op_remove_no_connect(text, sheet, ref, pin)
+            self.assertEqual(len(log), 1)
+            se.write_sheet(sheet_path, text, crlf)
+            sheet = si.load_sheet(sheet_path)
+            text, _ = se.read_sheet(sheet_path)
+            text, log = se.op_add_global_at_pin(text, sheet, ref, pin, "EDIT_TEST", "passive")
+            se.write_sheet(sheet_path, text, crlf)
+            # the new label sits exactly on the pin end
+            sheet = si.load_sheet(sheet_path)
+            pos = next(p for s in si.find_symbol(sheet, ref) for (n, _x, p) in s.pins if n == pin)
+            self.assertEqual([x.get("text") for x in si.things_at(sheet, pos) if x["kind"] == "global_label"],
+                             ["EDIT_TEST"])
+
+            after = self.export(proj, "after")
+            net_of = {node: n["name"] for n in after["nets"] for node in n["nodes"]}
+            self.assertEqual(net_of[(ref, pin)], "EDIT_TEST")
+            self.assertFalse(after["pins"][(ref, pin)][1].endswith("+no_connect"))
+            # nothing else changed: before with the flag removed and the pin's net renamed
+            old_net = next(n["name"] for n in before["nets"] if (ref, pin) in n["nodes"])
+            expected = {**before,
+                        "pins": {**before["pins"], (ref, pin): (before["pins"][(ref, pin)][0],
+                                                                before["pins"][(ref, pin)][1][:-len("+no_connect")])}}
+            d = nc.diff_netlists(expected, after)
+            self.assertEqual(d["failures"], [], d)
+            self.assertTrue(old_net.startswith("unconnected-("), old_net)
+
+
+if __name__ == "__main__":
+    unittest.main()

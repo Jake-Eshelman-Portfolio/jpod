@@ -144,6 +144,8 @@ class LibPin:
     body_style: int    # 0 = common to all body styles
     x: int             # library frame (Y up), IU
     y: int
+    angle: int = 0     # direction from the connection point towards the body, library frame
+
 
 
 @dataclass
@@ -168,6 +170,8 @@ class SymbolInst:
     body_style: int
     is_power: bool
     pins: list[tuple[str, str, tuple[int, int]]] = field(default_factory=list)  # (num, name, abs pos)
+    # pin number -> unit vector (schematic frame, Y down) pointing from the pin end into the body
+    pin_dirs: dict[str, tuple[int, int]] = field(default_factory=dict)
 
 
 @dataclass
@@ -250,7 +254,8 @@ def _lib_pins(lib_symbols, lib_key: str) -> list[LibPin]:
             num = child(p, "number")
             nm = child(p, "name")
             pins.append(LibPin(number=str(num[1]) if num else "", name=str(nm[1]) if nm else "",
-                               unit=unit, body_style=style, x=to_iu(at[1]), y=to_iu(at[2])))
+                               unit=unit, body_style=style, x=to_iu(at[1]), y=to_iu(at[2]),
+                               angle=int(round(float(at[3]))) % 360 if len(at) > 3 else 0))
 
     collect(entry, 0, 0)
     for sub in children(entry, "symbol"):
@@ -300,6 +305,8 @@ def load_sheet(path: str | Path) -> Sheet:
                     continue
                 dx, dy = transform_pin(lp.x, lp.y, inst.rot, inst.mirror)
                 inst.pins.append((lp.number, lp.name, (ax + dx, ay + dy)))
+                ux, uy = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}[lp.angle]   # library frame, Y up
+                inst.pin_dirs[lp.number] = transform_pin(ux, uy, inst.rot, inst.mirror)
             symbols.append(inst)
         elif h in ("wire", "bus"):
             pts = [_xy(p) for p in child(node, "pts")[1:] if head(p) == "xy"]

@@ -66,7 +66,8 @@ PROJECT_DIR_REL = "hardware/KiCAD/jpod-v1.0"
 ROOT_SHEET_NAME = "jpod-v1.0.kicad_sch"
 WORK_DIR_REL = "hardware/KiCAD/.netcheck"
 REPORTS_DIR_REL = "hardware/KiCAD/netcheck_reports"
-BATCH_KINDS = ("grid", "layout", "labels", "annotate", "other")
+AUDIT_BASELINE_REL = "hardware/KiCAD/audit_baseline.json"   # owned by sch_audit.py
+BATCH_KINDS = ("grid", "layout", "labels", "annotate", "other", "circuit")
 
 PASS, FAIL, WARN, ERROR = 0, 1, 2, 3
 
@@ -439,13 +440,109 @@ def _export_state(cli: str, root: Path, work: Path, tag: str, with_pdf: bool = T
     return {"netlist": nl, "erc": erc, "sheets": sheets, "xml": xml_p, "erc_path": erc_p, "pdf": pdf_p}
 
 
+def parse_pin(s: str) -> tuple[str, str]:
+    if "." not in s:
+        raise ToolError(f"pin {s!r} must look like REF.PIN (e.g. U1.25)")
+    ref, pin = s.rsplit(".", 1)
+    return ref, pin
+
+
+def resolve_merges(nl: dict, spec: dict) -> list[dict]:
+    """Validate an expected-change spec against the *before* netlist.
+
+    spec = {"description": str, "merges": [{"name": NET, "why": str, "pins": ["REF.PIN", ...]}, ...]}
+    Each merge lists at least one pin from every before-net that must end up joined; the
+    joined net must be named NET. Every pin must exist, every merge must join at least two
+    different nets, and no net may take part in two merges (that would be one merge).
+    """
+    merges = spec.get("merges")
+    if not isinstance(merges, list) or not merges:
+        raise ToolError("expect spec needs a non-empty 'merges' list")
+    net_of = {node: n["name"] for n in nl["nets"] for node in n["nodes"]}
+    used: dict[str, str] = {}
+    out = []
+    for m in merges:
+        name, pins = m.get("name"), m.get("pins")
+        if not name or not isinstance(pins, list) or len(pins) < 2:
+            raise ToolError(f"each merge needs a 'name' and at least two 'pins': {m}")
+        nets = set()
+        for p in pins:
+            key = parse_pin(p)
+            if key not in net_of:
+                raise ToolError(f"merge {name!r}: pin {p} does not exist in the before netlist")
+            nets.add(net_of[key])
+        if len(nets) < 2:
+            raise ToolError(f"merge {name!r}: pins {pins} are already on one net ({nets.pop()})")
+        for n in nets:
+            if n in used:
+                raise ToolError(f"net {n!r} appears in two merges ({used[n]!r} and {name!r})")
+            used[n] = name
+        out.append({"name": name, "why": m.get("why", ""), "pins": pins, "nets_before": sorted(nets)})
+    all_names = {n["name"] for n in nl["nets"]}
+    for m in out:
+        if m["name"] in all_names and m["name"] not in m["nets_before"]:
+            raise ToolError(f"merge target name {m['name']!r} is already used by an unrelated net")
+    return out
+
+
+NC_SUFFIX = "+no_connect"
+
+
+def resolve_expect(nl: dict, spec: dict) -> dict:
+    """Validate a whole expected-change spec against the before netlist.
+
+    Besides "merges", a spec may list "no_connect_removed": ["REF.PIN", ...], pins whose
+    no-connect flag is deliberately removed (KiCad records the flag in the pin type).
+    """
+    if not str(spec.get("description", "")).strip():
+        raise ToolError("expect spec needs a 'description' (it becomes the Intentional-Circuit-Change reason)")
+    unknown = set(spec) - {"description", "merges", "no_connect_removed"}
+    if unknown:
+        raise ToolError(f"expect spec has unknown keys {sorted(unknown)}")
+    merges = resolve_merges(nl, spec)
+    ncr = []
+    for p in spec.get("no_connect_removed", []):
+        key = parse_pin(p)
+        if key not in nl["pins"]:
+            raise ToolError(f"no_connect_removed: pin {p} does not exist in the before netlist")
+        if not nl["pins"][key][1].endswith(NC_SUFFIX):
+            raise ToolError(f"no_connect_removed: pin {p} has no no-connect flag (type {nl['pins'][key][1]!r})")
+        if not any(p in m["pins"] for m in merges):
+            raise ToolError(f"no_connect_removed: pin {p} must also be listed in a merge")
+        ncr.append(p)
+    return {"description": spec["description"].strip(), "merges": merges, "no_connect_removed": ncr}
+
+
+def apply_expect(nl: dict, expect: dict) -> dict:
+    """The netlist we expect after the change: `nl` with exactly these nets joined
+    and exactly these no-connect flags removed. Everything else is unchanged."""
+    nets = {n["name"]: list(n["nodes"]) for n in nl["nets"]}
+    for m in expect["merges"]:
+        union = []
+        for name in m["nets_before"]:
+            union += nets.pop(name)
+        nets[m["name"]] = union
+    pins = dict(nl["pins"])
+    for p in expect.get("no_connect_removed", []):
+        key = parse_pin(p)
+        fn, ty = pins[key]
+        pins[key] = (fn, ty[: -len(NC_SUFFIX)])
+    return {**nl, "nets": [{"name": k, "nodes": sorted(v)} for k, v in nets.items()], "pins": pins}
+
+
 def cmd_snapshot(a) -> int:
     proj, root, work = project_paths()
     if a.kind not in BATCH_KINDS:
         raise ToolError(f"--kind must be one of {BATCH_KINDS}")
+    if (a.kind == "circuit") != bool(a.expect):
+        raise ToolError("--expect (the intended merges) is required for --kind circuit and only allowed there")
     declared = [s.strip() for s in a.sheets.split(",") if s.strip()]
     if not declared:
         raise ToolError("--sheets must name at least one sheet file")
+    declared_files = [f.strip().replace("\\", "/") for f in (a.files or "").split(",") if f.strip()]
+    for f in declared_files:
+        if not f.startswith(KICAD_DIR_REL + "/") or ".." in f.split("/"):
+            raise ToolError(f"--files entries must be repo-relative paths under {KICAD_DIR_REL}/: {f!r}")
     dirty = git_dirty_paths(KICAD_DIR_REL)
     if dirty:
         raise ToolError("hardware/KiCAD has uncommitted changes; commit or restore them first:\n  "
@@ -463,12 +560,17 @@ def cmd_snapshot(a) -> int:
     for s in declared:
         if s not in st["sheets"]:
             raise ToolError(f"declared sheet {s!r} is not part of the hierarchy {st['sheets']}")
+    expect = None
+    if a.expect:
+        expect = resolve_expect(st["netlist"], json.loads(Path(a.expect).read_text(encoding="utf-8")))
     head_sha = git("rev-parse", "HEAD").stdout.strip()
     branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     batch = {
         "slug": a.batch,
         "kind": a.kind,
         "declared_sheets": declared,
+        "declared_files": declared_files,
+        "expect": expect,
         "hierarchy_sheets": st["sheets"],
         "start_sha": head_sha,
         "branch": branch,
@@ -487,8 +589,32 @@ def cmd_snapshot(a) -> int:
     print(f"  ERC violations {batch['erc_total']}")
     for s in declared:
         print(f"  off-grid points in {s}: {batch['offgrid'][s]['total']}")
+    for f in declared_files:
+        print(f"  may also change: {f}")
+    if expect:
+        print(f"  intended circuit change: {expect['description']}")
+        for m in expect["merges"]:
+            print(f"    merge -> {m['name']}: {' + '.join(m['nets_before'])}")
+        for p in expect["no_connect_removed"]:
+            print(f"    remove no-connect flag on {p}")
     print(f"  before files in {work}")
     return PASS
+
+
+def _run_audit(nl: dict, erc_path: Path, failures: list[str], info: list[str]) -> dict | None:
+    """Apply the sch_audit ratchet to an exported state (worktree baseline)."""
+    base_path = REPO / AUDIT_BASELINE_REL
+    if not base_path.is_file():
+        info.append(f"audit skipped: no baseline at {AUDIT_BASELINE_REL}")
+        return None
+    import sch_audit  # local import: sch_audit imports this module
+    r = sch_audit.compare(sch_audit.audit(nl, erc_path), sch_audit.load_baseline(base_path))
+    for f in r["new"]:
+        failures.append(f"audit: new finding {f.id}: {f.message}")
+    for i in r["resolved"]:
+        failures.append(f"audit: {i} is resolved; run `sch_audit.py prune` "
+                        f"(and declare --files {sch_audit.BASELINE_REL})")
+    return {"total": r["total"], "known": r["known"], "new": [f.id for f in r["new"]], "resolved": r["resolved"]}
 
 
 def _load_batch(work: Path) -> dict:
@@ -515,11 +641,11 @@ def run_check(with_pdf: bool = True) -> dict:
         failures.append(f"HEAD moved since snapshot: {batch['start_sha'][:12]} -> {head_sha[:12]}")
 
     proj_rel = PROJECT_DIR_REL.rstrip("/") + "/"
-    allowed = {proj_rel + s for s in batch["declared_sheets"]}
+    allowed = {proj_rel + s for s in batch["declared_sheets"]} | set(batch.get("declared_files", []))
     changed = git_dirty_paths(KICAD_DIR_REL)
     outside = [p for p in changed if p not in allowed]
     for p in outside:
-        failures.append(f"scope: {p} changed but is not a declared sheet of this batch")
+        failures.append(f"scope: {p} changed but is not a declared sheet or file of this batch")
     if not changed:
         info.append("no files changed since snapshot")
 
@@ -527,12 +653,22 @@ def run_check(with_pdf: bool = True) -> dict:
     failures += [f"validation: {v}" for v in
                  validate_sheets(cli, proj, sorted(set(batch["hierarchy_sheets"]) | set(after["sheets"])))]
     before_nl = load_netlist(work / "before.xml")
-    nd = diff_netlists(before_nl, after["netlist"])
-    failures += nd["failures"]
+    if netlist_hash(before_nl) != batch["netlist_sha256"]:
+        failures.append("before.xml no longer matches the hash recorded at snapshot time (work dir tampered?)")
+    expect = batch.get("expect")
+    if expect:
+        # Circuit batch: the result must equal "before with exactly the declared merges".
+        reference = apply_expect(before_nl, expect)
+        info.append(f"intended circuit change: {len(expect['merges'])} declared merge(s); "
+                    f"everything else must be unchanged")
+    else:
+        reference = before_nl
+    nd = diff_netlists(reference, after["netlist"])
+    failures += [("not as declared: " if expect else "") + f for f in nd["failures"]]
     warnings += nd["warnings"]
     info += nd["info"]
-    if nd["hash_a"] != batch["netlist_sha256"]:
-        failures.append("before.xml no longer matches the hash recorded at snapshot time (work dir tampered?)")
+
+    audit_summary = _run_audit(after["netlist"], after["erc_path"], failures, info)
 
     ed = diff_erc(load_erc(work / "erc_before.json"), after["erc"])
     failures += ed["failures"]
@@ -576,8 +712,10 @@ def run_check(with_pdf: bool = True) -> dict:
         "batch": batch,
         "head_sha": head_sha,
         "kicad_cli_version": version,
-        "netlist_sha256_before": nd["hash_a"],
+        "netlist_sha256_before": netlist_hash(before_nl),
+        "netlist_sha256_expected": nd["hash_a"],
         "netlist_sha256_after": nd["hash_b"],
+        "audit": audit_summary,
         "erc": {"before": ed["before"], "after": ed["after"],
                 "total_before": ed["total_before"], "total_after": ed["total_after"]},
         "offgrid_before": {s: og_before[s]["total"] for s in og_before},
@@ -597,7 +735,12 @@ def print_check(result: dict) -> None:
     b = result["batch"]
     print(f"netcheck {result['status']}: batch '{b['slug']}' ({b['kind']}), sheets {', '.join(b['declared_sheets'])}")
     print(f"  netlist sha256 before {result['netlist_sha256_before']}")
+    if b.get("expect"):
+        print(f"                 expect {result['netlist_sha256_expected']}  (before + declared merges)")
     print(f"                 after  {result['netlist_sha256_after']}")
+    if result.get("audit"):
+        a = result["audit"]
+        print(f"  audit findings {a['total']} ({a['known']} known, {len(a['new'])} new, {len(a['resolved'])} resolved)")
     print(f"  ERC violations {result['erc']['total_before']} -> {result['erc']['total_after']}")
     for s in b["declared_sheets"]:
         print(f"  off-grid points on {s}: {result['offgrid_before'][s]} -> {result['offgrid_after'][s]}")
@@ -658,13 +801,16 @@ def cmd_report(a) -> int:
         "decision": a.decision,
         "accepted_warnings": result["warnings"] if a.accept_warnings else [],
         "note": a.note or "",
-        **{k: result[k] for k in ("status", "checked", "head_sha", "kicad_cli_version",
-                                  "netlist_sha256_before", "netlist_sha256_after", "erc",
-                                  "offgrid_before", "offgrid_after", "changed_files",
-                                  "failures", "warnings", "info")},
-        "batch": {k: result["batch"][k] for k in ("slug", "kind", "declared_sheets", "start_sha", "branch",
-                                                   "kicad_cli_version", "created")},
+        **{k: result.get(k) for k in ("status", "checked", "head_sha", "kicad_cli_version",
+                                      "netlist_sha256_before", "netlist_sha256_expected",
+                                      "netlist_sha256_after", "erc", "audit",
+                                      "offgrid_before", "offgrid_after", "changed_files",
+                                      "failures", "warnings", "info")},
+        "batch": {k: result["batch"].get(k) for k in ("slug", "kind", "declared_sheets", "declared_files",
+                                                       "expect", "start_sha", "branch",
+                                                       "kicad_cli_version", "created")},
     }
+    expect = report["batch"].get("expect")
     jpath, mpath = reports / f"{stem}.json", reports / f"{stem}.md"
     jpath.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     b = report["batch"]
@@ -679,7 +825,22 @@ def cmd_report(a) -> int:
         f"- Netlist SHA-256 before: `{report['netlist_sha256_before']}`",
         f"- Netlist SHA-256 after:  `{report['netlist_sha256_after']}`",
         f"- ERC violations: {report['erc']['total_before']} -> {report['erc']['total_after']}",
+        *([f"- Audit findings: {report['audit']['total']} (all known to the baseline)"] if report.get("audit") else []),
         "",
+        *([f"## Intended circuit change",
+           "",
+           f"{expect['description']}",
+           "",
+           f"Verified: the after netlist equals the before netlist with exactly these merges "
+           f"(expected SHA-256 `{report['netlist_sha256_expected']}`).",
+           "",
+           "| Joined net | Nets before | Why |",
+           "|---|---|---|",
+           *[f"| `{m['name']}` | {', '.join(f'`{n}`' for n in m['nets_before'])} | {m['why']} |"
+             for m in expect["merges"]],
+           *([""] + [f"No-connect flag removed: `{p}`" for p in expect.get("no_connect_removed", [])]
+             if expect.get("no_connect_removed") else []),
+           ""] if expect else []),
         "## Off-grid connection points",
         "",
         "| Sheet | Before | After |",
@@ -707,6 +868,8 @@ def cmd_report(a) -> int:
     print(f"wrote {rel_j}")
     print(f"wrote {mpath.relative_to(REPO).as_posix()}")
     print("commit trailers:")
+    if expect:
+        print(f"Intentional-Circuit-Change: {expect['description']}")
     print(f"Netlist-SHA256: {report['netlist_sha256_after']}")
     print(f"Netcheck-Report: {rel_j}")
     return PASS
@@ -783,10 +946,22 @@ def _export_tree_hash(cli: str, tree_dir: Path, tmp: Path, tag: str) -> dict | N
     return load_netlist(out)
 
 
+def _hook_audit(cli: str, staged_dir: Path, tmp: Path, nl: dict) -> list[str]:
+    """Audit ratchet on the staged tree, against the *staged* baseline (empty list = pass)."""
+    import sch_audit  # local import: sch_audit imports this module
+    base = staged_dir / AUDIT_BASELINE_REL
+    if not base.is_file():
+        return []
+    erc_p = tmp / "staged_erc.json"
+    export_erc(cli, staged_dir / PROJECT_DIR_REL / ROOT_SHEET_NAME, erc_p)
+    r = sch_audit.compare(sch_audit.audit(nl, erc_p), sch_audit.load_baseline(base))
+    return [] if r["status"] == PASS else sch_audit.format_result(r)
+
+
 def hook_commit_msg(msgfile: Path) -> int:
     staged = git("diff", "--cached", "--name-only", "-z").stdout.split("\0")
     sch = [p for p in staged if p.endswith(".kicad_sch")]
-    if not sch:
+    if not sch and AUDIT_BASELINE_REL not in staged:
         return PASS
     proj_rel = PROJECT_DIR_REL.rstrip("/") + "/"
     outside = [p for p in sch if not p.startswith(proj_rel)]
@@ -800,7 +975,7 @@ def hook_commit_msg(msgfile: Path) -> int:
         staged_dir, head_dir = tmp / "staged", tmp / "head"
         staged_dir.mkdir()
         head_dir.mkdir()
-        files = git("ls-files", "-z", "--", PROJECT_DIR_REL).stdout
+        files = git("ls-files", "-z", "--", PROJECT_DIR_REL, AUDIT_BASELINE_REL).stdout
         r = subprocess.run(["git", "checkout-index", "-z", "--stdin", f"--prefix={staged_dir.as_posix()}/"],
                            cwd=str(REPO), input=files, capture_output=True, text=True)
         if r.returncode != 0:
@@ -823,6 +998,11 @@ def hook_commit_msg(msgfile: Path) -> int:
         if invalid:
             print("netcheck hook: staged schematic files do not validate:\n  " + "\n  ".join(invalid)
                   + "\nCommit rejected.", file=sys.stderr)
+            return FAIL
+        audit_problems = _hook_audit(cli, staged_dir, tmp, staged_nl)
+        if audit_problems:
+            print("netcheck hook: the staged schematic does not match the audit baseline:\n"
+                  + "\n".join(audit_problems) + "\nCommit rejected.", file=sys.stderr)
             return FAIL
         head_nl = _export_tree_hash(cli, head_dir, tmp, "head")
 
@@ -869,6 +1049,9 @@ def main(argv=None) -> int:
     p.add_argument("--batch", required=True, help="short slug, e.g. power-grid-1")
     p.add_argument("--sheets", required=True, help="comma-separated sheet files this batch may change")
     p.add_argument("--kind", default="other", choices=BATCH_KINDS)
+    p.add_argument("--files", default="", help="comma-separated extra repo-relative files under hardware/KiCAD "
+                                               "this batch may change (e.g. the audit baseline, .kicad_pro)")
+    p.add_argument("--expect", help="JSON spec of the intended merges (required for --kind circuit)")
     p.set_defaults(fn=cmd_snapshot)
     p = sub.add_parser("check")
     p.add_argument("--json", action="store_true")
