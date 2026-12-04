@@ -1,0 +1,89 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [
+    "net renamed: '/storage/PU2' -> '/storage/SD_DAT2' (pins J1.1, R5.1)",
+    "net renamed: '/storage/PU1' -> '/storage/SD_DAT1' (pins J1.8, R8.1)"
+  ],
+  "note": "User chose 'Apply and commit' after reviewing the dry-run render; renames PU1->SD_DAT1 and PU2->SD_DAT2 accepted (the alternative 'keep PU1/PU2' was offered). Commit only if identical to the dry run: verified (byte-identical file, same hash).",
+  "status": "WARN",
+  "checked": "2026-12-03T21:45:05-06:00",
+  "head_sha": "5bae4e047289b8be5278e01058f29376c17a72f4",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "4b5b52979ec6c56fee937d0706e8850402752bbb08ca27825e33b6db7df89d26",
+  "netlist_sha256_expected": "4b5b52979ec6c56fee937d0706e8850402752bbb08ca27825e33b6db7df89d26",
+  "netlist_sha256_after": "4b5b52979ec6c56fee937d0706e8850402752bbb08ca27825e33b6db7df89d26",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 13,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3
+    },
+    "after": {
+      "warning:footprint_link_issues": 13,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3
+    },
+    "total_before": 18,
+    "total_after": 18
+  },
+  "audit": {
+    "total": 18,
+    "known": 18,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 0,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/jpod-v1.0/jpod-v1.0.kicad_pro": {
+      "before_blob": "9fe43c7a5303b961d8aa3504b6dba9867a7ba3d6",
+      "after_blob": "9ff021127cc24158d9ec608482030b2d2ee815dd",
+      "after_worktree_sha256": "1f54a73a3a762636e9dfc6a4340d8492b8279bf595bda30caf284d92040a6eae"
+    },
+    "hardware/KiCAD/jpod-v1.0/storage.kicad_sch": {
+      "before_blob": "a6252d1f45a45bbf98762937827c1eb140d62f52",
+      "after_blob": "9ab1790428d38a703bf2af2aadc07e770d946326",
+      "after_worktree_sha256": "cf0d717c806c411bc55fbaf000afaeea52d1645a293914723aa380ab61e7b61c"
+    }
+  },
+  "failures": [],
+  "warnings": [
+    "net renamed: '/storage/PU2' -> '/storage/SD_DAT2' (pins J1.1, R5.1)",
+    "net renamed: '/storage/PU1' -> '/storage/SD_DAT1' (pins J1.8, R8.1)"
+  ],
+  "info": [],
+  "batch": {
+    "slug": "storage-sd-pullups",
+    "kind": "layout",
+    "declared_sheets": [
+      "storage.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/jpod-v1.0/jpod-v1.0.kicad_pro"
+    ],
+    "expect": null,
+    "start_sha": "5bae4e047289b8be5278e01058f29376c17a72f4",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T21:44:58-06:00"
+  }
+}
