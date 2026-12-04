@@ -1,0 +1,112 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "connections approved by the user in session (pin-map / datasheet matched); result verified equal to the declared merges",
+  "status": "PASS",
+  "checked": "2026-12-03T19:33:34-06:00",
+  "head_sha": "8216db7279f9dd7461c781866ee93e7a39dd1503",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "053e6a7e92d1a72baa5b022ca0a9df86038e049987976e3e1b391d5a0a87447e",
+  "netlist_sha256_expected": "b47e39d8130bb5238632974fb1ed3eca983969ac47b591393d9a400e103c9e3e",
+  "netlist_sha256_after": "b47e39d8130bb5238632974fb1ed3eca983969ac47b591393d9a400e103c9e3e",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 1,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 1
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3
+    },
+    "total_before": 25,
+    "total_after": 23
+  },
+  "audit": {
+    "total": 23,
+    "known": 23,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/audit_baseline.json": {
+      "before_blob": "af459f62fa34bc2bc9227d259150a02d2c7a8c7a",
+      "after_blob": "b9521745a09955f62f81bd536ea22ccd6bf99c5f",
+      "after_worktree_sha256": "aa63a9f1903b519eac5a692f97c505d44a73af64c0a1850aabc4dcfc220e6a3b"
+    },
+    "hardware/KiCAD/jpod-v1.0/power.kicad_sch": {
+      "before_blob": "35e1c0b620673cc4d5b54351a7ec0a7e958c04c0",
+      "after_blob": "2f31c4293d027b271aedf627005ea0241f4c1b30",
+      "after_worktree_sha256": "32bd23d1d79e1900d9a85d86e53a1695286f94cb975c5b0d90b6a226238051dd"
+    },
+    "hardware/KiCAD/jpod-v1.0/usb_uart.kicad_sch": {
+      "before_blob": "ed41711e1473d13b49eabd0ee5dd28126edb9a8b",
+      "after_blob": "2cd4b32e9dc99e7802b1ddb2c2b8eaeb0c4f712d",
+      "after_worktree_sha256": "117d89aa67b0ca3ac807d53557446d9d0e6be324be6eaf8adaa90390e88d707f"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [
+    "intended circuit change: 1 declared merge(s); everything else must be unchanged",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'VSYS' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /usb_uart/: Global Label 'VSYS'; Label 'VSYS' (x1)"
+  ],
+  "batch": {
+    "slug": "usb-vbus-sense",
+    "kind": "circuit",
+    "declared_sheets": [
+      "power.kicad_sch",
+      "usb_uart.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/audit_baseline.json"
+    ],
+    "expect": {
+      "description": "feed the CP2102N VBUS-sense divider from USB VBUS instead of VSYS",
+      "merges": [
+        {
+          "name": "USB_VBUS",
+          "why": "CP2102N VBUS pin senses cable presence; VSYS is live on battery (user decision)",
+          "pins": [
+            "J5.A4_B9",
+            "R58.2"
+          ],
+          "nets_before": [
+            "/power/VBUS",
+            "VSYS"
+          ]
+        }
+      ],
+      "no_connect_removed": []
+    },
+    "start_sha": "8216db7279f9dd7461c781866ee93e7a39dd1503",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T19:33:24-06:00"
+  }
+}

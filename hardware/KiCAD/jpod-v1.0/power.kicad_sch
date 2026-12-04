@@ -4835,25 +4835,53 @@
 		)
 		(uuid "09eb9c6a-896c-4cf1-b4ef-e635fc554ef4")
 	)
-	(label "VBUS"
-		(at 140.97 95.25 0)
+	(global_label "USB_VBUS"
+		(shape passive)
+		(at 140.97 95.25 90)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "0b2796c8-ab31-4e56-b287-142f1e7db2cf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 140.97 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
-	(label "VBUS"
+	(global_label "USB_VBUS"
+		(shape passive)
 		(at 274.066 157.861 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "0ccbb4e1-138f-49ab-a688-6a4bb3c4d9bb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 274.066 157.861 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(label "VSYS"
 		(at 325.247 161.036 0)
@@ -5063,25 +5091,53 @@
 			)
 		)
 	)
-	(label "VBUS"
+	(global_label "USB_VBUS"
+		(shape passive)
 		(at 147.32 124.46 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "a2491186-250c-4e1d-8451-97564c34d8a3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 147.32 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
-	(label "VBUS"
+	(global_label "USB_VBUS"
+		(shape passive)
 		(at 125.73 99.06 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "a6ef39b7-e913-4cbe-ad9e-ae93bcabcdc2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.73 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(label "DN"
 		(at 138.43 134.62 0)
@@ -5093,15 +5149,29 @@
 		)
 		(uuid "a816ca72-5bbb-43b8-ac08-fae812f9a1b4")
 	)
-	(label "VBUS"
-		(at 269.875 140.843 180)
+	(global_label "USB_VBUS"
+		(shape passive)
+		(at 269.875 140.843 90)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left)
 		)
 		(uuid "a88fe758-3d1a-4217-9ff9-71d1d9ca3843")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 269.875 140.843 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(label "VSYS"
 		(at 273.05 96.647 180)

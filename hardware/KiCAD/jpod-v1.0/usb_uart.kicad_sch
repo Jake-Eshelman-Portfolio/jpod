@@ -2348,7 +2348,7 @@
 			)
 		)
 	)
-	(global_label "VSYS"
+	(global_label "USB_VBUS"
 		(shape input)
 		(at 180.34 88.9 0)
 		(fields_autoplaced yes)

@@ -91,11 +91,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning footprint_link_issues on /: Symbol D2 [APT1608SGC]"
     },
-    "erc:isolated_pin_label:369733335e3a": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'VSYS'"
-    },
     "erc:lib_symbol_mismatch:9102b5e606f7": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -120,21 +115,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning pin_to_pin on /power/: Symbol #FLG04 Pin 1 [pwr, Power output, Line]; Symbol U4 Pin 3 [BAT_3, Bidirectional, Line]"
-    },
-    "erc:same_local_global_label:54f406aa6800": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /usb_uart/: Global Label 'VSYS'; Label 'VSYS'"
-    },
-    "isolated-net:VSYS": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'VSYS' is named by a label but has only one pin: R58.2"
-    },
-    "split-name:VSYS": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'VSYS' exists as 2 separate nets (not connected to each other): /power/VSYS {C17.1, C20.2, C21.2, C22.2, R20.1, R21.1, S1.1, U4.10, U4.11, U4.5, U5.1, U5.10, U5.11, U5.13}; VSYS {R58.2}"
     }
   }
 }
