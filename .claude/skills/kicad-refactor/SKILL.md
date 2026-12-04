@@ -14,10 +14,11 @@ Refactors are guarded by a netlist invariant: snapshot the netlist before, edit,
 1. Close KiCad.
 2. `python hardware/helper_scripts/generate-netlist.py --label before`
 3. Write `style.json` + a layout plan (real ones live in `hardware/ai_refactor/plans/`; use a generator script like `plans/gen_audio.py` when positions depend on regrouped pins).
-4. Preview first: copy the project into a NEW folder `hardware/invariants/preview_<sheet>_vN/` (deleting is blocked; never reuse a folder, and copy with `cp -r src/. dst/`), point the plan's `sheet` at the copy, run `apply_plan.py`, then look at it: `render.py` (KiCad PDF, view the page) or `preview_png.py SHEET OUT.png` (rough matplotlib fallback when kicad-cli isn't available). Iterate on the plan until it looks right; show the user.
-5. Apply for real: `python hardware/ai_refactor/apply_plan.py PLAN.json --style STYLE.json`
-6. `python hardware/helper_scripts/check_refactor.py --erc-errors-only`
-7. On FAIL: fix, or `python hardware/helper_scripts/revert_kicad_refactor.py`. On PASS: open in KiCad, then commit (`check_refactor.py --archive` tidies snapshots).
+4. Iterate fast: `python hardware/ai_refactor/variants.py plans/x_a.json plans/x_b.json --style plans/style_gamegear.json --zoom --out hardware/invariants/x_variants.png` applies each plan IN MEMORY (no project copy, nothing written) and renders them side by side with connectivity/unrouted/crossings/overlaps/off-page in each title (~4 s). Generate several variants (e.g. `plans/gen_display.py` writes display_a/display_b) and show the user the grid. Only a variant whose title says OK and unrouted 0 is a candidate.
+5. Optional KiCad preview of the chosen variant: copy the project into a NEW folder `hardware/invariants/preview_<sheet>_vN/` (deleting is blocked; never reuse a folder, and copy with `cp -r src/. dst/`), point the plan's `sheet` at the copy, run `apply_plan.py`, then look at it: `render.py` (KiCad PDF, view the page) or `preview_png.py SHEET OUT.png` (rough matplotlib fallback when kicad-cli isn't available). Iterate on the plan until it looks right; show the user.
+6. Apply for real: `python hardware/ai_refactor/apply_plan.py PLAN.json --style STYLE.json`
+7. `python hardware/helper_scripts/check_refactor.py --erc-errors-only`
+8. On FAIL: fix, or `python hardware/helper_scripts/revert_kicad_refactor.py`. On PASS: open in KiCad, then commit (`check_refactor.py --archive` tidies snapshots).
 
 ## Rules (current scope: Stage 1, one sheet at a time, geometry/layout only)
 
@@ -43,6 +44,10 @@ Refactors are guarded by a netlist invariant: snapshot the netlist before, edit,
 - Gaps make pin spacing match the part they wire to (DAC HPR/HPL `["30", null, null, "27"]` = J4.3/J4.2, 7.62 mm).
 - `regroup` pads the body corners automatically so pin names never collide; expect a roomier body.
 - Standard regulator symbol: IN (+EN) left, OUT right, GND bottom.
+
+### Connectors
+- Connector exception: each pin goes straight out to its own label or rail symbol, and those symbols face the pin (pointing away from the connector), so a 20+ pin header stays one clean column. Tied ground pins share one GND. One-rail-per-net with long vertical rails was tried on the LCD header and rejected (crossings, unroutable).
+- Nothing routes behind a connector: add a `keepout` rectangle on its back side.
 
 ### Wiring
 - **Wires over local labels.** Within a sheet connect with wires (`wire_local_labels`, default on: one label kept on the wire, net name unchanged). Global labels stay; they cross sheets.
@@ -80,7 +85,7 @@ Refactors are guarded by a netlist invariant: snapshot the netlist before, edit,
 `apply_plan.py PLAN.json [--style S.json] [--out F] [--dry-run] [--force]` runs:
 merge same-name local-label islands (`wire_local_labels`) -> `join` same-net islands (one power symbol kept) -> regroup pins (`pin_sides`) -> place parts (`at`/`rot`/`mirror`; `near: "U1.38"` + `dist`; `align: ["J4.3", "U3.30"]` + `dist` + optional `offset`) -> snap -> items attached to a pin follow it (power symbols face outward, `orient_power`; parts placed by the plan are not moved) -> wired single-pin satellites follow a moved pin (`stub_mm`) -> labels moved by name (`labels`) -> drop duplicate labels/power symbols, rip up wires/junctions -> route each island -> color by style class regex -> junctions -> refuses to save if the sheet's connectivity changed (same-net islands count as one net). The project library is written only when the sheet saves. Exit 0 only if connectivity unchanged and nothing unrouted.
 
-Plan keys: `sheet`, `snap`, `orient_power`, `stub_mm`, `wire_local_labels`, `join`, `pin_sides`, `parts`, `labels`, `texts` (move text notes by content: `{"match": "...", "at": [x, y]}`; notes don't move otherwise), `fields` (`{"U3": {"Reference": [x, y, seen_angle]}}` or `{"at": [x, y], "angle": 0, "size": 1.0, "justify": "left"}`), `standard_power_text` (default on), `net_order`. Style: `{"colors": {class: "#rrggbb"}, "classes": {class: [regex, ...]}}`.
+Plan keys: `sheet`, `snap`, `orient_power`, `stub_mm`, `wire_local_labels`, `join`, `pin_sides`, `parts`, `labels`, `texts` (move text notes by content: `{"match": "...", "at": [x, y]}`; notes don't move otherwise), `keepout` (`[[x1, y1, x2, y2]]` areas the router avoids), `fields` (`{"U3": {"Reference": [x, y, seen_angle]}}` or `{"at": [x, y], "angle": 0, "size": 1.0, "justify": "left"}`), `standard_power_text` (default on), `net_order`. Style: `{"colors": {class: "#rrggbb"}, "classes": {class: [regex, ...]}}`.
 
 Modules:
 - `sexpr.py`: lossless S-expression parse/dump (`dump(parse(t)) == t`); new nodes written KiCad-style. Not a library to grow; KiCad meaning lives in `sch_model.py`.
@@ -91,7 +96,7 @@ Modules:
 - `symbol_pins.py`: `current_layout`, `regroup(sym, {left/right/top/bottom: [pin, [stacked], null gap]})`, `regroup_symbol`. Rectangular IC symbols only; unlisted pins keep their side.
 - `router.py`: grid A* on 1.27 mm; walls = symbol graphics + pin lines; crossings allowed, no overlap/turn/end on another net; bends and crossings cost extra; wires leave pins outward.
 - `layout_checks.py <sheet>`: off-page, off-grid, pin-mid-wire, dangling, overlaps, diagonal, missing junctions, crossings.
-- `render.py [sheet]` (KiCad PDF), `preview_png.py SHEET OUT.png` (matplotlib fallback, draws real field positions).
+- `render.py [sheet]` (KiCad PDF), `preview_png.py SHEET OUT.png` (matplotlib fallback, draws real field positions), `variants.py PLAN... --zoom` (in-memory side-by-side variants, the fast loop).
 - `buses.py`: net groups (numbered `A[0..15]`, prefix `SPI_*`) with their part pins; lists same-name nets that are NOT connected (known issue: sub-sheet local labels vs MCU global labels).
 - Tests: `python -m unittest discover hardware/ai_refactor/tests` (sandbox copies only).
 

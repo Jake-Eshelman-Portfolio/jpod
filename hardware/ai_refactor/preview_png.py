@@ -17,6 +17,13 @@ from sch_model import Sheet, lib_to_sch  # noqa: E402
 
 def draw(sheet, out):
     fig, ax = plt.subplots(figsize=(14, 10), dpi=110)
+    draw_ax(sheet, ax)
+    fig.tight_layout()
+    fig.savefig(out)
+
+
+def draw_ax(sheet, ax, page=True, title=None):
+    """Draw one sheet onto a matplotlib axis."""
     for part in sheet.parts:
         sym = sheet._lib_node(part.lib_key)
         if sym is None:
@@ -61,7 +68,7 @@ def draw(sheet, out):
     for p in sheet.no_connects:
         ax.plot([p[0] - .6, p[0] + .6], [p[1] - .6, p[1] + .6], color="b", lw=1)
         ax.plot([p[0] - .6, p[0] + .6], [p[1] + .6, p[1] - .6], color="b", lw=1)
-    paper = sheet.root.first("paper")
+    paper = sheet.root.first("paper") if page else None
     size = {"A4": (297, 210), "A3": (420, 297), "A2": (594, 420)}.get(paper.arg(0) if paper else "", None)
     if size:
         ax.add_patch(plt.Rectangle((0, 0), *size, fill=False, color="#999999", lw=0.8, ls="--"))
@@ -70,8 +77,8 @@ def draw(sheet, out):
     ax.autoscale_view()
     ax.margins(0.05)
     ax.grid(True, lw=0.2, alpha=0.4)
-    fig.tight_layout()
-    fig.savefig(out)
+    if title:
+        ax.set_title(title, fontsize=10)
 
 
 if __name__ == "__main__":

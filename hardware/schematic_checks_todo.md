@@ -12,3 +12,4 @@
 - [ ] 
 - [ ] Decide test points (pins or via) to add (SPI bus, I2C, I2S power, etc.)
 - [ ] Check all bus wirings
+- [ ] In audio check that we probably need more caps on the XDD pins so that they all match with caps

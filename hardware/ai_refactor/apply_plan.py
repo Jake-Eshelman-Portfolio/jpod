@@ -26,6 +26,7 @@ Plan (layout_plan.json):
   "texts": [{"match": "These are for", "at": [90.17, 30.48]}],   # move text notes by content
   "fields": {"U3": {"Reference": [180.34, 113.03], "Value": [180.34, 115.57]},   # [x, y, seen angle]
              "R14": {"Reference": {"at": [95.25, 80.01], "size": 1.0, "justify": "left"}}},
+  "keepout": [[50, 70, 63.5, 135]],              # optional: rectangles (mm) the router avoids
   "net_order": ["GND"],                           # optional: route these nets first
   "orient_power": true,                           # power symbols on a pin face away from it (default)
   "stub_mm": 5.08                                 # optional: same stub length for every moved satellite
@@ -380,6 +381,8 @@ def apply(plan, style, sheet_path, out_path=None, dry_run=False, force=False):
     ops.delete_items(sheet, ("wire", "junction"))
     sheet.reload()
     router = Router(sheet)
+    for x1, y1, x2, y2 in plan.get("keepout") or []:     # areas wires must not enter, e.g. behind a connector
+        router._fill((x1, y1), (x2, y2))
     pins = {pp.key: pp for pp in sheet.pins()}
     labels = {_uuid(l.node): l for l in sheet.labels}
     nets = []
