@@ -116,11 +116,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'I/02'"
     },
-    "erc:isolated_pin_label:f58ec583ca65": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'ESP_IO0'"
-    },
     "erc:lib_symbol_mismatch:9102b5e606f7": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -160,11 +155,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "net '/power/D-' is named by a label but has only one pin: U8.4"
-    },
-    "isolated-net:/usb_uart/ESP_IO0": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/usb_uart/ESP_IO0' is named by a label but has only one pin: Q16.3"
     },
     "isolated-net:/usb_uart/I/01": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",

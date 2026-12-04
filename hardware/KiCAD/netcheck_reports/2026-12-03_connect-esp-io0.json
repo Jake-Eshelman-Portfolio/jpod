@@ -1,0 +1,115 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "connections approved by the user in session (pin-map / datasheet matched); result verified equal to the declared merges",
+  "status": "PASS",
+  "checked": "2026-12-03T19:32:02-06:00",
+  "head_sha": "11e0021d1e90192289db1adebcd73b651d549e3d",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "86164e52c7103afa09acccff82ce5666797571fd617c2d26cbdc5b01efa70b97",
+  "netlist_sha256_expected": "2f27b4c941711410ae06374e2081a032c5d205becece8fb53f2c3451215e5481",
+  "netlist_sha256_after": "2f27b4c941711410ae06374e2081a032c5d205becece8fb53f2c3451215e5481",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 6,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 1
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 5,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 1
+    },
+    "total_before": 30,
+    "total_after": 29
+  },
+  "audit": {
+    "total": 35,
+    "known": 35,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/audit_baseline.json": {
+      "before_blob": "84450d91044955d453dd785da5de01eadc556b69",
+      "after_blob": "8577d87ff0857ba9e4a75c39e6605dbb7feefbe9",
+      "after_worktree_sha256": "5c5df2959a18110edcc760be0675b57d9dcb939c18886e2f910ebb0a8db828e2"
+    },
+    "hardware/KiCAD/jpod-v1.0/mcu.kicad_sch": {
+      "before_blob": "df7528fc5247e0695f69e1c146672d4c4c5e1472",
+      "after_blob": "71ca31e6cfcc39a824eaa447e843e59166812cce",
+      "after_worktree_sha256": "09c68f2f2adb58b1d373685a5f0e86350773ab9988397bff918dfe7c6eec9633"
+    },
+    "hardware/KiCAD/jpod-v1.0/usb_uart.kicad_sch": {
+      "before_blob": "496d5df7058ec63b561ca45ec0bf788328ad090e",
+      "after_blob": "60c149cf301e72d01b6e38702f64625c081c8a83",
+      "after_worktree_sha256": "9a7f33aab0270d8fbd2a857727b7956440d42c37996bc6292ae105968bfd90d1"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [
+    "intended circuit change: 1 declared merge(s); everything else must be unchanged",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'ESP_IO0' (x1)"
+  ],
+  "batch": {
+    "slug": "connect-esp-io0",
+    "kind": "circuit",
+    "declared_sheets": [
+      "mcu.kicad_sch",
+      "usb_uart.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/audit_baseline.json"
+    ],
+    "expect": {
+      "description": "connect the auto-program transistor Q16 to ESP32 IO0 (boot strap)",
+      "merges": [
+        {
+          "name": "ESP_IO0",
+          "why": "Q16 collector pulls IO0 low for download mode",
+          "pins": [
+            "Q16.3",
+            "U1.25"
+          ],
+          "nets_before": [
+            "/usb_uart/ESP_IO0",
+            "unconnected-(U1-IO0-Pad25)"
+          ]
+        }
+      ],
+      "no_connect_removed": [
+        "U1.25"
+      ]
+    },
+    "start_sha": "11e0021d1e90192289db1adebcd73b651d549e3d",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T19:31:52-06:00"
+  }
+}
