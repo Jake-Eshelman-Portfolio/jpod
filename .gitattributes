@@ -1,3 +1,7 @@
 # Git hooks must keep LF line endings: Linux/WSL shells cannot run a script whose
 # first line is "#!/bin/sh\r" (core.autocrlf=true would otherwise give them CRLF).
 .githooks/* text eol=lf
+
+# Shell scripts are run from Linux/WSL (e.g. helper_scripts/partition_sd_card.sh), which
+# cannot run CRLF scripts either.
+*.sh text eol=lf

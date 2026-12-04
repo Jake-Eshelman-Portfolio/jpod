@@ -58,6 +58,18 @@ class DocsTests(unittest.TestCase):
         self.assertTrue(out.strip().endswith("eol: lf"), out)
         self.assertNotIn(b"\r\n", HOOK.read_bytes())
 
+    def test_shell_scripts_are_always_checked_out_with_lf(self):
+        import subprocess
+        scripts = subprocess.run(["git", "ls-files", "*.sh"], cwd=str(REPO), capture_output=True,
+                                 text=True, check=True).stdout.split()
+        self.assertGreaterEqual(len(scripts), 1)
+        for s in scripts:
+            with self.subTest(script=s):
+                attr = subprocess.run(["git", "check-attr", "eol", "--", s], cwd=str(REPO),
+                                      capture_output=True, text=True, check=True).stdout
+                self.assertTrue(attr.strip().endswith("eol: lf"), attr)
+                self.assertNotIn(b"\r\n", (REPO / s).read_bytes())
+
     def test_skill_and_hook_name_existing_tools(self):
         for doc in (SKILL, HOOK):
             refs = set(re.findall(r"hardware/tools/[\w./-]+?\.(?:py|md)\b", doc.read_text(encoding="utf-8")))
