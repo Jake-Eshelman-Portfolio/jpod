@@ -1,0 +1,196 @@
+# Schematic tools: netlist-equivalence guard
+
+These tools answer one question: **did the circuit described by the schematic change between
+two states?** They let people and LLMs tidy the KiCad schematics (grid snapping, layout,
+labels, notes) and prove that the circuit stayed the same. Real circuit changes are still
+allowed, but they have to be declared.
+
+The netlist is never stored or edited by hand. KiCad derives it from the `.kicad_sch`
+files on every `kicad-cli` export, so KiCad itself is the authority these tools rely on.
+
+Exact flags: `python <tool> --help` is the reference and is always up to date. This file
+explains *what* each part does and *why*.
+
+## One-time setup (each person, each clone)
+
+1. Put the KiCad **bin folder** on PATH (e.g. `C:\Program Files\KiCad\10.0\bin`), restart the
+   terminal, and check with `kicad-cli version` (expects `10.0.x`). Alternative: set
+   `KICAD_CLI` to the full path of `kicad-cli`. The tools never guess install locations.
+2. `git config core.hooksPath .githooks`. **This setting is not committed**, so everyone has to
+   run it in their own clone. Until they do, nothing checks their commits.
+3. Run the tests once: `python -m unittest discover -s hardware/tools/tests`. This takes about
+   3 minutes. It must end with `OK` and no skips; tests that need kicad-cli fail rather than
+   skip when it is missing.
+
+## Files
+
+### [`kicad_netcheck.py`](kicad_netcheck.py): did the circuit change?
+1. **Export:** runs `kicad-cli` to get the netlist (XML), the ERC report (JSON) and a PDF.
+2. **Canonical form:** drops everything that changes without meaning anything (dates, file
+   paths, net numbering, ordering). What remains is "the circuit":
+   - which pins are connected together, ignoring net names;
+   - every field of every component (value, footprint, symbol UUID, ...);
+   - each pin's electrical type, including no-connect flags.
+
+   This is hashed with SHA-256. **Same hash means same circuit.**
+3. **Compare:** explains any difference pin by pin, e.g.
+   `pin R1.1 was on /SDA {R1.1, U1.3} -> now on /SCL {...}`.
+
+Around that comparison it provides a batch workflow:
+- `snapshot` records the starting state in `hardware/KiCAD/.netcheck/` (gitignored).
+- `check` compares the current state with the snapshot. It also fails if:
+  - a sheet does not validate;
+  - ERC gained a violation;
+  - a file outside the declared sheets changed;
+  - HEAD moved or the kicad-cli version changed;
+  - off-grid points increased (or, for a `grid` batch, did not decrease).
+- `report` writes the audit report that gets committed to [`../KiCAD/netcheck_reports/`](../KiCAD/netcheck_reports/).
+- `diff A B` and `hash X` compare or hash netlists directly.
+- `hook-commit-msg` is the entry point for the git hook.
+
+**Sheet validation:** `kicad-cli` is lenient when it loads sub-sheets through the root sheet.
+A sheet missing its final `)` still loads. A sheet with a broken item in the middle is
+silently dropped: its parts vanish from the netlist and the exit code is still 0. Every sheet
+therefore also has to pass a strict parse and load on its own.
+
+Exit codes: `0` PASS, `1` FAIL, `2` PASS with warnings you must accept (a user-named net was
+renamed), `3` the check could not run. A crash also exits `3`, so it can never look like a verdict.
+
+> **TL;DR:** Uses KiCad to export the netlist before and after an edit, reduces both to a
+> canonical form and hash, and fails if connectivity, components, pin types or ERC changed.
+> Also runs the batch workflow and the commit hook.
+
+### [`sch_inspect.py`](sch_inspect.py): where exactly is everything?
+In KiCad a wire is connected to a pin only when its end lands **exactly** on the pin's end.
+When a symbol moves, everything attached to its pins has to move with it. Working those
+coordinates out by hand (rotation, mirroring, and the library's upward Y-axis versus the
+sheet's downward Y-axis) is error-prone, so this tool calculates them.
+
+It is **read-only** and does not use KiCad: it parses the `.kicad_sch` text itself.
+Its subcommands:
+- `pins <sheet> <REF> --attached`: pin positions, what touches each pin, and the snap offset
+- `at <sheet> x y`: everything at an exact point
+- `offgrid <sheet>`: everything off the 1.27 mm grid
+- `symbols <sheet>`: every symbol's position, rotation and mirroring
+
+`kicad_netcheck.py` uses it to count off-grid points.
+
+> **TL;DR:** Calculates exact pin positions and what is attached to them, so moving things
+> does not depend on mental math. Its math is verified against KiCad by the tests.
+
+### [`tests/_support.py`](tests/_support.py): shared test helpers
+- Finds kicad-cli (failing, never skipping, when it is missing).
+- Copies the project to a temporary folder, so tests never touch the real files.
+- Text-surgery helpers: find one top-level block by UUID or text, replace text exactly once
+  (anything else fails the test), add a note or wire.
+- A small `git` wrapper.
+
+### [`tests/test_kicad_netcheck.py`](tests/test_kicad_netcheck.py): does the comparator give the right verdict?
+1. **Unit tests (no KiCad).** `COMPS`/`NETS` describe a tiny made-up circuit and `mk_xml` turns
+   it into netlist XML. Each test makes one deliberate change and asserts the verdict:
+   - reordering: PASS
+   - renaming a net: WARN
+   - moving a pin to another net, merging nets, disconnecting a pin, changing a value or
+     footprint, deleting a part, changing a UUID: FAIL, with a specific message
+2. **ERC tests:** the same idea with made-up ERC reports. A *new* violation fails even when
+   the total count is unchanged.
+3. **Integration tests (real KiCad, copy of the real project):** each makes one text edit to
+   `power.kicad_sch`, exports, and compares with the untouched copy.
+   - Must PASS: add a note, change a wire's line style, split a wire, a correct grid snap
+     (symbol plus its wire ends).
+   - Must FAIL: a wire end moved off its pin, a label renamed onto another net, a value
+     changed, a symbol deleted, a symbol moved without its wires.
+   - Corruption: KiCad's lenient behaviour is recorded as a fact, and validation must catch it.
+
+> **TL;DR:** Proves the comparator gives the right verdict, first on handmade netlists, then
+> on real edits to a copy of the project, including edits that must be caught.
+
+### [`tests/test_sch_inspect.py`](tests/test_sch_inspect.py): is the pin math right?
+The printed CLI output is not tested; the logic underneath it is.
+1. **Parser:** quoted strings, parentheses inside strings, unbalanced input rejected, every
+   project sheet parses.
+2. **Math:** grid snapping and number formatting; rotation and mirror examples worked out by hand.
+3. **KiCad ground truth (the important one):** builds a schematic with two asymmetric symbols
+   in all 12 rotation/mirror combinations. It puts a uniquely named label where the tool
+   *thinks* each pin ends, and asks KiCad which net each pin landed on. All 240 must match.
+   Two deliberately wrong formulas must produce mismatches, which proves the test can fail.
+4. **Real project:** every pin KiCad calls connected has something at its computed position;
+   every pin KiCad calls unconnected has nothing there (apart from a no-connect flag).
+
+> **TL;DR:** Proves the pin-position math matches KiCad's behaviour, both on purpose-built
+> cases and on our real project.
+
+### [`tests/test_workflow.py`](tests/test_workflow.py): does the whole cycle and the hook behave?
+Builds a throwaway git repo containing a copy of the project, the tools and the hook, with
+the hook enabled and a placeholder git identity. Every test gets a fresh clone and runs the
+real commands and real `git commit`s:
+- `snapshot` refuses uncommitted changes.
+- `check` passes when nothing changed and fails on scope violations, a moved HEAD, corrupt
+  sheets, or a grid batch that does not reduce off-grid points.
+- `report` refuses after a failed check, or when a file changed after the check.
+- The hook:
+  - rejects an undeclared circuit change, a wrong hash in the message, and a corrupt staged sheet;
+  - accepts a declared circuit change;
+  - ignores commits without schematics;
+  - checks the **staged** content, not the working folder (tested in both directions).
+
+> **TL;DR:** Runs the whole snapshot → check → report → commit cycle and the hook in a
+> throwaway repo, including the ways it must refuse.
+
+### [`tests/test_docs.py`](tests/test_docs.py): are the docs still true?
+Fails when this README misses a Python file in this folder, when [`../README.md`](../README.md)
+misses an item in `hardware/`, when a relative link in either README is broken, or when the
+skill or the hook name a tool path that does not exist. It does not need kicad-cli.
+
+> **TL;DR:** Turns "remember to update the docs" into a failing test.
+
+### Related files outside this folder
+- [`../../.githooks/commit-msg`](../../.githooks/commit-msg): the hook. For commits that stage
+  `.kicad_sch` files it validates them, adds or verifies `Netlist-SHA256:`, and rejects circuit
+  changes not declared with `Intentional-Circuit-Change:`.
+- [`../../.claude/skills/kicad-schematic-refactor/SKILL.md`](../../.claude/skills/kicad-schematic-refactor/SKILL.md):
+  the step-by-step procedure an LLM follows (workflow B below, in detail).
+- [`../KiCAD/netcheck_reports/`](../KiCAD/netcheck_reports/): committed audit reports, one per approved batch.
+
+## Workflows
+
+### A. A person editing in KiCad (everyday work)
+1. Edit in KiCad, save, and close the schematic.
+2. `git add` and `git commit` as usual. The hook validates the staged sheets, compares the
+   staged circuit with HEAD, and adds the `Netlist-SHA256:` line.
+3. If you *meant* to change the circuit, add `Intentional-Circuit-Change: <why>` to the
+   message. Without it, the commit is rejected and the hook lists the pin-level differences.
+4. Optional: run `snapshot` before and `check` after if you want the full report, including ERC.
+
+### B. A cosmetic cleanup by an LLM (or by hand, with the paperwork)
+1. Preconditions: right branch, clean `hardware/KiCAD`, KiCad closed, hook active.
+2. `snapshot --batch <slug> --sheets <sheet> --kind <grid|layout|labels|annotate|other>`
+   (one batch, one sheet, one kind of change).
+3. Edit, using `sch_inspect.py` for every coordinate. Moving a symbol means moving everything
+   attached to its pins by the same offset.
+4. `check`. On FAIL, repair at most 3 times, then revert.
+5. Review the before/after PDFs; a person approves or rejects.
+6. If approved: `report --decision approved`, then commit the sheet plus the report with the
+   two lines `report` prints. If rejected:
+   `git restore --source=HEAD --staged --worktree -- <sheet>`.
+
+### C. A real circuit change
+Never mix it into a cosmetic batch. Make it its own commit carrying
+`Intentional-Circuit-Change: <reason>`, so history shows exactly when the circuit changed.
+
+## What a valid schematic commit looks like
+- **Cosmetic:** the hook adds `Netlist-SHA256:` (or verifies it if you wrote one). Batches from
+  workflow B also carry `Netcheck-Report: <path>`.
+- **Circuit change:** additionally `Intentional-Circuit-Change: <reason>`.
+- Commits without `.kicad_sch` files are not affected by the hook.
+
+## Limits (by design, or known)
+- **What the hash ignores:** graphics, text and positions. That is the point: it only sees the circuit.
+- **Net renames:** `check` warns about them, but **the hook does not**. A renamed net passes
+  the hook without comment.
+- **ERC:** only `check` runs ERC; the hook does not.
+- **Bypass:** `git commit --no-verify` skips the hook. The skill never uses it.
+- **KiCad is trusted:** everything rests on kicad-cli's netlist being right. Sheet validation
+  exists because that trust has known limits.
+- **Single project:** the tools are set up for `hardware/KiCAD/jpod-v1.0` (constants at the top
+  of `kicad_netcheck.py`).

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Netlist-equivalence guard for the jPod KiCad schematics.
+#
+# For commits that stage any .kicad_sch file, this hook:
+#   * validates every staged sheet (strict parse + kicad-cli standalone load),
+#   * adds (or verifies) a `Netlist-SHA256: <hash>` trailer for the staged schematic,
+#   * rejects the commit if connectivity/components differ from HEAD, unless the
+#     message carries an `Intentional-Circuit-Change: <reason>` trailer.
+# Commits that touch no .kicad_sch file are not affected.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Requires kicad-cli on PATH (or KICAD_CLI set). Details: hardware/tools/README.md
+repo_root="$(git rev-parse --show-toplevel)" || exit 1
+
+if command -v python >/dev/null 2>&1 && python -c "import sys; sys.exit(sys.version_info < (3, 9))" >/dev/null 2>&1; then
+    py=python
+elif command -v python3 >/dev/null 2>&1; then
+    py=python3
+else
+    echo "netcheck hook: Python 3.9+ not found on PATH; commit rejected." >&2
+    exit 1
+fi
+
+exec "$py" "$repo_root/hardware/tools/kicad_netcheck.py" hook-commit-msg "$1"
