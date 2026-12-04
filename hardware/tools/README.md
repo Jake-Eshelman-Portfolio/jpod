@@ -119,7 +119,10 @@ what it targets (by label text or by a pin found with `sch_inspect.py`), refuses
 is ambiguous or missing, keeps the file's line endings, refuses to write text that does not
 parse, writes atomically and prints every change. `--dry-run` writes nothing.
 - `label-to-global`: turn every local label with a given name on a sheet into a global label
-  (optionally renamed). Position, rotation and UUID are kept.
+  (optionally renamed). Position and UUID are kept. The flag is turned to point away from
+  the wire or pin it sits on (a global label drawn into its wire covers it). If that is
+  ambiguous, e.g. the label sits in the middle of a wire, the rotation is kept and the
+  output says `REVIEW`.
 - `rename-label` / `rename-global`: rename labels of one kind.
 - `add-global-at-pin`: put a new global label exactly on a pin's end, pointing away from the
   symbol. Refuses if anything already touches that pin end.
@@ -191,7 +194,10 @@ The printed CLI output is not tested; the logic underneath it is.
    `--dry-run` writes nothing.
 2. **Pin direction:** for every resistor and capacitor in the project, each pin's direction
    points at the other pin. A deliberately wrong direction table fails this test (checked).
-3. **Real KiCad:** remove a no-connect flag and put a global label on that pin in a copy of
+3. **Label orientation:** every global label a person placed in KiCad (sheets as of commit
+   `63c7f23`) must not point into its own wire/pin, and at least 20 must match the computed
+   orientation exactly. A flipped convention fails on 30 labels (checked).
+4. **Real KiCad:** remove a no-connect flag and put a global label on that pin in a copy of
    the project; KiCad must put the pin on that net, and nothing else may change.
 
 > **TL;DR:** Proves each edit changes exactly what it claims, and KiCad agrees.

@@ -140,7 +140,46 @@ def global_label_block(name: str, shape: str, x: str, y: str, rot: int, uid: str
 # --------------------------------------------------------------------------- #
 # Operations (pure: text in, text out, plus a change log)
 # --------------------------------------------------------------------------- #
-def op_label_to_global(text: str, name: str, new_name: str | None, shape: str) -> tuple[str, list[str]]:
+def _sign(v: int) -> int:
+    return (v > 0) - (v < 0)
+
+
+def away_rotation(sheet: si.Sheet, p: tuple[int, int]) -> tuple[int | None, str]:
+    """Rotation that makes a global label at p point away from what is attached there.
+
+    A global label's flag extends in its rotation direction (0 = right, 90 = up,
+    180 = left, 270 = down), verified against the labels already placed in this
+    project. Attachments: wire ends (the wire runs towards its other end) and pin
+    ends (the pin runs towards its symbol body). Returns (None, reason) when the
+    attachments do not give exactly one direction.
+    """
+    dirs, desc = set(), []
+    for t in si.things_at(sheet, p):
+        if t["kind"] in ("wire_end", "bus_end"):
+            a = tuple(round(float(v) * si.IU_PER_MM) for v in t["from"].strip("()").split(","))
+            b = tuple(round(float(v) * si.IU_PER_MM) for v in t["to"].strip("()").split(","))
+            other = b if a == p else a
+            d = (_sign(other[0] - p[0]), _sign(other[1] - p[1]))
+            if 0 not in d:
+                return None, "diagonal wire"
+            dirs.add(d)
+            desc.append(f"wire towards {si.fmt_pt(other)}")
+        elif t["kind"] in ("pin", "power_pin"):
+            inst = next(x for x in sheet.symbols if x.uuid == t["uuid"])
+            dirs.add(inst.pin_dirs[t["pin"]])
+            desc.append(f"pin {t['ref']}.{t['pin']}")
+        elif t["kind"] in ("wire_through", "bus_through"):
+            return None, "label sits in the middle of a wire"
+    if len(dirs) != 1:
+        return None, f"attachments give {len(dirs)} directions ({'; '.join(desc) or 'nothing attached'})"
+    (dx, dy), = dirs
+    return _rot_pointing(-dx, -dy), "; ".join(desc)
+
+
+def op_label_to_global(text: str, name: str, new_name: str | None, shape: str,
+                       sheet: si.Sheet | None = None) -> tuple[str, list[str]]:
+    """With `sheet` (the parsed file), each new flag is turned to point away from its
+    attachment; without it, or when that is ambiguous, the label's rotation is kept."""
     if shape not in SHAPES:
         raise EditError(f"shape must be one of {SHAPES}")
     spans = [(s, e) for s, e in top_level_blocks(text, "label") if label_text(text[s:e]) == name]
@@ -150,11 +189,20 @@ def op_label_to_global(text: str, name: str, new_name: str | None, shape: str) -
     for s, e in reversed(spans):
         block = text[s:e]
         at = _field(block, "at").group(1).split()
-        x, y, rot = at[0], at[1], int(round(float(at[2]))) if len(at) > 2 else 0
+        x, y, rot = at[0], at[1], int(round(float(at[2]))) % 360 if len(at) > 2 else 0
+        note = "rotation kept"
+        if sheet is not None:
+            new_rot, why = away_rotation(sheet, (si.to_iu(x), si.to_iu(y)))
+            if new_rot is None:
+                note = f"rotation kept ({why}): REVIEW"
+            else:
+                note = f"rotation {rot} -> {new_rot} (away from {why})"
+                rot = new_rot
         uid = re.search(r'\(uuid "([^"]+)"\)', block).group(1)
         new = global_label_block(new_name or name, shape, x, y, rot, uid)
         text = text[:s] + new + text[e:]
-        log.append(f"label {name!r} at ({x}, {y}) -> global_label {new_name or name!r} ({shape}) uuid {uid}")
+        log.append(f"label {name!r} at ({x}, {y}) -> global_label {new_name or name!r} ({shape}), "
+                   f"{note}, uuid {uid}")
     return text, list(reversed(log))
 
 
@@ -255,7 +303,7 @@ def main(argv=None) -> int:
     try:
         text, crlf = read_sheet(path)
         if a.cmd == "label-to-global":
-            text, log = op_label_to_global(text, a.name, a.new_name, a.shape)
+            text, log = op_label_to_global(text, a.name, a.new_name, a.shape, si.load_sheet(path))
         elif a.cmd == "rename-global":
             text, log = op_rename(text, "global_label", a.name, a.new_name)
         elif a.cmd == "rename-label":

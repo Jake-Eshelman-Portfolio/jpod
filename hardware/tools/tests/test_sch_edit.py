@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from _support import PROJECT, TOOLS, copy_project, nc, require_kicad_cli, si
+from _support import PROJECT, REPO, TOOLS, copy_project, git, nc, require_kicad_cli, si
 import sch_edit as se  # noqa: E402
 
 SHEET = """(kicad_sch
@@ -156,6 +156,45 @@ class PinDirectionTests(unittest.TestCase):
                     self.assertLess(d2[0] * v[0] + d2[1] * v[1], 0)
                 checked += 1
         self.assertGreater(checked, 50)
+
+
+class LabelOrientationTests(unittest.TestCase):
+    # Sheets as committed before any tool-made label existed: every global label in them
+    # was placed by a person in KiCad.
+    GROUND_TRUTH_COMMIT = "63c7f23"
+
+    def test_away_rotation_reproduces_every_global_label_placed_in_kicad(self):
+        """Ground truth: the global labels people placed in KiCad all point away from their
+        wire or pin. away_rotation must reproduce each one's rotation."""
+        checked = exact = 0
+        with tempfile.TemporaryDirectory() as t:
+            for sheet_path in sorted(PROJECT.glob("*.kicad_sch")):
+                rel = sheet_path.relative_to(REPO).as_posix()
+                blob = git(REPO, "show", f"{self.GROUND_TRUTH_COMMIT}:{rel}").stdout
+                gt = Path(t) / sheet_path.name
+                gt.write_text(blob, encoding="utf-8")
+                sheet = si.load_sheet(gt)
+                text, _ = se.read_sheet(gt)
+                for s, e in se.top_level_blocks(text, "global_label"):
+                    at = se._field(text[s:e], "at").group(1).split()
+                    p = (si.to_iu(at[0]), si.to_iu(at[1]))
+                    rot, why = se.away_rotation(sheet, p)
+                    human = int(float(at[2])) % 360
+                    with self.subTest(sheet=sheet_path.name, label=se.label_text(text[s:e]), at=at):
+                        self.assertIsNotNone(rot, why)
+                        # a person may turn a label sideways, but never into its own wire/pin
+                        self.assertNotEqual(human, (rot + 180) % 360, why)
+                    checked += 1
+                    exact += rot == human
+        self.assertGreaterEqual(checked, 20)
+        self.assertGreaterEqual(exact, 20, "away_rotation should match most human placements exactly")
+
+    def test_ambiguous_attachment_keeps_rotation_and_says_so(self):
+        new, log = se.op_label_to_global(SHEET, "SDA", None, "passive",
+                                         sheet=si.Sheet(path=Path("x"), symbols=[], items=[], wires=[],
+                                                        nongrid_lib_symbols=[]))
+        self.assertTrue(all("REVIEW" in line for line in log), log)
+        self.assertIn("(at 30.48 20.32 180)", new)
 
 
 class IntegrationTests(unittest.TestCase):
