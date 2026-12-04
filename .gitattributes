@@ -1,0 +1,4 @@
+# KiCad writes LF; keep it LF so files stop showing as changed on Windows
+*.kicad_* text eol=lf
+sym-lib-table text eol=lf
+fp-lib-table text eol=lf
