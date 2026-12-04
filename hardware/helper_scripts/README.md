@@ -17,7 +17,8 @@ python ai_refactor_setup.py                 # once: checks for kicad-cli
 python generate-netlist.py --label before   # snapshot -> ../invariants/
 # ... AI makes readability/wiring changes ...
 python generate-netlist.py --label after
-python dif-netlists.py                      # compares the two newest snapshots
+python dif-netlists.py                      # newest *_before vs newest snapshot
+python dif-netlists.py --archive            # on PASS, moves snapshots to invariants/archive/
 ```
 
 `dif-netlists.py` exits 0 on PASS and 1 on FAIL. Net renames with the same pins are
@@ -26,3 +27,5 @@ Ask the AI not to re-annotate (renumber refs), or the diff will be noise.
 
 Tests (sandbox fixtures only, nothing touches the real schematic):
 `python -m unittest discover tests`
+
+If a refactor goes wrong: close KiCad, then `python revert_kicad_refactor.py` (backs up the current files to `invariants/reverted/`, then restores the KiCad files from the last commit).

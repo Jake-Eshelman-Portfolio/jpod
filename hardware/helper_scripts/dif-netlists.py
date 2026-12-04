@@ -2,19 +2,22 @@
 """Compare two netlist snapshots and report connectivity changes.
 
 Usage:
-    python dif-netlists.py                    # two newest files in hardware/invariants/
+    python dif-netlists.py                    # newest *_before vs newest snapshot
+    python dif-netlists.py --archive          # same, then move snapshots to invariants/archive/
     python dif-netlists.py before.xml after.xml
     python dif-netlists.py --strict-names     # also fail on net renames
 
 Exit code 0 = PASS (connectivity and parts unchanged), 1 = FAIL, 2 = usage error.
 
-What counts as a FAIL:
-  * any pin that is on a different set of pins than before (connection broken/added)
+What counts as a FAIL (one line per moved pin):
+  * a pin that ended up on a different net than the rest of its old net
   * a part added/removed, or its value/footprint changed
 What is only a warning (unless --strict-names):
   * a net with exactly the same pins but a new name (e.g. auto-named Net-(R5-Pad1))
 """
 import argparse
+import re
+from datetime import datetime
 import sys
 from pathlib import Path
 
@@ -43,53 +46,91 @@ def load(path):
     return nets, parts
 
 
+def match_nets(a_nets, b_nets):
+    """Pair each old net with the new net it most likely became (greedy, one-to-one,
+    by number of shared pins). Returns {old_name: new_name}."""
+    pairs = []
+    for an, ap in a_nets.items():
+        for bn, bp in b_nets.items():
+            shared = len(ap & bp)
+            if shared:
+                # prefer more shared pins, then same name, then smaller nets
+                pairs.append((shared, an == bn, -len(ap | bp), an, bn))
+    pairs.sort(reverse=True)
+    match, used = {}, set()
+    for _, _, _, an, bn in pairs:
+        if an not in match and bn not in used:
+            match[an] = bn
+            used.add(bn)
+    return match
+
+
+def natural(s):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
+
+
 def diff(a_path, b_path, strict_names=False):
     a_nets, a_parts = load(a_path)
     b_nets, b_parts = load(b_path)
     errors, warnings = [], []
 
     # Parts
-    for ref in sorted(a_parts.keys() - b_parts.keys()):
+    for ref in sorted(a_parts.keys() - b_parts.keys(), key=natural):
         errors.append(f"part removed: {ref}")
-    for ref in sorted(b_parts.keys() - a_parts.keys()):
+    for ref in sorted(b_parts.keys() - a_parts.keys(), key=natural):
         errors.append(f"part added: {ref}")
-    for ref in sorted(a_parts.keys() & b_parts.keys()):
+    for ref in sorted(a_parts.keys() & b_parts.keys(), key=natural):
         (av, af), (bv, bf) = a_parts[ref], b_parts[ref]
         if av != bv:
             errors.append(f"value changed: {ref}  {av!r} -> {bv!r}")
         if af != bf:
             errors.append(f"footprint changed: {ref}  {af!r} -> {bf!r}")
 
-    # Connectivity, compared by pin groups so net names don't matter
-    a_groups = {pins: name for name, pins in a_nets.items()}
-    b_groups = {pins: name for name, pins in b_nets.items()}
+    # Connectivity: report only the pins that moved, not whole nets
+    match = match_nets(a_nets, b_nets)
     pin_to_b = {p: name for name, pins in b_nets.items() for p in pins}
+    moved = []
+    for an, apins in a_nets.items():
+        target = match.get(an)
+        for p in apins:
+            now = pin_to_b.get(p, "<missing>")
+            if now != target:
+                moved.append((p, an, now))
+    # Pins that joined an existing net from nowhere (e.g. new part) show up
+    # via 'part added'; everything else is covered from the old side above.
+    for p, an, now in sorted(moved, key=lambda m: natural(m[0])):
+        errors.append(f"{p}: {an} -> {now}")
 
-    for pins in a_groups.keys() - b_groups.keys():
-        name = a_groups[pins]
-        # Explain where each pin of the old net ended up
-        landed = {}
-        for p in sorted(pins):
-            landed.setdefault(pin_to_b.get(p, "<missing>"), []).append(p)
-        detail = "; ".join(f"{', '.join(ps)} -> {n}" for n, ps in landed.items())
-        errors.append(f"net changed: {name}  ({detail})")
-    for pins in b_groups.keys() - a_groups.keys():
-        if not any(pins <= old or old <= pins for old in a_groups):
-            errors.append(f"new net: {b_groups[pins]}  {sorted(pins)}")
-
-    for pins in a_groups.keys() & b_groups.keys():
-        if a_groups[pins] != b_groups[pins]:
-            msg = f"net renamed: {a_groups[pins]} -> {b_groups[pins]}"
+    for an, bn in sorted(match.items(), key=lambda m: natural(m[0])):
+        if an != bn and a_nets[an] == b_nets[bn]:
+            msg = f"net renamed: {an} -> {bn}"
             (errors if strict_names else warnings).append(msg)
 
     return errors, warnings
 
 
-def newest_two(directory):
-    files = sorted(directory.glob("netlist_*.txt"), key=lambda p: p.name)
-    if len(files) < 2:
-        sys.exit(f"Need at least two snapshots in {directory} (found {len(files)}).")
-    return files[-2], files[-1]
+def snapshots(directory):
+    return sorted(directory.glob("netlist_*.txt"), key=lambda p: p.name)
+
+
+def default_pair(directory):
+    """Newest *_before snapshot (or the oldest one) vs the newest other snapshot."""
+    files = snapshots(directory)
+    befores = [f for f in files if f.stem.endswith("_before")]
+    before = befores[-1] if befores else (files[0] if files else None)
+    others = [f for f in files if f != before]
+    if not before or not others:
+        sys.exit(f"Need a 'before' snapshot and a later one in {directory} "
+                 f"(found {len(files)}).")
+    return before, others[-1]
+
+
+def archive(directory):
+    dest = directory / "archive" / datetime.now().strftime("%Y%m%d-%H%M%S")
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in snapshots(directory):
+        f.rename(dest / f.name)
+    print(f"Snapshots moved to {dest}")
 
 
 def main():
@@ -98,22 +139,28 @@ def main():
     ap.add_argument("before", nargs="?", type=Path)
     ap.add_argument("after", nargs="?", type=Path)
     ap.add_argument("--strict-names", action="store_true")
+    ap.add_argument("--archive", action="store_true",
+                    help="after a PASS, move snapshots into invariants/archive/<timestamp>/")
     args = ap.parse_args()
 
     if bool(args.before) != bool(args.after):
         ap.error("give both files, or neither")
-    a, b = (args.before, args.after) if args.before else newest_two(INVARIANTS_DIR)
+    a, b = (args.before, args.after) if args.before else default_pair(INVARIANTS_DIR)
 
     print(f"before: {a}\nafter:  {b}\n")
     errors, warnings = diff(a, b, args.strict_names)
     for w in warnings:
         print(f"WARN  {w}")
-    for e in errors:
-        print(f"FAIL  {e}")
+    for i, e in enumerate(errors, 1):
+        print(f"FAIL{i}  {e}")
     if errors:
-        print(f"\nFAIL: {len(errors)} connectivity/part change(s)")
+        print(f"\nFAIL: {len(errors)} change(s)")
+        if args.archive:
+            print("Not archiving because the diff failed.")
         sys.exit(1)
     print("\nPASS: connectivity and parts unchanged")
+    if args.archive:
+        archive(INVARIANTS_DIR)
 
 
 if __name__ == "__main__":

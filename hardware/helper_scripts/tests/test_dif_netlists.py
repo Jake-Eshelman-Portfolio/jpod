@@ -50,8 +50,8 @@ class DiffNetlists(unittest.TestCase):
     def test_broken_connection_fails(self):
         r = run("baseline.txt", "broken.txt")
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn("net changed: I2C_SDA", r.stdout)
-        self.assertIn("R2.2 -> I2C_SCL", r.stdout)
+        self.assertIn("FAIL1  R2.2: I2C_SDA -> I2C_SCL", r.stdout)
+        self.assertNotIn("U1.20", r.stdout)
 
 
 if __name__ == "__main__":
