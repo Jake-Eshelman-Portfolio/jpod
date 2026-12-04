@@ -1733,7 +1733,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "1: Emitter (Source)\n2: Base (Gate)\n3: Collector (Drain)"
+	(text "1: Base (Gate)\n2: Emitter (Source)\n3: Collector (Drain)"
 		(exclude_from_sim no)
 		(at 208.788 115.062 0)
 		(effects
