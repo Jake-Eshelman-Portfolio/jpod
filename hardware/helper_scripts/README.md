@@ -21,11 +21,26 @@ python dif-netlists.py                      # newest *_before vs newest snapshot
 python dif-netlists.py --archive            # on PASS, moves snapshots to invariants/archive/
 ```
 
-`dif-netlists.py` exits 0 on PASS and 1 on FAIL. Net renames with the same pins are
-warnings only (`--strict-names` makes them failures). Changes to values and footprints fail.
+`dif-netlists.py` exits 0 on PASS and 1 on FAIL. Renaming a labelled net fails; auto-named nets
+(`Net-(R5-Pad1)`) renaming is only a warning (`--strict-names` makes it fail). Changes to values and footprints fail.
 Ask the AI not to re-annotate (renumber refs), or the diff will be noise.
 
 Tests (sandbox fixtures only, nothing touches the real schematic):
 `python -m unittest discover tests`
 
 If a refactor goes wrong: close KiCad, then `python revert_kicad_refactor.py` (backs up the current files to `invariants/reverted/`, then restores the KiCad files from the last commit).
+
+## Rules for AI refactors
+
+- Don't re-annotate: reference designators (R5, U3…) must not change.
+- Don't rename labels or pins; geometry/layout changes only for now.
+- Keep every pin's **number**; pins may move, be regrouped or restyled freely.
+- When changing a symbol, edit it in the project library (`KiCAD/jpod-v1.0/library/`)
+  **and** the copy embedded in the `.kicad_sch` (`lib_symbols`), so "update from
+  library" doesn't undo it.
+- Close KiCad while files are being edited, then reopen.
+- Finish with `python check_refactor.py`; revert with `revert_kicad_refactor.py` on FAIL.
+
+## Maintenance
+
+These scripts are also described in the `kicad-refactor` Claude skill; update both when anything here changes.

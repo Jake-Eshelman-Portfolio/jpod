@@ -12,8 +12,10 @@ Exit code 0 = PASS (connectivity and parts unchanged), 1 = FAIL, 2 = usage error
 What counts as a FAIL (one line per moved pin):
   * a pin that ended up on a different net than the rest of its old net
   * a part added/removed, or its value/footprint changed
+  * a labelled net renamed (label text changed), even with the same pins
 What is only a warning (unless --strict-names):
-  * a net with exactly the same pins but a new name (e.g. auto-named Net-(R5-Pad1))
+  * an auto-named net renamed, e.g. Net-(R5-Pad1) -> Net-(D1-A); KiCad picks
+    these names itself and they can shift when wires move
 """
 import argparse
 import re
@@ -65,6 +67,12 @@ def match_nets(a_nets, b_nets):
     return match
 
 
+def is_auto_name(name):
+    """Net names KiCad generates itself (no label on the net)."""
+    base = name.rsplit("/", 1)[-1]
+    return base.startswith(("Net-(", "unconnected-("))
+
+
 def natural(s):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
 
@@ -104,7 +112,8 @@ def diff(a_path, b_path, strict_names=False):
     for an, bn in sorted(match.items(), key=lambda m: natural(m[0])):
         if an != bn and a_nets[an] == b_nets[bn]:
             msg = f"net renamed: {an} -> {bn}"
-            (errors if strict_names else warnings).append(msg)
+            auto = is_auto_name(an) and is_auto_name(bn)
+            (warnings if auto and not strict_names else errors).append(msg)
 
     return errors, warnings
 

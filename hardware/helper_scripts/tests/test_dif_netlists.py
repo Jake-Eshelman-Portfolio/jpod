@@ -47,6 +47,17 @@ class DiffNetlists(unittest.TestCase):
         r = run("baseline.txt", "cosmetic.txt", "--strict-names")
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
 
+    def test_label_rename_fails(self):
+        import tempfile
+        text = (FIX / "baseline.txt").read_text(encoding="utf-8").replace("I2C_SDA", "SDA_RENAMED")
+        with tempfile.TemporaryDirectory() as tmp:
+            renamed = Path(tmp) / "renamed.txt"
+            renamed.write_text(text, encoding="utf-8")
+            r = subprocess.run([sys.executable, str(SCRIPT), str(FIX / "baseline.txt"), str(renamed)],
+                               capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("net renamed: I2C_SDA -> SDA_RENAMED", r.stdout)
+
     def test_broken_connection_fails(self):
         r = run("baseline.txt", "broken.txt")
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
