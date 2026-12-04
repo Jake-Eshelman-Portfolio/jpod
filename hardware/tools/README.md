@@ -140,7 +140,9 @@ real commands and real `git commit`s:
 ### [`tests/test_docs.py`](tests/test_docs.py): are the docs still true?
 Fails when this README misses a Python file in this folder, when [`../README.md`](../README.md)
 misses an item in `hardware/`, when a relative link in either README is broken, or when the
-skill or the hook name a tool path that does not exist. It does not need kicad-cli.
+skill or the hook name a tool path that does not exist. It also checks that `.gitattributes`
+keeps the hook's line endings LF: with `core.autocrlf=true` it would otherwise be checked out
+with CRLF and fail under Linux/WSL. It does not need kicad-cli.
 
 > **TL;DR:** Turns "remember to update the docs" into a failing test.
 

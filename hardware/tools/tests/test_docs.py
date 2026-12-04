@@ -49,6 +49,15 @@ class DocsTests(unittest.TestCase):
                 with self.subTest(doc=md.relative_to(REPO).as_posix(), link=target):
                     self.assertTrue((md.parent / target.split("#")[0]).exists())
 
+    def test_hook_is_always_checked_out_with_lf(self):
+        # With core.autocrlf=true a hook would otherwise get CRLF and fail under Linux/WSL
+        # ("/bin/sh\r: not found"). .gitattributes must force LF regardless of local config.
+        import subprocess
+        out = subprocess.run(["git", "check-attr", "eol", "--", ".githooks/commit-msg"], cwd=str(REPO),
+                             capture_output=True, text=True, check=True).stdout
+        self.assertTrue(out.strip().endswith("eol: lf"), out)
+        self.assertNotIn(b"\r\n", HOOK.read_bytes())
+
     def test_skill_and_hook_name_existing_tools(self):
         for doc in (SKILL, HOOK):
             refs = set(re.findall(r"hardware/tools/[\w./-]+?\.(?:py|md)\b", doc.read_text(encoding="utf-8")))
