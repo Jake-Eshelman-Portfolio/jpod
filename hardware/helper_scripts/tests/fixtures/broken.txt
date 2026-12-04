@@ -1,0 +1,12 @@
+[parts]
+D1	LED	LED_SMD:LED_0603
+R1	330	Resistor_SMD:R_0603
+R2	4.7k	Resistor_SMD:R_0603
+U1	MCU	Package_QFP:LQFP-48
+[nets]
++3V3: R2.1 U1.1
+GND: D1.1 U1.8
+I2C_SCL: R2.2
+I2C_SDA: U1.20
+LED_CTRL: R1.1 U1.10
+Net-(D1-A): D1.2 R1.2

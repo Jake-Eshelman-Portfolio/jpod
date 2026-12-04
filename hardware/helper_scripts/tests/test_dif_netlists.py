@@ -1,0 +1,58 @@
+"""Sandbox tests for dif-netlists.py. Run:  python -m unittest discover hardware/helper_scripts/tests"""
+import importlib.util
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SCRIPT = HERE.parent / "dif-netlists.py"
+FIX = HERE / "fixtures"
+
+
+def run(before, after, *extra):
+    return subprocess.run([sys.executable, str(SCRIPT), str(FIX / before), str(FIX / after), *extra],
+                          capture_output=True, text=True)
+
+
+def load_generate():
+    spec = importlib.util.spec_from_file_location("generate_netlist", HERE.parent / "generate-netlist.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class CompactFormat(unittest.TestCase):
+    """The .xml fixtures stand in for raw kicad-cli output; .txt is the expected snapshot."""
+
+    def test_xml_reduces_to_expected_snapshot(self):
+        gen = load_generate()
+        for name in ("baseline", "cosmetic", "broken"):
+            with self.subTest(name=name):
+                self.assertEqual(gen.compact(FIX / f"{name}.xml"),
+                                 (FIX / f"{name}.txt").read_text(encoding="utf-8"))
+
+
+class DiffNetlists(unittest.TestCase):
+    def test_identical_passes(self):
+        r = run("baseline.txt", "baseline.txt")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_cosmetic_change_passes(self):
+        r = run("baseline.txt", "cosmetic.txt")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("net renamed: Net-(D1-A) -> Net-(R1-Pad2)", r.stdout)
+
+    def test_cosmetic_rename_fails_when_strict(self):
+        r = run("baseline.txt", "cosmetic.txt", "--strict-names")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+
+    def test_broken_connection_fails(self):
+        r = run("baseline.txt", "broken.txt")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("net changed: I2C_SDA", r.stdout)
+        self.assertIn("R2.2 -> I2C_SCL", r.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
