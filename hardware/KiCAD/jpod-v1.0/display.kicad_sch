@@ -2246,15 +2246,29 @@
 			)
 		)
 	)
-	(label "EN"
+	(global_label "ESP_EN"
+		(shape input)
 		(at 132.334 111.76 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "6ebc18fd-1c7e-414e-a244-921a791a78ac")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.334 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "MOSI"
 		(shape input)

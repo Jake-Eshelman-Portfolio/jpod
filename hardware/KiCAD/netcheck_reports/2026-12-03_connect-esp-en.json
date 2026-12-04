@@ -1,0 +1,129 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "connections approved by the user in session (pin-map / datasheet matched); result verified equal to the declared merges",
+  "status": "PASS",
+  "checked": "2026-12-03T19:29:29-06:00",
+  "head_sha": "c3e7a6d559141e4dee71287f4c973b51aed51b23",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "bad019139df6f898f4b3303f666a506372199a4b07dac40a3c75d67deb088fb3",
+  "netlist_sha256_expected": "86164e52c7103afa09acccff82ce5666797571fd617c2d26cbdc5b01efa70b97",
+  "netlist_sha256_after": "86164e52c7103afa09acccff82ce5666797571fd617c2d26cbdc5b01efa70b97",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 8,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 2
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 6,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 1
+    },
+    "total_before": 33,
+    "total_after": 30
+  },
+  "audit": {
+    "total": 37,
+    "known": 37,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/audit_baseline.json": {
+      "before_blob": "a08fb6b995b4ba3263865c9b226c86aca9a225c4",
+      "after_blob": "84450d91044955d453dd785da5de01eadc556b69",
+      "after_worktree_sha256": "819517df32f6d9ed09f3af71cae59d3337b4ffa35a64189383b1b1832f1235dd"
+    },
+    "hardware/KiCAD/jpod-v1.0/audio.kicad_sch": {
+      "before_blob": "c55c302b5a5e0339e2972c6517623a7efc5a1851",
+      "after_blob": "184ed815449c2c1c00a56744e5d1be574bbb7b9a",
+      "after_worktree_sha256": "b36a428a817389e46fb05da451474cf4cb70b45d7d4a5afe00d37d8804e28acd"
+    },
+    "hardware/KiCAD/jpod-v1.0/display.kicad_sch": {
+      "before_blob": "d351b9236794c321b1243037b5ec6dca3d297dcc",
+      "after_blob": "87e73a0464740528056bfb94f5eeaef53dacd9ca",
+      "after_worktree_sha256": "9bd0528bface6b3e7e37ab186338061a52a8ea087b3c50c539744575f0baae59"
+    },
+    "hardware/KiCAD/jpod-v1.0/mcu.kicad_sch": {
+      "before_blob": "fdd13cb0ea38c917a3d5f1132dfe83eaf6f0f644",
+      "after_blob": "df7528fc5247e0695f69e1c146672d4c4c5e1472",
+      "after_worktree_sha256": "d88fef585f47180a24bc36179c46e8f4322984581e3661073a067227997c8344"
+    },
+    "hardware/KiCAD/jpod-v1.0/usb_uart.kicad_sch": {
+      "before_blob": "916b685072ae5c41f40ddd24abc4c0d036647dec",
+      "after_blob": "496d5df7058ec63b561ca45ec0bf788328ad090e",
+      "after_worktree_sha256": "8828e2edcf4b15c07f24277dbbe3e83196079e93d23e68afbda9209a77eb9653"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [
+    "intended circuit change: 1 declared merge(s); everything else must be unchanged",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'EN' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'ESP_EN' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'EN'; Label 'EN' (x1)"
+  ],
+  "batch": {
+    "slug": "connect-esp-en",
+    "kind": "circuit",
+    "declared_sheets": [
+      "mcu.kicad_sch",
+      "audio.kicad_sch",
+      "display.kicad_sch",
+      "usb_uart.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/audit_baseline.json"
+    ],
+    "expect": {
+      "description": "rename EN to ESP_EN; connect the auto-reset transistor and the LCD reset to it",
+      "merges": [
+        {
+          "name": "ESP_EN",
+          "why": "Q17 collector pulls EN for auto-reset; LCD RST tied to EN per pinmap.md (user decision)",
+          "pins": [
+            "R10.1",
+            "Q17.3",
+            "J3.20"
+          ],
+          "nets_before": [
+            "/display/EN",
+            "/usb_uart/ESP_EN",
+            "EN"
+          ]
+        }
+      ],
+      "no_connect_removed": []
+    },
+    "start_sha": "c3e7a6d559141e4dee71287f4c973b51aed51b23",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T19:29:18-06:00"
+  }
+}

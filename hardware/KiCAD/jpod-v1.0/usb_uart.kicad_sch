@@ -2224,15 +2224,29 @@
 		)
 		(uuid "4c1caf89-85ed-4bea-b99f-535d1429e9e7")
 	)
-	(label "ESP_EN"
+	(global_label "ESP_EN"
+		(shape output)
 		(at 200.406 129.54 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "a3118922-4101-484a-9ad8-640f210e15d0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 200.406 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(label "I{slash}02"
 		(at 154.94 93.98 0)
