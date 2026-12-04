@@ -91,16 +91,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning footprint_link_issues on /: Symbol D2 [APT1608SGC]"
     },
-    "erc:isolated_pin_label:09fd88705a51": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'SPI_CLK'"
-    },
-    "erc:isolated_pin_label:1d8ba3968ecf": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'LCD_CS'"
-    },
     "erc:isolated_pin_label:2a8450d6e7d6": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -116,25 +106,10 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Global Label 'BACKLIGHT'"
     },
-    "erc:isolated_pin_label:56187a9944c2": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'MOSI'"
-    },
-    "erc:isolated_pin_label:617469c8590d": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'MOSI'"
-    },
     "erc:isolated_pin_label:65162650310e": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'I/01'"
-    },
-    "erc:isolated_pin_label:78f490ca0917": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'SD_CS'"
     },
     "erc:isolated_pin_label:7c96072cfad2": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -146,55 +121,20 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'ESP_EN'"
     },
-    "erc:isolated_pin_label:8f7274d5bc16": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'SPI_CLK'"
-    },
-    "erc:isolated_pin_label:8f89565a4a59": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'LCD_DC'"
-    },
-    "erc:isolated_pin_label:8f89565a4a59#2": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'LCD_DC'"
-    },
     "erc:isolated_pin_label:a4ba2123bf9f": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'EN'"
-    },
-    "erc:isolated_pin_label:aef7a8c789c1": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'MISO'"
     },
     "erc:isolated_pin_label:c22dd6aa6ecc": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'BACKLIGHT'"
     },
-    "erc:isolated_pin_label:c28083d2616f": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'LCD_CS'"
-    },
-    "erc:isolated_pin_label:c28083d2616f#2": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'LCD_CS'"
-    },
     "erc:isolated_pin_label:c5a02e7b5fc5": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'D+'"
-    },
-    "erc:isolated_pin_label:dfbe5176716d": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'LCD_DC'"
     },
     "erc:isolated_pin_label:f4bed38142a8": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -236,45 +176,15 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning pin_to_pin on /power/: Symbol #FLG04 Pin 1 [pwr, Power output, Line]; Symbol U4 Pin 3 [BAT_3, Bidirectional, Line]"
     },
-    "erc:same_local_global_label:1b771bf657cc": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'SPI_CLK'; Label 'SPI_CLK'"
-    },
-    "erc:same_local_global_label:2c5e083c6a24": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'SD_CS'; Label 'SD_CS'"
-    },
     "erc:same_local_global_label:54f406aa6800": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning same_local_global_label on /usb_uart/: Global Label 'VSYS'; Label 'VSYS'"
     },
-    "erc:same_local_global_label:8efcb31b46b6": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'LCD_CS'; Label 'LCD_CS'"
-    },
     "erc:same_local_global_label:c0b150d1a396": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning same_local_global_label on /mcu/: Global Label 'FUEL'; Label 'FUEL'"
-    },
-    "erc:same_local_global_label:c74f43ba854a": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'MISO'; Label 'MISO'"
-    },
-    "erc:same_local_global_label:c90226b40d5b": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'LCD_DC'; Label 'LCD_DC'"
-    },
-    "erc:same_local_global_label:dcab2835e8ca": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'MOSI'; Label 'MOSI'"
     },
     "erc:same_local_global_label:e047c41aec5e": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -296,26 +206,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "net '/display/EN' is named by a label but has only one pin: J3.20"
     },
-    "isolated-net:/display/LCD_CS": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/display/LCD_CS' is named by a label but has only one pin: J3.18"
-    },
-    "isolated-net:/display/LCD_DC": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/display/LCD_DC' is named by a label but has only one pin: J3.16"
-    },
-    "isolated-net:/display/MOSI": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/display/MOSI' is named by a label but has only one pin: J3.21"
-    },
-    "isolated-net:/display/SPI_CLK": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/display/SPI_CLK' is named by a label but has only one pin: J3.17"
-    },
     "isolated-net:/power/D+": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -330,16 +220,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "net '/power/FUEL' is named by a label but has only one pin: U6.5"
-    },
-    "isolated-net:/storage/LCD_CS": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/storage/LCD_CS' is named by a label but has only one pin: J2.5"
-    },
-    "isolated-net:/storage/LCD_DC": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/storage/LCD_DC' is named by a label but has only one pin: J2.6"
     },
     "isolated-net:/usb_uart/ESP_EN": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -371,36 +251,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "net 'FUEL' is named by a label but has only one pin: U1.23"
     },
-    "isolated-net:LCD_CS": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'LCD_CS' is named by a label but has only one pin: U1.29"
-    },
-    "isolated-net:LCD_DC": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'LCD_DC' is named by a label but has only one pin: U1.12"
-    },
-    "isolated-net:MISO": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'MISO' is named by a label but has only one pin: U1.31"
-    },
-    "isolated-net:MOSI": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'MOSI' is named by a label but has only one pin: U1.37"
-    },
-    "isolated-net:SD_CS": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'SD_CS' is named by a label but has only one pin: U1.16"
-    },
-    "isolated-net:SPI_CLK": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'SPI_CLK' is named by a label but has only one pin: U1.30"
-    },
     "isolated-net:VSYS": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -420,36 +270,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "'FUEL' exists as 2 separate nets (not connected to each other): /power/FUEL {U6.5}; FUEL {U1.23}"
-    },
-    "split-name:LCD_CS": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'LCD_CS' exists as 3 separate nets (not connected to each other): /display/LCD_CS {J3.18}; /storage/LCD_CS {J2.5}; LCD_CS {U1.29}"
-    },
-    "split-name:LCD_DC": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'LCD_DC' exists as 3 separate nets (not connected to each other): /display/LCD_DC {J3.16}; /storage/LCD_DC {J2.6}; LCD_DC {U1.12}"
-    },
-    "split-name:MISO": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'MISO' exists as 2 separate nets (not connected to each other): /storage/MISO {J1.7, J2.2, R9.1}; MISO {U1.31}"
-    },
-    "split-name:MOSI": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'MOSI' exists as 3 separate nets (not connected to each other): /display/MOSI {J3.21}; /storage/MOSI {J1.3, J2.3, R7.1}; MOSI {U1.37}"
-    },
-    "split-name:SD_CS": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'SD_CS' exists as 2 separate nets (not connected to each other): /storage/SD_CS {J1.2, J2.4, R6.1}; SD_CS {U1.16}"
-    },
-    "split-name:SPI_CLK": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'SPI_CLK' exists as 3 separate nets (not connected to each other): /display/SPI_CLK {J3.17}; /storage/SPI_CLK {J1.5, J2.1}; SPI_CLK {U1.30}"
     },
     "split-name:VSYS": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",

@@ -1,0 +1,196 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "connections approved by the user in session (pin-map / datasheet matched); result verified equal to the declared merges",
+  "status": "PASS",
+  "checked": "2026-12-03T19:28:09-06:00",
+  "head_sha": "3243926783568ba78a7e594891294b6cea42852c",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "49b14942ff663b32fd47b372f5b7d9e53b405b7bfc5d716d1b7d06f909957b72",
+  "netlist_sha256_expected": "368ab21ca9740a6afacc9c6fe6c62c5389e896685c5bb4cbeafc0d00b76acf21",
+  "netlist_sha256_after": "368ab21ca9740a6afacc9c6fe6c62c5389e896685c5bb4cbeafc0d00b76acf21",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 24,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 10
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 12,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 4
+    },
+    "total_before": 57,
+    "total_after": 39
+  },
+  "audit": {
+    "total": 55,
+    "known": 55,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/audit_baseline.json": {
+      "before_blob": "92f81b4f3632522a601f5ded510940850071064f",
+      "after_blob": "08c505256401fed2b239b64bd18c75239fa6cad3",
+      "after_worktree_sha256": "249689f7e678b72c523a796b0f87c74f76b5c3fa831adc0ee8e4473d5ca2b2ad"
+    },
+    "hardware/KiCAD/jpod-v1.0/display.kicad_sch": {
+      "before_blob": "d7165d625dbf57c80c293fbe11a20cd2492a3b2a",
+      "after_blob": "ddab70b0df6eaefa6c51da820332e8d4f7000d23",
+      "after_worktree_sha256": "16868bbfdb604a99eba75e6854d77f2cd775c1bf437b5c90564f0729fd16687d"
+    },
+    "hardware/KiCAD/jpod-v1.0/storage.kicad_sch": {
+      "before_blob": "7e98a101038e34e746d537f756e9201e0ed62454",
+      "after_blob": "a6252d1f45a45bbf98762937827c1eb140d62f52",
+      "after_worktree_sha256": "13e804ddd55072871f520b7e67768d9650569bfb1431862b4194c34757b85435"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [
+    "intended circuit change: 6 declared merge(s); everything else must be unchanged",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'LCD_CS' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'LCD_DC' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'MISO' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'MOSI' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'SD_CS' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'SPI_CLK' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'LCD_CS' (x2)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'LCD_DC' (x2)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'MOSI' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'SPI_CLK' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'LCD_CS'; Label 'LCD_CS' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'LCD_DC'; Label 'LCD_DC' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'MISO'; Label 'MISO' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'MOSI'; Label 'MOSI' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'SD_CS'; Label 'SD_CS' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'SPI_CLK'; Label 'SPI_CLK' (x1)"
+  ],
+  "batch": {
+    "slug": "connect-spi",
+    "kind": "circuit",
+    "declared_sheets": [
+      "display.kicad_sch",
+      "storage.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/audit_baseline.json"
+    ],
+    "expect": {
+      "description": "connect the LCD and SD card SPI bus, chip selects and LCD D/C to the ESP32",
+      "merges": [
+        {
+          "name": "SPI_CLK",
+          "why": "hardware/pinmap.md: shared SPI clock",
+          "pins": [
+            "J3.17",
+            "J1.5",
+            "U1.30"
+          ],
+          "nets_before": [
+            "/display/SPI_CLK",
+            "/storage/SPI_CLK",
+            "SPI_CLK"
+          ]
+        },
+        {
+          "name": "MOSI",
+          "why": "hardware/pinmap.md: shared SPI MOSI",
+          "pins": [
+            "J3.21",
+            "J1.3",
+            "U1.37"
+          ],
+          "nets_before": [
+            "/display/MOSI",
+            "/storage/MOSI",
+            "MOSI"
+          ]
+        },
+        {
+          "name": "MISO",
+          "why": "hardware/pinmap.md: SD card MISO",
+          "pins": [
+            "J1.7",
+            "U1.31"
+          ],
+          "nets_before": [
+            "/storage/MISO",
+            "MISO"
+          ]
+        },
+        {
+          "name": "SD_CS",
+          "why": "hardware/pinmap.md: SD chip select",
+          "pins": [
+            "J1.2",
+            "U1.16"
+          ],
+          "nets_before": [
+            "/storage/SD_CS",
+            "SD_CS"
+          ]
+        },
+        {
+          "name": "LCD_CS",
+          "why": "hardware/pinmap.md: LCD chip select (also on SPI debug header J2.5)",
+          "pins": [
+            "J3.18",
+            "J2.5",
+            "U1.29"
+          ],
+          "nets_before": [
+            "/display/LCD_CS",
+            "/storage/LCD_CS",
+            "LCD_CS"
+          ]
+        },
+        {
+          "name": "LCD_DC",
+          "why": "hardware/pinmap.md: LCD data/command (also on SPI debug header J2.6)",
+          "pins": [
+            "J3.16",
+            "J2.6",
+            "U1.12"
+          ],
+          "nets_before": [
+            "/display/LCD_DC",
+            "/storage/LCD_DC",
+            "LCD_DC"
+          ]
+        }
+      ],
+      "no_connect_removed": []
+    },
+    "start_sha": "3243926783568ba78a7e594891294b6cea42852c",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T19:27:59-06:00"
+  }
+}
