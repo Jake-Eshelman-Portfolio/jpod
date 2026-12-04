@@ -5,6 +5,7 @@ Usage:
     python check_refactor.py              # generate --label after, dif-netlists, ERC
     python check_refactor.py --archive    # extra flags are passed to dif-netlists.py
     python check_refactor.py --no-erc     # skip ERC
+    python check_refactor.py --erc-errors-only   # ERC ignores warnings
 
 Exit code: 0 only if the netlist diff PASSES and ERC finds no violations.
 ERC reports are saved to hardware/invariants/erc_<timestamp>.rpt.
@@ -19,11 +20,12 @@ from netlist_common import DEFAULT_SCHEMATIC, INVARIANTS_DIR, find_kicad_cli
 HERE = Path(__file__).resolve().parent
 
 
-def run_erc():
+def run_erc(errors_only=False):
     cli = find_kicad_cli()
     INVARIANTS_DIR.mkdir(parents=True, exist_ok=True)
     report = INVARIANTS_DIR / f"erc_{datetime.now().strftime('%Y%m%d-%H%M%S')}.rpt"
-    r = subprocess.run([cli, "sch", "erc", "--exit-code-violations",
+    severity = ["--severity-error"] if errors_only else []
+    r = subprocess.run([cli, "sch", "erc", "--exit-code-violations", *severity,
                         "--output", str(report), str(DEFAULT_SCHEMATIC)],
                        capture_output=True, text=True)
     print((r.stdout + r.stderr).strip())
@@ -38,7 +40,8 @@ def main():
         print(__doc__)
         return
     skip_erc = "--no-erc" in args
-    args = [a for a in args if a != "--no-erc"]
+    errors_only = "--erc-errors-only" in args
+    args = [a for a in args if a not in ("--no-erc", "--erc-errors-only")]
 
     gen = subprocess.run([sys.executable, str(HERE / "generate-netlist.py"), "--label", "after"])
     if gen.returncode != 0:
@@ -49,7 +52,7 @@ def main():
     erc_rc = 0
     if not skip_erc:
         print("\n--- ERC ---")
-        erc_rc = run_erc()
+        erc_rc = run_erc(errors_only)
 
     sys.exit(1 if (diff_rc or erc_rc) else 0)
 
