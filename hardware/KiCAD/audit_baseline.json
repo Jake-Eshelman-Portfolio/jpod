@@ -91,20 +91,10 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning footprint_link_issues on /: Symbol D2 [APT1608SGC]"
     },
-    "erc:isolated_pin_label:2a8450d6e7d6": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'FUEL'"
-    },
     "erc:isolated_pin_label:369733335e3a": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Global Label 'VSYS'"
-    },
-    "erc:isolated_pin_label:4d5200c895b0": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'BACKLIGHT'"
     },
     "erc:isolated_pin_label:65162650310e": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -126,11 +116,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'EN'"
     },
-    "erc:isolated_pin_label:c22dd6aa6ecc": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Label 'BACKLIGHT'"
-    },
     "erc:isolated_pin_label:c5a02e7b5fc5": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -145,11 +130,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning isolated_pin_label on /: Label 'ESP_IO0'"
-    },
-    "erc:isolated_pin_label:f9e5e64fd7a7": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning isolated_pin_label on /: Global Label 'FUEL'"
     },
     "erc:lib_symbol_mismatch:9102b5e606f7": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -181,25 +161,10 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning same_local_global_label on /usb_uart/: Global Label 'VSYS'; Label 'VSYS'"
     },
-    "erc:same_local_global_label:c0b150d1a396": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'FUEL'; Label 'FUEL'"
-    },
     "erc:same_local_global_label:e047c41aec5e": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning same_local_global_label on /mcu/: Global Label 'EN'; Label 'EN'"
-    },
-    "erc:same_local_global_label:ee349ad29983": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning same_local_global_label on /mcu/: Global Label 'BACKLIGHT'; Label 'BACKLIGHT'"
-    },
-    "isolated-net:/display/BACKLIGHT": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/display/BACKLIGHT' is named by a label but has only one pin: R11.2"
     },
     "isolated-net:/display/EN": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -215,11 +180,6 @@
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "net '/power/D-' is named by a label but has only one pin: U8.4"
-    },
-    "isolated-net:/power/FUEL": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net '/power/FUEL' is named by a label but has only one pin: U6.5"
     },
     "isolated-net:/usb_uart/ESP_EN": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
@@ -241,35 +201,15 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "net '/usb_uart/I/02' is named by a label but has only one pin: U14.4"
     },
-    "isolated-net:BACKLIGHT": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'BACKLIGHT' is named by a label but has only one pin: U1.26"
-    },
-    "isolated-net:FUEL": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "net 'FUEL' is named by a label but has only one pin: U1.23"
-    },
     "isolated-net:VSYS": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "net 'VSYS' is named by a label but has only one pin: R58.2"
     },
-    "split-name:BACKLIGHT": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'BACKLIGHT' exists as 2 separate nets (not connected to each other): /display/BACKLIGHT {R11.2}; BACKLIGHT {U1.26}"
-    },
     "split-name:EN": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "'EN' exists as 2 separate nets (not connected to each other): /display/EN {J3.20}; EN {C4.2, R10.1, U1.3, U3.31}"
-    },
-    "split-name:FUEL": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "'FUEL' exists as 2 separate nets (not connected to each other): /power/FUEL {U6.5}; FUEL {U1.23}"
     },
     "split-name:VSYS": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",

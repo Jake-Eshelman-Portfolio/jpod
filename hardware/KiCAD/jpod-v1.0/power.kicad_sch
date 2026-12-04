@@ -4995,15 +4995,29 @@
 		)
 		(uuid "60945209-51d4-41d6-be43-c87ef17970ac")
 	)
-	(label "FUEL"
+	(global_label "FUEL"
+		(shape output)
 		(at 308.61 60.96 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "8248563c-9e39-49fa-a2bc-fe176fca197f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 308.61 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(label "DN"
 		(at 110.49 104.14 180)

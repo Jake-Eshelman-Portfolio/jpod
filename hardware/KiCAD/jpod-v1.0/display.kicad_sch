@@ -2174,15 +2174,29 @@
 		)
 		(uuid "140a5e3d-8866-4314-a131-3454e9abbd92")
 	)
-	(label "BACKLIGHT"
-		(at 163.195 93.599 0)
+	(global_label "BACKLIGHT"
+		(shape input)
+		(at 163.195 93.599 90)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "413bcd8d-db6b-4617-800e-e6e2d5902054")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 163.195 93.599 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "LCD_CS"
 		(shape input)

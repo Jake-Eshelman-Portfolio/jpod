@@ -1,0 +1,130 @@
+{
+  "report_format": 1,
+  "decision": "approved",
+  "accepted_warnings": [],
+  "note": "connections approved by the user in session (pin-map / datasheet matched); result verified equal to the declared merges",
+  "status": "PASS",
+  "checked": "2026-12-03T19:28:48-06:00",
+  "head_sha": "366fe95a8af5298282a35d60fe14399f9d0f2cd3",
+  "kicad_cli_version": "10.0.6",
+  "netlist_sha256_before": "368ab21ca9740a6afacc9c6fe6c62c5389e896685c5bb4cbeafc0d00b76acf21",
+  "netlist_sha256_expected": "bad019139df6f898f4b3303f666a506372199a4b07dac40a3c75d67deb088fb3",
+  "netlist_sha256_after": "bad019139df6f898f4b3303f666a506372199a4b07dac40a3c75d67deb088fb3",
+  "erc": {
+    "before": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 12,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 4
+    },
+    "after": {
+      "warning:footprint_link_issues": 18,
+      "warning:isolated_pin_label": 8,
+      "warning:lib_symbol_mismatch": 2,
+      "warning:pin_to_pin": 3,
+      "warning:same_local_global_label": 2
+    },
+    "total_before": 39,
+    "total_after": 33
+  },
+  "audit": {
+    "total": 43,
+    "known": 43,
+    "new": [],
+    "resolved": []
+  },
+  "offgrid_before": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "offgrid_after": {
+    "audio.kicad_sch": 232,
+    "display.kicad_sch": 61,
+    "input.kicad_sch": 71,
+    "jpod-v1.0.kicad_sch": 0,
+    "mcu.kicad_sch": 0,
+    "power.kicad_sch": 201,
+    "storage.kicad_sch": 114,
+    "usb_uart.kicad_sch": 52
+  },
+  "changed_files": {
+    "hardware/KiCAD/audit_baseline.json": {
+      "before_blob": "08c505256401fed2b239b64bd18c75239fa6cad3",
+      "after_blob": "a08fb6b995b4ba3263865c9b226c86aca9a225c4",
+      "after_worktree_sha256": "d0ba618f03df763e0c7311e4e917ba02f2a0b0669e7cf17a656a2b40c2e59ed2"
+    },
+    "hardware/KiCAD/jpod-v1.0/display.kicad_sch": {
+      "before_blob": "ddab70b0df6eaefa6c51da820332e8d4f7000d23",
+      "after_blob": "d351b9236794c321b1243037b5ec6dca3d297dcc",
+      "after_worktree_sha256": "06dfad10d3a5e39f0b9f9280ef0c94943acb60c0a6eb3b58222f22cf03aa9b55"
+    },
+    "hardware/KiCAD/jpod-v1.0/power.kicad_sch": {
+      "before_blob": "c54c0980a67213e0c4ebdd6f29780f3974255bef",
+      "after_blob": "f4606b59f136b579472096630ae39c801bd25e18",
+      "after_worktree_sha256": "3f5118d22844a06dd613cf214b046edc6f61a5d2c543d218f331db29008ed80a"
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "info": [
+    "intended circuit change: 2 declared merge(s); everything else must be unchanged",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'BACKLIGHT' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Global Label 'FUEL' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'BACKLIGHT' (x1)",
+    "ERC resolved warning 'isolated_pin_label' on /: Label 'FUEL' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'BACKLIGHT'; Label 'BACKLIGHT' (x1)",
+    "ERC resolved warning 'same_local_global_label' on /mcu/: Global Label 'FUEL'; Label 'FUEL' (x1)"
+  ],
+  "batch": {
+    "slug": "connect-backlight-fuel",
+    "kind": "circuit",
+    "declared_sheets": [
+      "display.kicad_sch",
+      "power.kicad_sch"
+    ],
+    "declared_files": [
+      "hardware/KiCAD/audit_baseline.json"
+    ],
+    "expect": {
+      "description": "connect LCD backlight control and fuel-gauge ALERT to the ESP32",
+      "merges": [
+        {
+          "name": "BACKLIGHT",
+          "why": "hardware/pinmap.md: backlight PWM -> Q1 gate resistor R11",
+          "pins": [
+            "R11.2",
+            "U1.26"
+          ],
+          "nets_before": [
+            "/display/BACKLIGHT",
+            "BACKLIGHT"
+          ]
+        },
+        {
+          "name": "FUEL",
+          "why": "hardware/pinmap.md: MAX17048 ~ALERT -> ESP32 (optional per pin map; user chose to connect)",
+          "pins": [
+            "U6.5",
+            "U1.23"
+          ],
+          "nets_before": [
+            "/power/FUEL",
+            "FUEL"
+          ]
+        }
+      ],
+      "no_connect_removed": []
+    },
+    "start_sha": "366fe95a8af5298282a35d60fe14399f9d0f2cd3",
+    "branch": "ai-prototyping",
+    "kicad_cli_version": "10.0.6",
+    "created": "2026-12-03T19:28:38-06:00"
+  }
+}
