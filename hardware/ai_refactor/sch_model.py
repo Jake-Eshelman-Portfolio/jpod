@@ -320,11 +320,24 @@ def load_project(top):
 
 def partition(sheet):
     """Comparable connectivity of one sheet: set of frozensets of 'REF.PIN',
-    'label:NAME', 'global:NAME' and 'power:NAME' members (wires/points ignored)."""
-    out = set()
+    'label:NAME', 'global:NAME' and 'power:NAME' members (wires/points ignored).
+
+    Groups sharing a global label or power name are merged: they are one net
+    whether or not a wire joins them, so wiring two +3V3 islands together (or
+    splitting them) doesn't count as a change."""
+    groups = []
     for g in sheet.connectivity():
         members = set(g["pins"]) | {f"label:{n}" for n in g["labels"]} \
             | {f"global:{n}" for n in g["globals"]} | {f"power:{n}" for n in g["power"]}
         if members:
-            out.add(frozenset(members))
-    return out
+            groups.append(members)
+    uf = _UF()
+    for i, m in enumerate(groups):
+        uf.find(("G", i))
+        for x in m:
+            if x.startswith(("global:", "power:")):
+                uf.union(("G", i), ("N", x))
+    merged = {}
+    for i, m in enumerate(groups):
+        merged.setdefault(uf.find(("G", i)), set()).update(m)
+    return {frozenset(m) for m in merged.values()}

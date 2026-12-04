@@ -44,6 +44,8 @@ router.py               orthogonal grid router + bus entries
 layout_checks.py        off-grid, overlaps, wire-through-pin, crossing count
 render.py               kicad-cli sch export pdf; the agent views the PDF page directly
 examples/               style.json + layout_plan.json starting points
+plans/                  real plans: style_gamegear.json (from the sample image), input.json, audio.json (+ gen_audio.py that builds it)
+preview_png.py          rough matplotlib PNG of a sheet, for review when kicad-cli isn't available
 apply_plan.py           entry point: style.json + layout_plan.json -> edited sheet
 tests/                  sandbox sheet(s) + unit tests, never the real project
 ```
@@ -91,7 +93,7 @@ or retyped. The netlist diff must PASS with default settings.
 | M6 | `symbol_pins.py`: reorder pins by side/group in the project library and the embedded copy | Regrouped symbol passes the netlist diff once wires are rerouted | done |
 | M7 | `router.py`: orthogonal routing around symbol bodies, bus + bus entries | Sandbox sheet fully rerouted, diff + ERC (errors) PASS | done (no bus drawing yet) |
 | M8 | `apply_plan.py`: runs style + layout plan end to end (place → regroup pins → rip up intra-sheet wires → reroute → color) | One command from plan files to edited sheet | done |
-| M9 | First real run on a small sheet (`input.kicad_sch`), agent loop documented in the `kicad-refactor` skill | Jake approves the result, diff + ERC PASS | next: Jake opens a rerouted sheet in KiCad |
+| M9 | First real run on a small sheet (`input.kicad_sch`), agent loop documented in the `kicad-refactor` skill | Jake approves the result, diff + ERC PASS | KiCad opens rerouted files (confirmed). `plans/input.json` (5 identical button columns) previewed in `invariants/preview_input/`: connectivity MATCH, 0 crossings/off-grid. Waiting on Jake's review before applying for real |
 
 Order matters: M1 is a hard gate, and M3/M4 come before anything smart so every later
 step has editing and visual feedback.
@@ -106,6 +108,22 @@ step has editing and visual feedback.
 - Global label change checks: allow label retyping (global → hierarchical) but still
   catch real renames.
 - Moving parts between sheets.
+
+## Layout conventions (what plans should aim for)
+
+- Within a sheet, connect with wires, not local labels. `wire_local_labels` (default on)
+  joins islands that share a local label into one wired net and keeps a single label
+  on the wire, so the net name doesn't change. Global labels stay (they cross sheets).
+- Prefer straight wires: line pins up (`align` placement, pin-side gaps that match the
+  other part's pin spacing) so a connection is one straight segment.
+- Pull-ups: the signal runs straight from pin to its label; the resistor hangs from the
+  rail and drops onto the line (T junction). Several pull-ups sit level, staggered
+  along the lines.
+- Supplies on top, grounds on the bottom, signals left -> right.
+- Decoupling caps: one row, straight shared rails (`join`), one symbol per rail.
+- Regulator: IN/OUT straight to rail symbols, caps drop from the lines.
+- Tied IC grounds: one GND symbol straight under a pin, no kink.
+- The full, maintained list lives in `.claude/skills/kicad-refactor/SKILL.md`.
 
 ## Decisions
 

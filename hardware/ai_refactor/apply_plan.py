@@ -15,12 +15,20 @@ Plan (layout_plan.json):
   "snap": true,                                   # snap parts to the 1.27 mm grid (default true)
   "parts": {
     "U1":  {"at": [101.6, 76.2], "rot": 0, "mirror": ""},
-    "R12": {"near": "U1.38", "dist": 7.62}         # put R12 beside that pin, outward
+    "R12": {"near": "U1.38", "dist": 7.62},        # put R12 beside that pin, outward
+    "J4":  {"align": ["J4.3", "U3.30"], "dist": 25.4, "mirror": "y"},   # J4.3 straight out from U3.30
+    "R15": {"align": ["R15.1", "U3.9"], "dist": 10.16, "offset": [0, -7.62], "rot": 180}  # pull-up tapping the line
   },
+  "wire_local_labels": true,                      # same-name local labels on this sheet -> one wire, one label (default)
+  "join": [{"net": "+3V3", "pins": ["C9.2", "C14.2"], "keep": "#PWR045"}],  # wire same-net islands together, one power symbol
   "labels": {"BTN_UP": {"at": [90.17, 60.96]}},    # move free-standing labels by name
   "pin_sides": {"U1": {"left": ["12", "13"], "right": [["1","33"], null, "2"]}},
+  "texts": [{"match": "These are for", "at": [90.17, 30.48]}],   # move text notes by content
+  "fields": {"U3": {"Reference": [180.34, 113.03], "Value": [180.34, 115.57]},   # [x, y, seen angle]
+             "R14": {"Reference": {"at": [95.25, 80.01], "size": 1.0, "justify": "left"}}},
   "net_order": ["GND"],                           # optional: route these nets first
-  "orient_power": true                            # power symbols on a pin face away from it (default)
+  "orient_power": true,                           # power symbols on a pin face away from it (default)
+  "stub_mm": 5.08                                 # optional: same stub length for every moved satellite
 }
 Style (style.json):
 {"colors": {"spi": "#2040ff"}, "classes": {"spi": ["SPI_.*", "MOSI", "MISO"]}}
@@ -62,6 +70,140 @@ def net_members(sheet):
         nets.append({"name": sorted(names)[0] if names else None,
                      "members": sorted(set(members)), "names": names})
     return [n for n in nets if n["members"]]
+
+
+def merge_local_labels(sheet, members):
+    """Join islands that are connected only through a same-named local label, so
+    they get drawn as one wired net. One label is kept (net name unchanged); the
+    other copies are returned for deletion. Global labels are left alone."""
+    labels = {_uuid(l.node): l for l in sheet.labels}
+    by_name = {}
+    for i, n in enumerate(members):
+        for kind, key in n["members"]:
+            if kind == "label" and key in labels and labels[key].kind == "label":
+                by_name.setdefault(labels[key].name, set()).add(i)
+    drop, merged, used = [], [], set()
+    for name, idxs in by_name.items():
+        if len(idxs) < 2:
+            continue
+        idxs = sorted(idxs)
+        joined = {"name": name, "members": [], "names": set()}
+        keep = None
+        for i in idxs:
+            used.add(i)
+            joined["names"] |= members[i]["names"]
+            for kind, key in members[i]["members"]:
+                if kind == "label" and key in labels and labels[key].kind == "label" and labels[key].name == name:
+                    if keep is None:
+                        keep = key
+                    elif key != keep:
+                        drop.append(labels[key].node)
+                        continue
+                joined["members"].append((kind, key))
+        merged.append(joined)
+    rest = [n for i, n in enumerate(members) if i not in used]
+    return rest + merged, drop
+
+
+def join_islands(sheet, members, joins):
+    """Wire separate islands of the same net together, e.g. a row of decoupling caps
+    on one +3V3 rail. joins: [{"net": "+3V3", "pins": ["C9.2", "C14.2"], "keep": "#PWR045"}].
+    Power symbols of that net in the joined island are reduced to one ("keep", or
+    the first); the rest are returned for deletion. Connectivity is unchanged: all
+    joined islands are already on the same net."""
+    pins = {pp.key: pp for pp in sheet.pins()}
+    drop = []
+    for j in joins or []:
+        want = set(j["pins"])
+        idxs = [i for i, n in enumerate(members) if any(k in want for _, k in n["members"])]
+        if len(idxs) < 1:
+            continue
+        joined = {"name": j["net"], "members": [], "names": set()}
+        power_refs = []
+        for i in idxs:
+            joined["names"] |= members[i]["names"]
+            for kind, key in members[i]["members"]:
+                if kind == "pin" and pins[key].part.is_power and pins[key].part.value == j["net"]:
+                    power_refs.append(key.rpartition(".")[0])
+                    continue
+                joined["members"].append((kind, key))
+        keep = j.get("keep") or (power_refs[0] if power_refs else None)
+        if keep:
+            joined["members"].append(("pin", f"{keep}.1"))
+        for ref in power_refs:
+            if ref != keep:
+                drop.append(pins[f"{ref}.1"].part.node)
+        members = [n for i, n in enumerate(members) if i not in idxs] + [joined]
+    return members, drop
+
+
+def face_label(node, facing):
+    """Turn a label so its text runs away from the pin it hangs off
+    (facing = direction from the pin toward the label)."""
+    angle = {"E": 0, "N": 90, "W": 180, "S": 270}[facing]
+    just = "left" if facing in ("E", "N") else "right"
+    at = node.first("at")
+    nums = at.nums()
+    if len(nums) >= 3:
+        at.set_nums([angle], start=2)
+    for n in [node] + node.children("property"):
+        eff = n.first("effects")
+        j = eff.first("justify") if eff is not None else None
+        if j is not None:
+            j.atoms()[0].raw = just
+
+
+def set_field(part_node, name, x, y, angle=0, size=None, justify=None):
+    """Place a symbol field (Reference/Value) at x, y.
+
+    `angle` is the angle you want to SEE (0 = horizontal, 90 = vertical). KiCad
+    stores field angles relative to the symbol's rotation, so the stored value is
+    (angle - symbol rotation) mod 180. `size` sets the font (mm); `justify` is the
+    side you want to SEE text start from ('left' = text runs right of x, y) or None
+    for centred. KiCad keeps text readable by flipping justification when the
+    symbol's rotation turns it upside down, so that is compensated here too."""
+    at = part_node.first("at").nums()
+    rot = at[2] if len(at) > 2 else 0
+    stored = (angle - rot) % 180
+    if justify and (stored + rot) % 360 >= 180:
+        justify = {"left": "right", "right": "left"}.get(justify, justify)
+    for prop in part_node.children("property"):
+        if prop.arg(0) != name or prop.first("at") is None:
+            continue
+        prop.first("at").set_nums([x, y, stored])
+        eff = prop.first("effects")
+        if eff is None:
+            continue
+        j = eff.first("justify")
+        if j is not None:
+            eff.remove(j)
+        if justify:
+            from sexpr import Atom, node as mk
+            jn = mk("justify", Atom(justify))
+            font = eff.first("font")
+            jn.pre = font.pre if font is not None else " "
+            jn.items[1].pre = " "
+            eff.items.append(jn)
+            if "\n" in (font.pre if font is not None else ""):
+                eff.post = eff.post or font.pre[:-1]
+        if size and eff.first("font") is not None and eff.first("font").first("size") is not None:
+            eff.first("font").first("size").set_nums([size, size])
+
+
+def standard_power_field(sheet, ref):
+    """Put a power symbol's value text (GND, +3V3...) where KiCad puts it by default:
+    beyond the symbol body, centred, horizontal."""
+    part = sheet.part(ref)
+    pp = sheet.pins(part)[0]
+    pin_dir = pin_outward(pp)
+    if pin_dir is None:
+        return
+    body = CCW[(CCW.index(pin_dir) + 2) % 4]
+    bb = sheet.body_bbox(part)
+    gap = 1.27
+    x = {"E": bb[2] + gap + 2.54, "W": bb[0] - gap - 2.54}.get(body, (bb[0] + bb[2]) / 2)
+    y = {"S": bb[3] + gap + 1.27, "N": bb[1] - gap}.get(body, (bb[1] + bb[3]) / 2)
+    set_field(part.node, "Value", round(x, 4), round(y, 4), 0)
 
 
 def _uuid(n):
@@ -132,9 +274,17 @@ def apply(plan, style, sheet_path, out_path=None, dry_run=False, force=False):
     sheet = Sheet(sheet_path)
     before = partition(sheet)
     members = net_members(sheet)
-    follow = attached(sheet)
+    drop_labels = []
+    if plan.get("wire_local_labels", True):
+        members, drop_labels = merge_local_labels(sheet, members)
+    members, drop_power = join_islands(sheet, members, plan.get("join"))
+    placed_refs = set((plan.get("parts") or {}).keys())
+    follow = [(n, k) for n, k in attached(sheet)
+              if not (n.head == "symbol" and n.prop("Reference") in placed_refs)]   # plan wins
     pins_before = {pp.key: pp.at for pp in sheet.pins()}
     sats = satellites(sheet, members, follow, plan)
+    if plan.get("stub_mm"):
+        sats = [(k, n, key, plan["stub_mm"]) for k, n, key, _ in sats]
     follow_offsets = []
     for node, key in follow:
         at = node.first("at").nums()[:2]
@@ -142,18 +292,21 @@ def apply(plan, style, sheet_path, out_path=None, dry_run=False, force=False):
         follow_offsets.append((node, key, (at[0] - pin[0], at[1] - pin[1])))
 
     # 1. pin regrouping (embedded now; project library written only if we save)
-    lib_commits = []
+    lib_commits, lib_cache = [], {}
     for ref, layout in (plan.get("pin_sides") or {}).items():
         part = sheet.part(ref)
-        commit, others = sp.regroup_symbol(sheet, part.lib_key, layout)
-        lib_commits.append(commit)
+        commit, others = sp.regroup_symbol(sheet, part.lib_key, layout, lib_cache)
+        if not lib_commits:          # one shared tree per library file: write it once
+            lib_commits.append(commit)
         if others:
             print(f"note: {part.lib_key} is also used in {', '.join(others)}; "
                   "update those sheets from library in KiCad")
 
     # 2. placement
     for ref, spec in (plan.get("parts") or {}).items():
-        if "at" in spec:
+        if "align" in spec:
+            _place_aligned(sheet, ref, spec)
+        elif "at" in spec:
             ops.place_part(sheet, ref, spec["at"][0], spec["at"][1], spec.get("rot"), spec.get("mirror"))
         elif "near" in spec:
             _place_near(sheet, ref, spec)
@@ -194,7 +347,23 @@ def apply(plan, style, sheet_path, out_path=None, dry_run=False, force=False):
             ops.place_part(sheet, ref, part.x + tx - pin0[0], part.y + ty - pin0[1])
         else:
             ops.move_item(node, tx, ty)
+            face_label(node, facing)
     sheet.reload()
+    if plan.get("standard_power_text", True):      # every power symbol: text beyond the body, horizontal
+        for p in list(sheet.parts):
+            if p.is_power and sheet.pins(p):
+                standard_power_field(sheet, p.ref)
+    for ref, fields in (plan.get("fields") or {}).items():   # {"U3": {"Reference": [x, y, angle]}}
+        for name, pos in fields.items():
+            if isinstance(pos, dict):       # {"at": [x, y], "angle": 0, "size": 1.0, "justify": "left"}
+                set_field(sheet.part(ref).node, name, pos["at"][0], pos["at"][1], pos.get("angle", 0),
+                          pos.get("size"), pos.get("justify"))
+            else:
+                set_field(sheet.part(ref).node, name, pos[0], pos[1], pos[2] if len(pos) > 2 else 0)
+    for t in plan.get("texts") or []:          # move free text notes: {"match": "...", "at": [x, y]}
+        for n in sheet.root.children("text"):
+            if t["match"] in (n.arg(0) or ""):
+                ops.move_item(n, *t["at"])
     for name, spec in (plan.get("labels") or {}).items():
         for l in sheet.labels:
             if l.name == name and "at" in spec:
@@ -204,7 +373,10 @@ def apply(plan, style, sheet_path, out_path=None, dry_run=False, force=False):
         ops.move_item(l.node, *ops.snap_pt((x, y)))
     sheet.reload()
 
-    # 4. rip up and reroute
+    # 4. rip up and reroute (duplicate local labels go; their islands are wired now)
+    for node in drop_labels + drop_power:
+        if node in sheet.root.items:
+            sheet.root.remove(node)
     ops.delete_items(sheet, ("wire", "junction"))
     sheet.reload()
     router = Router(sheet)
@@ -257,6 +429,29 @@ def _face_outward(sheet, ref, outward):
     body = CCW[(CCW.index(pin_dir) + 2) % 4]
     k = (CCW.index(outward) - CCW.index(body)) % 4
     ops.place_part(sheet, ref, rot=90 * k)
+    sheet.reload()
+    standard_power_field(sheet, ref)
+
+
+def _place_aligned(sheet, ref, spec):
+    """{"align": ["J4.3", "U3.30"], "dist": 25.4, "rot": 0, "mirror": "y"}:
+    orient the part, then put its pin straight out from the target pin at `dist`,
+    so the wire between them is one straight line. An optional "offset" [dx, dy]
+    shifts it afterwards (e.g. to tap a resistor onto a line)."""
+    ops.place_part(sheet, ref, rot=spec.get("rot"), mirror=spec.get("mirror"))
+    sheet.reload()
+    my_pin, target = spec["align"]
+    t_ref, _, t_num = target.rpartition(".")
+    tp = next(p for p in sheet.pins(sheet.part(t_ref)) if p.pin.number == t_num)
+    d = pin_outward(tp) or "E"
+    dist = spec.get("dist", 12.7)
+    ux, uy = {"E": (1, 0), "W": (-1, 0), "S": (0, 1), "N": (0, -1)}[d]
+    ox, oy = spec.get("offset", [0, 0])
+    goal = (tp.at[0] + ux * dist + ox, tp.at[1] + uy * dist + oy)
+    m_num = my_pin.rpartition(".")[2]
+    part = sheet.part(ref)
+    mp = next(p for p in sheet.pins(part) if p.pin.number == m_num)
+    ops.place_part(sheet, ref, part.x + goal[0] - mp.at[0], part.y + goal[1] - mp.at[1])
     sheet.reload()
 
 

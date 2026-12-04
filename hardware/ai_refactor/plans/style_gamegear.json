@@ -1,0 +1,17 @@
+{
+  "_source": "Game Gear VA1 sample (bald engineer): address bus blue, data bus cyan, control orange, power default",
+  "grid_mil": 50,
+  "colors": {
+    "spi": "#0000c8",
+    "i2s": "#008484",
+    "i2c": "#008484",
+    "control": "#c86400",
+    "power": null
+  },
+  "classes": {
+    "spi": ["SPI_CLK", "MOSI", "MISO", "LCD_.*", "SD_CS"],
+    "i2s": ["BCLK", "WCLK", "DIN", "MCLK"],
+    "i2c": ["SDA", "SCL"],
+    "control": ["BTN_.*", "EN", "ESP_.*", "BACKLIGHT", "FUEL"]
+  }
+}

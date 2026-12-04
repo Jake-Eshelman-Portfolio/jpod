@@ -74,6 +74,20 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(sp.current_layout(emb), sp.current_layout(libsym))
         self.assertEqual(sp.current_layout(emb)["left"], plan["pin_sides"][u.ref]["left"])
 
+    def test_two_symbols_same_library_both_saved(self):
+        path = self.tmp / "project" / "audio.kicad_sch"
+        lib = self.tmp / "project" / "library" / "jpod.kicad_sym"
+        u, plan = self._u3_plan(path)
+        plan["pin_sides"]["U2"] = {"left": ["1", "3"], "right": ["5"], "bottom": ["2"]}
+        report, _ = A.apply(plan, {}, path)
+        self.assertTrue(report["connectivity_ok"], report["changed_nets"])
+        from sexpr import parse
+        libroot = parse(lib.read_text(encoding="utf-8")).items[0]
+        emb_sheet = Sheet(path)
+        for key in (u.lib_key, emb_sheet.part("U2").lib_key):
+            ls = next(x for x in libroot.children("symbol") if x.arg(0) == key.split(":")[1])
+            self.assertEqual(sp.current_layout(emb_sheet._lib_node(key)), sp.current_layout(ls), key)
+
     def test_dry_run_writes_nothing(self):
         path = self.tmp / "project" / "audio.kicad_sch"
         lib = self.tmp / "project" / "library" / "jpod.kicad_sym"

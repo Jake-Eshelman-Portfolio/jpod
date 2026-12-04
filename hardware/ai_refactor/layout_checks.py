@@ -5,6 +5,7 @@ netlist diff + ERC); these are the things that make a schematic hard to read.
     python layout_checks.py ../KiCAD/jpod-v1.0/input.kicad_sch [--json]
 
 Reports:
+  off_page        parts outside the sheet's paper size
   off_grid        parts, pins, wire ends, labels not on the 1.27 mm grid
   pin_mid_wire    a pin end sitting on the middle of a wire (connected, but easy to misread)
   dangling        wire ends touching nothing (no pin, wire, label or junction)
@@ -27,8 +28,16 @@ def on_grid(p, g=GRID_MM):
 
 
 def check(sheet):
-    rep = {k: [] for k in ("off_grid", "pin_mid_wire", "dangling", "overlaps",
+    rep = {k: [] for k in ("off_page", "off_grid", "pin_mid_wire", "dangling", "overlaps",
                            "diagonal", "missing_junction")}
+    paper = sheet.root.first("paper")
+    size = {"A4": (297, 210), "A3": (420, 297), "A2": (594, 420), "A1": (841, 594)}.get(
+        paper.arg(0) if paper else "", None)
+    if size:
+        for p in sheet.parts:
+            bb = sheet.body_bbox(p)
+            if bb[0] < 0 or bb[1] < 0 or bb[2] > size[0] or bb[3] > size[1]:
+                rep["off_page"].append(f"{p.ref} {bb}")
     pins = sheet.pins()
     wires = [w for w in sheet.wires if w.kind == "wire"]
 

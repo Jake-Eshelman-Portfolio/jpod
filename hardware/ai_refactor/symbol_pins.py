@@ -50,7 +50,7 @@ def _num(pin):
     return pin.first("number").arg(0)
 
 
-def regroup(sym, layout, pitch=PITCH):
+def regroup(sym, layout, pitch=PITCH, corner_clearance=True):
     """Apply a layout to a lib symbol node in place. Returns the final layout."""
     rect = _rect(sym)
     if rect is None:
@@ -79,6 +79,9 @@ def regroup(sym, layout, pitch=PITCH):
             if n not in listed:
                 final[side].append([n])
                 listed.add(n)
+
+    if corner_clearance:
+        _pad_corners(final, pins, sym, pitch)
 
     (x1, y1), (x2, y2) = rect.first("start").nums()[:2], rect.first("end").nums()[:2]
     left, right, top = min(x1, x2), max(x1, x2), max(y1, y2)
@@ -114,6 +117,41 @@ def regroup(sym, layout, pitch=PITCH):
     return current_layout(sym)
 
 
+def _name_mm(pin, sym):
+    """Rough printed length of a pin name inside the body (stroke font ~ size per char)."""
+    name = re.sub(r"[~{}]", "", pin.first("name").arg(0) or "")
+    if name in ("", "~"):
+        return 0.0
+    size = 1.27
+    eff = pin.first("name").first("effects")
+    if eff is not None and eff.first("font") is not None and eff.first("font").first("size") is not None:
+        size = eff.first("font").first("size").nums()[0]
+    off = 1.016
+    pn = sym.first("pin_names")
+    if pn is not None and pn.first("offset") is not None:
+        off = pn.first("offset").nums()[0]
+    return len(name) * size * 0.9 + off
+
+
+def _pad_corners(final, pins, sym, pitch):
+    """Keep pin names from colliding in the body corners: side pins start below the
+    longest top-pin name (and end above the longest bottom-pin name); top/bottom
+    pins start right of the longest left-pin name and end left of the right ones."""
+    def longest(side):
+        return max([_name_mm(pins[n][0], sym) for slot in final[side] for n in slot] or [0])
+    import math
+    rows_top = math.ceil(longest("top") / pitch) if final["top"] else 0
+    rows_bot = math.ceil(longest("bottom") / pitch) if final["bottom"] else 0
+    cols_l = math.ceil(longest("left") / pitch) if final["left"] else 0
+    cols_r = math.ceil(longest("right") / pitch) if final["right"] else 0
+    for side in ("left", "right"):
+        if final[side]:
+            final[side] = [[]] * rows_top + final[side] + [[]] * rows_bot
+    for side in ("top", "bottom"):
+        if final[side]:
+            final[side] = [[]] * cols_l + final[side] + [[]] * cols_r
+
+
 def _len(pin):
     return (pin.first("length").nums() or [0])[0]
 
@@ -133,7 +171,7 @@ def library_path(project_dir, nickname):
     return None
 
 
-def regroup_symbol(sheet, lib_key, layout):
+def regroup_symbol(sheet, lib_key, layout, lib_cache=None):
     """Regroup a symbol in the sheet's embedded copy (now, in memory) and prepare the
     same change for the project library.
 
@@ -141,6 +179,10 @@ def regroup_symbol(sheet, lib_key, layout):
     once the sheet itself is being saved. Raises if the symbol's library is not a
     project library (e.g. Device:, power:), since the change would be lost on the
     next "update symbols from library".
+
+    Pass the same `lib_cache` dict for every symbol in one run, so several symbols
+    from one library file are edited in one tree (otherwise each commit would
+    overwrite the previous one's change).
     """
     emb = sheet._lib_node(lib_key)
     if emb is None:
@@ -150,9 +192,12 @@ def regroup_symbol(sheet, lib_key, layout):
     if lib_file is None or not lib_file.is_file():
         raise ValueError(f"'{nickname}' is not a project library; refusing to edit only the embedded copy")
 
-    with open(lib_file, encoding="utf-8", newline="") as f:
-        text = f.read()
-    tree = parse(text)
+    cache = lib_cache if lib_cache is not None else {}
+    if lib_file not in cache:
+        with open(lib_file, encoding="utf-8", newline="") as f:
+            text = f.read()
+        cache[lib_file] = (text, parse(text))
+    text, tree = cache[lib_file]
     lib_sym = next((s for s in tree.items[0].children("symbol") if s.arg(0) == name), None)
     if lib_sym is None:
         raise KeyError(f"{name} not found in {lib_file}")
