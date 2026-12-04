@@ -3,7 +3,7 @@
 no project copy) and render them side by side in one PNG, with each variant's
 connectivity/route/crossing result in its title.
 
-    python variants.py plans/display_a.json plans/display_b.json --style plans/style_gamegear.json --out ../invariants/display_variants.png
+    python variants.py plans/display/display_a.json plans/display/display_b.json --style plans/style_gamegear.json
     python variants.py plans/display_a.json --zoom          # crop to the drawing instead of the whole page
 
 When a variant is picked, apply it for real with apply_plan.py.
@@ -41,10 +41,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("plans", nargs="+")
     ap.add_argument("--style", type=Path)
-    ap.add_argument("--out", type=Path, default=Path("../invariants/variants.png"))
+    ap.add_argument("--out", type=Path, help="default: plans/sketches/<first plan>_variants.png (gitignored)")
     ap.add_argument("--zoom", action="store_true", help="crop to the drawing, not the whole page")
     a = ap.parse_args()
     style = json.loads(a.style.read_text(encoding="utf-8")) if a.style else {}
+    if a.out is None:
+        sketches = Path(__file__).resolve().parent / "plans" / "sketches"
+        sketches.mkdir(parents=True, exist_ok=True)
+        a.out = sketches / f"{Path(a.plans[0]).stem}_variants.png"
     n = len(a.plans)
     cols = 1 if n == 1 else 2
     rows = math.ceil(n / cols)

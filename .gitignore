@@ -87,4 +87,9 @@ mp3_samples/**/*.mp3
 >>>>>>> 6b244b6 (fixed .history infinite health glitch)
 
 # Netlist snapshots from hardware/helper_scripts/generate-netlist.py
-hardware/invariants/
+hardware/invariants/*
+!hardware/invariants/.gitkeep
+
+# ai_refactor scratch: experiments and variant previews
+hardware/ai_refactor/plans/sketches/*
+!hardware/ai_refactor/plans/sketches/.gitkeep

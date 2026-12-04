@@ -13,8 +13,8 @@ Refactors are guarded by a netlist invariant: snapshot the netlist before, edit,
 
 1. Close KiCad.
 2. `python hardware/helper_scripts/generate-netlist.py --label before`
-3. Write `style.json` + a layout plan (real ones live in `hardware/ai_refactor/plans/`; use a generator script like `plans/gen_audio.py` when positions depend on regrouped pins).
-4. Iterate fast: `python hardware/ai_refactor/variants.py plans/x_a.json plans/x_b.json --style plans/style_gamegear.json --zoom --out hardware/invariants/x_variants.png` applies each plan IN MEMORY (no project copy, nothing written) and renders them side by side with connectivity/unrouted/crossings/overlaps/off-page in each title (~4 s). Generate several variants (e.g. `plans/gen_display.py` writes display_a/display_b) and show the user the grid. Only a variant whose title says OK and unrouted 0 is a candidate.
+3. Each sheet gets a folder `hardware/ai_refactor/plans/<sheet>/` with a generator `gen_<sheet>.py` that writes the plan JSON(s) next to it (all tracked). Experiments, throwaway plans and variant PNGs go in `plans/sketches/` (gitignored). Generators read real pin positions, so prefer them over hand-written JSON. Shared style: `plans/style_gamegear.json`.
+4. Iterate fast: `python hardware/ai_refactor/variants.py plans/<sheet>/<sheet>_a.json plans/<sheet>/<sheet>_b.json --style plans/style_gamegear.json --zoom` applies each plan IN MEMORY (no project copy, nothing written) and renders them side by side (default `plans/sketches/<plan>_variants.png`) with connectivity/unrouted/crossings/overlaps/off-page in each title (~4 s). Generate several variants (e.g. `plans/display/gen_display.py` writes display_a/display_b) and show the user the grid. Only a variant whose title says OK and unrouted 0 is a candidate.
 5. Optional KiCad preview of the chosen variant: copy the project into a NEW folder `hardware/invariants/preview_<sheet>_vN/` (deleting is blocked; never reuse a folder, and copy with `cp -r src/. dst/`), point the plan's `sheet` at the copy, run `apply_plan.py`, then look at it: `render.py` (KiCad PDF, view the page) or `preview_png.py SHEET OUT.png` (rough matplotlib fallback when kicad-cli isn't available). Iterate on the plan until it looks right; show the user.
 6. Apply for real: `python hardware/ai_refactor/apply_plan.py PLAN.json --style STYLE.json`
 7. `python hardware/helper_scripts/check_refactor.py --erc-errors-only`
@@ -55,7 +55,7 @@ Refactors are guarded by a netlist invariant: snapshot the netlist before, edit,
 - Every GND symbol points down, every rail symbol points up.
 - Tied ground pins: joined along the bottom, one GND symbol straight under a middle pin, no kink.
 
-### Motifs (reusable blocks; `plans/gen_audio.py` has all of them)
+### Motifs (reusable blocks; `plans/audio/gen_audio.py` has all of them)
 1. **Decoupled supply column**: pin stub straight up to its rail symbol; the 0.1 uF + 10 uF pair beside it on a tap line (first cap 5.08 mm from the stub, second 10.16 mm further, leaving room for its text), each cap to its own GND; 25.4 mm per column. Caps are wired to the pin they serve so it's clear what they're for (a shared cap row was tried and rejected).
 2. **Pull-up T**: straight signal line pin -> label; resistor from the rail dropping onto it with a junction; several pull-ups level, 10.16 mm apart (the lower line's drop crossing the upper line is normal).
 3. **Regulator line**: rail symbol -> input cap T -> IN ... OUT -> output cap T -> rail symbol on one line; caps, their GNDs and the rail symbols level; regulator GND straight down; EN tied to IN.

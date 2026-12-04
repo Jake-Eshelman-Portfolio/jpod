@@ -44,7 +44,7 @@ router.py               orthogonal grid router + bus entries
 layout_checks.py        off-grid, overlaps, wire-through-pin, crossing count
 render.py               kicad-cli sch export pdf; the agent views the PDF page directly
 examples/               style.json + layout_plan.json starting points
-plans/                  real plans: style_gamegear.json (from the sample image), input.json, audio.json (+ gen_audio.py that builds it)
+plans/                  style_gamegear.json (from the sample image) + one folder per sheet: plans/<sheet>/gen_<sheet>.py writes the plan JSON(s) (tracked); plans/sketches/ is gitignored scratch
 preview_png.py          rough matplotlib PNG of a sheet, for review when kicad-cli isn't available
 apply_plan.py           entry point: style.json + layout_plan.json -> edited sheet
 tests/                  sandbox sheet(s) + unit tests, never the real project
