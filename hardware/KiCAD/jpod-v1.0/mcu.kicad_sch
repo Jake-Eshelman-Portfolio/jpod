@@ -2116,6 +2116,16 @@
 	)
 	(wire
 		(pts
+			(xy 231.14 125.73) (xy 240.03 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b1c0ee9-3592-4a27-a7e0-3f5ee892328d")
+	)
+	(wire
+		(pts
 			(xy 234.95 80.01) (xy 234.95 82.55)
 		)
 		(stroke
@@ -2513,6 +2523,30 @@
 			(type default)
 		)
 		(uuid "fe1c154a-394f-494b-a4c0-fae4e70b8b07")
+	)
+	(global_label "ESP_IO0"
+		(shape bidirectional)
+		(at 240.03 125.73 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "06579ee4-e386-4e85-8ac4-ae7e06592141")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 240.03 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "BCLK"
 		(shape input)
@@ -4224,40 +4258,6 @@
 					(reference "#PWR030")
 					(unit 1)
 				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 231.14 125.73) (xy 240.03 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b1c0ee9-3592-4a27-a7e0-3f5ee892328d")
-	)
-	(global_label "ESP_IO0"
-		(shape bidirectional)
-		(at 240.03 125.73 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "06579ee4-e386-4e85-8ac4-ae7e06592141")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 240.03 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)

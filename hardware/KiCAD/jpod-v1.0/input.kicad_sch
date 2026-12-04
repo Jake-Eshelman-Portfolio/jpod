@@ -1407,7 +1407,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "jpod_footprints:SW_TL3342F160QG_TR"
+		(property "Footprint" "jpod:SW_TL3342F160QG_TR"
 			(at 125.984 68.199 0)
 			(hide yes)
 			(show_name no)
@@ -2049,7 +2049,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "jpod_footprints:SW_TL3342F160QG_TR"
+		(property "Footprint" "jpod:SW_TL3342F160QG_TR"
 			(at 124.968 121.539 0)
 			(hide yes)
 			(show_name no)
@@ -2148,7 +2148,7 @@
 				)
 			)
 		)
-		(property "Footprint" "jpod_footprints:SW_TL3342F160QG_TR"
+		(property "Footprint" "jpod:SW_TL3342F160QG_TR"
 			(at 160.02 90.805 0)
 			(hide yes)
 			(show_name no)
@@ -2248,7 +2248,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "jpod_footprints:SW_TL3342F160QG_TR"
+		(property "Footprint" "jpod:SW_TL3342F160QG_TR"
 			(at 90.17 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -2425,7 +2425,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "jpod_footprints:SW_TL3342F160QG_TR"
+		(property "Footprint" "jpod:SW_TL3342F160QG_TR"
 			(at 125.095 91.186 0)
 			(hide yes)
 			(show_name no)

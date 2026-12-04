@@ -1,11 +1,6 @@
 {
   "format": 1,
   "accepted": {
-    "erc:footprint_link_issues:0902cddead25": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning footprint_link_issues on /: Symbol SW_Sel2 [TL3342F160QG_TR]"
-    },
     "erc:footprint_link_issues:191150b9548c": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -36,11 +31,6 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning footprint_link_issues on /: Symbol U6 [MAX17048G_T10]"
     },
-    "erc:footprint_link_issues:73b5a78e00be": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning footprint_link_issues on /: Symbol SW_Down2 [TL3342F160QG_TR]"
-    },
     "erc:footprint_link_issues:7cb535220d66": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
@@ -61,25 +51,10 @@
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning footprint_link_issues on /: Symbol S1 [JS102011SAQN]"
     },
-    "erc:footprint_link_issues:c4497a6e6a56": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning footprint_link_issues on /: Symbol SW_Right2 [TL3342F160QG_TR]"
-    },
     "erc:footprint_link_issues:df344bb5aff7": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
       "accepted": "2026-12-03 at 77caa74",
       "message": "warning footprint_link_issues on /: Symbol D1 [APT1608SYCK]"
-    },
-    "erc:footprint_link_issues:e3d0b1729dd3": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning footprint_link_issues on /: Symbol SW_Left2 [TL3342F160QG_TR]"
-    },
-    "erc:footprint_link_issues:e5f5afd1c733": {
-      "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",
-      "accepted": "2026-12-03 at 77caa74",
-      "message": "warning footprint_link_issues on /: Symbol SW_Up2 [TL3342F160QG_TR]"
     },
     "erc:footprint_link_issues:ef7f5ec84558": {
       "reason": "pre-existing when the audit was introduced; to be fixed or justified individually",

@@ -2174,6 +2174,16 @@
 		)
 		(uuid "140a5e3d-8866-4314-a131-3454e9abbd92")
 	)
+	(label "CAT"
+		(at 130.81 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0f6c458-d234-4f91-864b-2e178564bb9a")
+	)
 	(global_label "BACKLIGHT"
 		(shape input)
 		(at 163.195 93.599 90)
@@ -2293,16 +2303,6 @@
 				(justify left)
 			)
 		)
-	)
-	(label "CAT"
-		(at 130.81 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b0f6c458-d234-4f91-864b-2e178564bb9a")
 	)
 	(global_label "SPI_CLK"
 		(shape input)
