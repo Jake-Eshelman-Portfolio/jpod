@@ -20,9 +20,12 @@ Operations:
       Rename every global label with text N on the sheet.
   rename-label <sheet> --name N --new-name M
       Rename every local label with text N on the sheet.
-  add-global-at-pin <sheet> <REF> <PIN> --name N [--shape S]
+  add-global-at-pin <sheet> <REF> <PIN> --name N [--shape S] [--stub MM]
       Add a global label exactly on a pin's end, pointing away from the symbol
-      body. Refuses if anything else already sits on that pin end.
+      body. Refuses if anything else already sits on that pin end. With --stub,
+      first draw a straight wire of that length away from the body and put the
+      label at its far end; refuses if the far end is occupied or if any other
+      connection point lies on the new wire (it would connect there).
   remove-no-connect <sheet> <REF> <PIN>
       Delete the no-connect flag (X) on a pin's end, so the pin can be connected.
 
@@ -227,8 +230,39 @@ def _rot_pointing(dx: int, dy: int) -> int:
     return {(1, 0): 0, (0, -1): 90, (-1, 0): 180, (0, 1): 270}[(dx, dy)]
 
 
+def wire_block(a: tuple[int, int], b: tuple[int, int], uid: str) -> str:
+    return (f"(wire\n\t\t(pts\n\t\t\t(xy {si.mm_str(a[0])} {si.mm_str(a[1])}) "
+            f"(xy {si.mm_str(b[0])} {si.mm_str(b[1])})\n\t\t)\n"
+            f"\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n"
+            f'\t\t(uuid "{uid}")\n\t)')
+
+
+def connection_points(sheet: si.Sheet) -> set[tuple[int, int]]:
+    """Every point where KiCad could make a connection: pin ends, wire/bus ends,
+    label anchors, junctions, no-connect flags."""
+    pts = {pos for s in sheet.symbols for (_n, _x, pos) in s.pins}
+    for it in sheet.items:
+        if it.kind in ("wire", "bus"):
+            pts.update((it.points[0], it.points[-1]))
+        else:
+            pts.update(it.points)
+    return pts
+
+
+def _insert_items(text: str, blocks: list[str]) -> str:
+    body = text.rstrip()
+    if not body.endswith(")"):
+        raise EditError("sheet does not end with ')'")
+    # Insert before the trailing (sheet_instances ...)/(embedded_fonts ...) if present, else at the end.
+    m = re.search(r"\n\t\((?:sheet_instances|embedded_fonts)\b", body)
+    cut = m.start() + 1 if m else len(body) - 1
+    return body[:cut] + "".join("\t" + b + "\n" for b in blocks) + body[cut:] + "\n"
+
+
 def op_add_global_at_pin(text: str, sheet: si.Sheet, ref: str, pin: str, name: str,
-                         shape: str) -> tuple[str, list[str]]:
+                         shape: str, stub_mm: str | None = None) -> tuple[str, list[str]]:
+    """Global label on a pin end; with stub_mm, at the end of a new straight wire of that
+    length running away from the symbol body (the usual way labels are drawn)."""
     if shape not in SHAPES:
         raise EditError(f"shape must be one of {SHAPES}")
     insts = si.find_symbol(sheet, ref)
@@ -241,16 +275,31 @@ def op_add_global_at_pin(text: str, sheet: si.Sheet, ref: str, pin: str, name: s
         raise EditError(f"{ref}.{pin} at {si.fmt_pt(pos)} is not free: {others}")
     bx, by = s.pin_dirs[pin]                       # towards the body
     rot = _rot_pointing(-bx, -by)                  # label points away from the body
+    blocks, log = [], []
+    anchor = pos
+    if stub_mm is not None:
+        length = si.to_iu(stub_mm)
+        if length <= 0 or length % si.GRID_IU:
+            raise EditError(f"--stub must be a positive multiple of 1.27 mm, got {stub_mm}")
+        anchor = (pos[0] - bx * length, pos[1] - by * length)
+        at_end = si.things_at(sheet, anchor)
+        if at_end:
+            raise EditError(f"stub end {si.fmt_pt(anchor)} is not free: {at_end}")
+        lo_x, hi_x = sorted((pos[0], anchor[0]))
+        lo_y, hi_y = sorted((pos[1], anchor[1]))
+        inside = sorted(p for p in connection_points(sheet)
+                        if lo_x <= p[0] <= hi_x and lo_y <= p[1] <= hi_y and p not in (pos, anchor))
+        if inside:
+            raise EditError(f"stub {si.fmt_pt(pos)} -> {si.fmt_pt(anchor)} would touch connection points "
+                            f"{[si.fmt_pt(p) for p in inside]}")
+        wuid = str(_uuid.uuid4())
+        blocks.append(wire_block(pos, anchor, wuid))
+        log.append(f"added wire {si.fmt_pt(pos)} -> {si.fmt_pt(anchor)} from {ref}.{pin} uuid {wuid}")
     uid = str(_uuid.uuid4())
-    block = global_label_block(name, shape, si.mm_str(pos[0]), si.mm_str(pos[1]), rot, uid)
-    body = text.rstrip()
-    if not body.endswith(")"):
-        raise EditError("sheet does not end with ')'")
-    # Insert before the trailing (sheet_instances ...)/(embedded_fonts ...) if present, else at the end.
-    m = re.search(r"\n\t\((?:sheet_instances|embedded_fonts)\b", body)
-    cut = m.start() + 1 if m else len(body) - 1
-    text = body[:cut] + "\t" + block + "\n" + body[cut:] + "\n"
-    return text, [f"added global_label {name!r} ({shape}) at {si.fmt_pt(pos)} rot {rot} on {ref}.{pin} uuid {uid}"]
+    blocks.append(global_label_block(name, shape, si.mm_str(anchor[0]), si.mm_str(anchor[1]), rot, uid))
+    log.append(f"added global_label {name!r} ({shape}) at {si.fmt_pt(anchor)} rot {rot} "
+               f"{'at the stub end' if stub_mm else 'on'} {ref}.{pin} uuid {uid}")
+    return _insert_items(text, blocks), log
 
 
 def op_remove_no_connect(text: str, sheet: si.Sheet, ref: str, pin: str) -> tuple[str, list[str]]:
@@ -291,6 +340,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("add-global-at-pin")
     p.add_argument("sheet"); p.add_argument("ref"); p.add_argument("pin"); p.add_argument("--name", required=True)
     p.add_argument("--shape", default="passive", choices=SHAPES)
+    p.add_argument("--stub", metavar="MM", help="draw a wire of this length (multiple of 1.27) away from "
+                                                "the body and put the label at its end")
     p = sub.add_parser("remove-no-connect")
     p.add_argument("sheet"); p.add_argument("ref"); p.add_argument("pin")
     a = ap.parse_args(argv)
@@ -311,7 +362,7 @@ def main(argv=None) -> int:
         elif a.cmd == "remove-no-connect":
             text, log = op_remove_no_connect(text, si.load_sheet(path), a.ref, a.pin)
         else:
-            text, log = op_add_global_at_pin(text, si.load_sheet(path), a.ref, a.pin, a.name, a.shape)
+            text, log = op_add_global_at_pin(text, si.load_sheet(path), a.ref, a.pin, a.name, a.shape, a.stub)
         for line in log:
             print(f"{path.name}: {line}")
         if a.dry_run:

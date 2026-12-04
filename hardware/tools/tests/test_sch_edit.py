@@ -255,6 +255,57 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(d["failures"], [], d)
             self.assertTrue(old_net.startswith("unconnected-("), old_net)
 
+    def test_stub_wire_and_label_connect_and_refuse_touching_points(self):
+        with tempfile.TemporaryDirectory() as t:
+            proj = copy_project(Path(t))
+            sheet_path = proj / "power.kicad_sch"
+            sheet = si.load_sheet(sheet_path)
+            target = next((s.ref, num) for s in sheet.symbols for num, _n, pos in s.pins
+                          if any(x["kind"] == "no_connect" for x in si.things_at(sheet, pos)))
+            ref, pin = target
+            text, crlf = se.read_sheet(sheet_path)
+            text, _ = se.op_remove_no_connect(text, sheet, ref, pin)
+            se.write_sheet(sheet_path, text, crlf)
+            sheet = si.load_sheet(sheet_path)
+            inst = next(s for s in si.find_symbol(sheet, ref) if pin in s.pin_dirs)
+            pos = next(p for n, _x, p in inst.pins if n == pin)
+            bx, by = inst.pin_dirs[pin]
+
+            # a junction on the would-be stub must be refused (a wire end there would connect)
+            mid = (pos[0] - bx * si.GRID_IU, pos[1] - by * si.GRID_IU)
+            junction = (f'(junction\n\t\t(at {si.mm_str(mid[0])} {si.mm_str(mid[1])})\n\t\t(diameter 0)\n'
+                        f'\t\t(color 0 0 0 0)\n\t\t(uuid "{"5" * 8}-5555-5555-5555-{"5" * 12}")\n\t)')
+            with_j = se._insert_items(text, [junction])
+            sheet_j = si.load_sheet(self._write(proj, "j.kicad_sch", with_j))
+            with self.assertRaises(se.EditError) as cm:
+                se.op_add_global_at_pin(with_j, sheet_j, ref, pin, "EDIT_TEST", "passive", "2.54")
+            self.assertIn("would touch connection points", str(cm.exception))
+            with self.assertRaises(se.EditError):
+                se.op_add_global_at_pin(text, sheet, ref, pin, "EDIT_TEST", "passive", "1.0")   # off-grid
+
+            # the shortest free stub (searched, not assumed) connects the pin through the new wire
+            for k in range(1, 11):
+                try:
+                    new, log = se.op_add_global_at_pin(text, sheet, ref, pin, "EDIT_TEST", "passive",
+                                                       si.mm_str(k * si.GRID_IU))
+                    break
+                except se.EditError:
+                    continue
+            else:
+                self.fail(f"no free stub of 1.27..12.7 mm from {ref}.{pin}")
+            self.assertEqual(len(log), 2)
+            se.write_sheet(sheet_path, new, crlf)
+            out = proj.parent / "stub.xml"
+            nc.export_netlist(self.cli, proj / nc.ROOT_SHEET_NAME, out)
+            after = nc.load_netlist(out)
+            self.assertEqual(next(n["name"] for n in after["nets"] if (ref, pin) in n["nodes"]), "EDIT_TEST")
+
+    @staticmethod
+    def _write(proj: Path, name: str, text: str) -> Path:
+        p = proj.parent / name
+        p.write_text(text, encoding="utf-8")
+        return p
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -125,7 +125,10 @@ parse, writes atomically and prints every change. `--dry-run` writes nothing.
   output says `REVIEW`.
 - `rename-label` / `rename-global`: rename labels of one kind.
 - `add-global-at-pin`: put a new global label exactly on a pin's end, pointing away from the
-  symbol. Refuses if anything already touches that pin end.
+  symbol. Refuses if anything already touches that pin end. `--stub MM` first draws a short
+  straight wire away from the symbol and puts the label at its end (how labels are usually
+  drawn). It refuses if the far end is occupied or if any connection point lies on the new
+  wire, because a wire end touching it there would connect.
 - `remove-no-connect`: delete the no-connect flag (X) on a pin so it can be connected.
 
 It does not decide whether an edit is right; `kicad_netcheck.py` verifies the result.
@@ -199,6 +202,8 @@ The printed CLI output is not tested; the logic underneath it is.
    orientation exactly. A flipped convention fails on 30 labels (checked).
 4. **Real KiCad:** remove a no-connect flag and put a global label on that pin in a copy of
    the project; KiCad must put the pin on that net, and nothing else may change.
+   The same with `--stub`: a junction placed on the would-be wire is refused, and the
+   shortest free stub connects the pin to the label's net.
 
 > **TL;DR:** Proves each edit changes exactly what it claims, and KiCad agrees.
 
