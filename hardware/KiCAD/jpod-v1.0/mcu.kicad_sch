@@ -3757,7 +3757,7 @@
 				)
 			)
 		)
-		(property "Footprint" "jpod_footprints:ESP32-WROVER-E_EXP"
+		(property "Footprint" "jpod:ESP32-WROVER-E_EXP"
 			(at 182.88 69.85 0)
 			(hide yes)
 			(show_name no)
