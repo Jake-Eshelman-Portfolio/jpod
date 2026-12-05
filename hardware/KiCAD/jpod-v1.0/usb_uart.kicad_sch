@@ -2204,16 +2204,6 @@
 		)
 		(uuid "f8afdede-ed74-4f5a-9e90-948668cb1429")
 	)
-	(label "ESP_IO0"
-		(at 200.406 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "30dbb013-abf7-4d0e-820a-fc03fc7fda54")
-	)
 	(label "I{slash}01"
 		(at 154.94 91.44 0)
 		(effects
@@ -2224,16 +2214,6 @@
 		)
 		(uuid "4c1caf89-85ed-4bea-b99f-535d1429e9e7")
 	)
-	(label "ESP_EN"
-		(at 200.406 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a3118922-4101-484a-9ad8-640f210e15d0")
-	)
 	(label "I{slash}02"
 		(at 154.94 93.98 0)
 		(effects
@@ -2243,6 +2223,30 @@
 			(justify left bottom)
 		)
 		(uuid "bd452697-7f2a-4d1c-bd77-bc38404fd94e")
+	)
+	(global_label "ESP_EN"
+		(shape input)
+		(at 200.406 129.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "039b161c-1c71-4efb-a482-3597e2a2385d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.4668 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "RX"
 		(shape input)
@@ -2292,7 +2296,31 @@
 			)
 		)
 	)
-	(global_label "VSYS"
+	(global_label "ESP_IO0"
+		(shape input)
+		(at 200.406 99.06 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a8660581-7203-4f02-bb4d-88f4e42ae2e8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 211.1321 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "USB_VBUS"
 		(shape input)
 		(at 180.34 88.9 0)
 		(fields_autoplaced yes)
@@ -2304,7 +2332,7 @@
 		)
 		(uuid "e7903ea8-e784-40e6-84a4-bc1f320da974")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.9214 88.9 0)
+			(at 193.0014 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
