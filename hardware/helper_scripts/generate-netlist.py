@@ -9,7 +9,7 @@ Usage:
 Output: hardware/invariants/netlist_<YYYYmmdd-HHMMSS>_<commit>[-dirty][_<label>].txt
 '-dirty' means the schematic folder had uncommitted changes when exported.
 
-The file is a compact, sorted summary (one part per line, tab-separated; one net per line), so it can
+The file is a compact, sorted summary (one part per line, tab-separated: ref, value, footprint, flags; one net per line), so it can
 also be read or diffed by hand:
 
     [parts]
@@ -73,14 +73,24 @@ def natural(s):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
 
 
+FLAG_PROPS = ("dnp", "exclude_from_bom", "exclude_from_board", "exclude_from_sim")
+
+
+def flags(comp):
+    """Part attributes KiCad exports as <property name="dnp"/> etc. ('-' = none set)."""
+    names = {p.get("name") for p in comp.iter("property")}
+    set_ = [f for f in FLAG_PROPS if f in names]
+    return ",".join(set_) or "-"
+
+
 def compact(xml_path):
     """Reduce KiCad's XML netlist to parts + nets, sorted, one per line."""
     root = ET.parse(xml_path).getroot()
     lines = ["[parts]"]
-    comps = [(c.get("ref"), c.findtext("value", ""), c.findtext("footprint", ""))
+    comps = [(c.get("ref"), c.findtext("value", ""), c.findtext("footprint", ""), flags(c))
              for c in root.iter("comp")]
-    for ref, value, fp in sorted(comps, key=lambda c: natural(c[0])):
-        lines.append(f"{ref}\t{value}\t{fp}")
+    for ref, value, fp, fl in sorted(comps, key=lambda c: natural(c[0])):
+        lines.append(f"{ref}\t{value}\t{fp}\t{fl}")
     lines.append("[nets]")
     nets = []
     for net in root.iter("net"):

@@ -4905,10 +4905,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9678e9fd-977b-48a8-8989-76593bd9f928")
 		(property "Reference" "U3"
-			(at 246.38 127 0)
+			(at 230.632 121.412 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4918,7 +4917,7 @@
 			)
 		)
 		(property "Value" "DAC"
-			(at 246.38 129.54 0)
+			(at 230.632 123.952 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

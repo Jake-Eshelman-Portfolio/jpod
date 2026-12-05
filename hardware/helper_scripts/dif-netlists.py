@@ -12,6 +12,7 @@ Exit code 0 = PASS (connectivity and parts unchanged), 1 = FAIL, 2 = usage error
 What counts as a FAIL (one line per moved pin):
   * a pin that ended up on a different net than the rest of its old net
   * a part added/removed, or its value/footprint changed
+  * a part's DNP / exclude-from-BOM / exclude-from-board flags changed
   * a labelled net renamed (label text changed), even with the same pins
 What is only a warning (unless --strict-names):
   * an auto-named net renamed, e.g. Net-(R5-Pad1) -> Net-(D1-A); KiCad picks
@@ -39,8 +40,8 @@ def load(path):
         if line in ("[parts]", "[nets]"):
             section = line
         elif section == "[parts]":
-            ref, value, fp = (raw.split("\t") + ["", ""])[:3]
-            parts[ref.strip()] = (value.strip(), fp.strip())
+            ref, value, fp, fl = (raw.split("\t") + ["", "", ""])[:4]
+            parts[ref.strip()] = (value.strip(), fp.strip(), fl.strip() or None)
         elif section == "[nets]":
             # Net names can contain ':' (rare), so split on the last ': '
             name, _, pins = raw.rpartition(": ") if ": " in raw else (raw.rstrip(":"), "", "")
@@ -88,7 +89,9 @@ def diff(a_path, b_path, strict_names=False):
     for ref in sorted(b_parts.keys() - a_parts.keys(), key=natural):
         errors.append(f"part added: {ref}")
     for ref in sorted(a_parts.keys() & b_parts.keys(), key=natural):
-        (av, af), (bv, bf) = a_parts[ref], b_parts[ref]
+        (av, af, afl), (bv, bf, bfl) = a_parts[ref], b_parts[ref]
+        if afl is not None and bfl is not None and afl != bfl:   # older snapshots have no flags column
+            errors.append(f"flags changed: {ref}  {afl} -> {bfl}  (dnp / exclude_from_bom / exclude_from_board)")
         if av != bv:
             errors.append(f"value changed: {ref}  {av!r} -> {bv!r}")
         if af != bf:

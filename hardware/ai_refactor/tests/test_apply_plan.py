@@ -97,6 +97,17 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(path.read_bytes(), sch_before)
         self.assertEqual(lib.read_bytes(), lib_before)
 
+    def test_regroup_refuses_symbol_shared_with_other_sheets(self):
+        proj = self.tmp / "project"
+        other = (proj / "audio.kicad_sch").read_text(encoding="utf-8")
+        (proj / "other.kicad_sch").write_text(other, encoding="utf-8")      # same symbols used elsewhere
+        u, plan = self._u3_plan(proj / "audio.kicad_sch")
+        with self.assertRaises(ValueError):
+            A.apply(plan, {}, proj / "audio.kicad_sch")
+        plan["allow_shared_symbols"] = True
+        report, _ = A.apply(plan, {}, proj / "audio.kicad_sch", dry_run=True)
+        self.assertTrue(report["connectivity_ok"])
+
     def test_regroup_rejects_unknown_pin(self):
         s = Sheet(self.tmp / "project" / "audio.kicad_sch")
         u = next(p for p in s.parts if "TLV320" in p.lib_id)

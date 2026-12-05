@@ -58,6 +58,23 @@ class DiffNetlists(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn("net renamed: I2C_SDA -> SDA_RENAMED", r.stdout)
 
+    def _variant(self, old, new):
+        import tempfile
+        text = (FIX / "baseline.txt").read_text(encoding="utf-8").replace(old, new)
+        tmp = Path(tempfile.mkdtemp()) / "variant.txt"
+        tmp.write_text(text, encoding="utf-8")
+        return subprocess.run([sys.executable, str(SCRIPT), str(FIX / "baseline.txt"), str(tmp)],
+                              capture_output=True, text=True)
+
+    def test_dnp_flag_change_fails(self):
+        r = self._variant("R2\t4.7k\tResistor_SMD:R_0603\t-", "R2\t4.7k\tResistor_SMD:R_0603\tdnp")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("flags changed: R2", r.stdout)
+
+    def test_old_snapshot_without_flags_still_compares(self):
+        r = self._variant("\tResistor_SMD:R_0603\t-", "\tResistor_SMD:R_0603")
+        self.assertEqual(r.returncode, 0, r.stdout)
+
     def test_broken_connection_fails(self):
         r = run("baseline.txt", "broken.txt")
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)

@@ -1,8 +1,8 @@
 [parts]
-D1	LED	LED_SMD:LED_0603
-R1	330	Resistor_SMD:R_0603
-R2	4.7k	Resistor_SMD:R_0603
-U1	MCU	Package_QFP:LQFP-48
+D1	LED	LED_SMD:LED_0603	-
+R1	330	Resistor_SMD:R_0603	-
+R2	4.7k	Resistor_SMD:R_0603	-
+U1	MCU	Package_QFP:LQFP-48	-
 [nets]
 +3V3: R2.1 U1.1
 GND: D1.1 U1.8

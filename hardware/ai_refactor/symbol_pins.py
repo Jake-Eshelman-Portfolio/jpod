@@ -171,7 +171,7 @@ def library_path(project_dir, nickname):
     return None
 
 
-def regroup_symbol(sheet, lib_key, layout, lib_cache=None):
+def regroup_symbol(sheet, lib_key, layout, lib_cache=None, allow_shared=False):
     """Regroup a symbol in the sheet's embedded copy (now, in memory) and prepare the
     same change for the project library.
 
@@ -192,6 +192,12 @@ def regroup_symbol(sheet, lib_key, layout, lib_cache=None):
     if lib_file is None or not lib_file.is_file():
         raise ValueError(f"'{nickname}' is not a project library; refusing to edit only the embedded copy")
 
+    others = [p.name for p in sheet.path.parent.glob("*.kicad_sch")
+              if p != sheet.path and f'(lib_id "{lib_key}")' in p.read_text(encoding="utf-8")]
+    if others and not allow_shared:
+        raise ValueError(f"{lib_key} is also used in {', '.join(others)}: changing its pins would "
+                         "detach wires there on the next 'update symbols from library'. Refactor "
+                         "those sheets in the same change, then set allow_shared_symbols.")
     cache = lib_cache if lib_cache is not None else {}
     if lib_file not in cache:
         with open(lib_file, encoding="utf-8", newline="") as f:
@@ -213,7 +219,5 @@ def regroup_symbol(sheet, lib_key, layout, lib_cache=None):
             f.write(out)
         return lib_file
 
-    others = [p.name for p in sheet.path.parent.glob("*.kicad_sch")
-              if p != sheet.path and f'(lib_id "{lib_key}")' in p.read_text(encoding="utf-8")]
     sheet.reload()
     return commit, others

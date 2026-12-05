@@ -28,6 +28,9 @@ Refactors are guarded by a netlist invariant: snapshot the netlist before, edit,
 - Symbol changes go into the project library (`hardware/KiCAD/jpod-v1.0/library/`) AND the copy embedded in the `.kicad_sch` (`symbol_pins.regroup_symbol` does both; refuses `Device:`/`power:`).
 - The agent writes plan files; it never hand-edits `.kicad_sch`.
 - Keep KiCad files on LF line endings (`.gitattributes` handles this).
+- **ERC starts clean: zero errors and zero warnings.** Fix warnings, or mark accepted ones as excluded in KiCad's ERC dialog (saved in the project, honoured by kicad-cli). Then any new warning fails the check. `--erc-errors-only` is an escape hatch, not the workflow.
+- **A symbol shared by several sheets is not regrouped alone**: `regroup_symbol` refuses, because the other sheets' wires would detach at their next "update symbols from library". Refactor all those sheets in the same change and set `allow_shared_symbols: true`.
+- **Nets that get special PCB treatment get a real label.** Net classes (wider power tracks), custom DRC rules and diff pairs match nets by name; KiCad's auto names (`Net-(R13-Pad2)`, `unconnected-(J1-A-PadSWA)`) can change when a schematic is redrawn, silently dropping the rule. Label the net first, then write the rule against the label.
 
 ## Style guide (approved; every plan follows this)
 
@@ -74,9 +77,9 @@ Refactors are guarded by a netlist invariant: snapshot the netlist before, edit,
 ## helper_scripts (checking)
 
 - `ai_refactor_setup.py` (`--check`): verifies Python, git, kicad-cli; offers winget install of KiCad on Windows. Linux is a placeholder.
-- `generate-netlist.py --label before`: `kicad-cli sch export netlist` -> compact sorted `.txt` (`[parts]` ref/value/footprint tab-separated, `[nets]` `NAME: REF.PIN ...`). Name `netlist_<timestamp>_<commit>[-dirty]_<label>.txt`. Lines starting with `#` are comments.
-- `dif-netlists.py [before after]`: default newest `*_before` vs newest snapshot. Exit 0 PASS, 1 FAIL, one line per moved pin (`FAIL1  R24.2: GND -> unconnected-(R24-Pad2)`). FAIL: moved pin, part added/removed, value/footprint changed, labelled net renamed. WARN: auto-named net renamed (`--strict-names` fails it). `--archive` moves snapshots on PASS.
-- `check_refactor.py`: after-snapshot + diff + `kicad-cli sch erc --exit-code-violations` (report in `invariants/erc_*.rpt`). `--erc-errors-only` ignores warnings (some are accepted); `--no-erc` skips.
+- `generate-netlist.py --label before`: `kicad-cli sch export netlist` -> compact sorted `.txt` (`[parts]` ref/value/footprint/flags tab-separated (flags: dnp, exclude_from_bom, exclude_from_board, exclude_from_sim, or `-`), `[nets]` `NAME: REF.PIN ...`). Name `netlist_<timestamp>_<commit>[-dirty]_<label>.txt`. Lines starting with `#` are comments.
+- `dif-netlists.py [before after]`: default newest `*_before` vs newest snapshot. Exit 0 PASS, 1 FAIL, one line per moved pin (`FAIL1  R24.2: GND -> unconnected-(R24-Pad2)`). FAIL: moved pin, part added/removed, value/footprint changed, DNP/exclude flags changed, labelled net renamed. WARN: auto-named net renamed (`--strict-names` fails it). `--archive` moves snapshots on PASS.
+- `check_refactor.py`: after-snapshot + diff + `kicad-cli sch erc --exit-code-violations` (errors AND warnings; report in `invariants/erc_*.rpt`) + `kicad-cli pcb drc --schematic-parity` (only the parity section is judged: PCB footprints/nets still match the schematic, i.e. symbol IDs survived; report in `invariants/parity_*.json`). `--erc-errors-only`, `--no-erc`, `--no-parity` are escape hatches.
 - `revert_kicad_refactor.py` (`--dry-run`, `--yes`): backs up changed KiCad files to `invariants/reverted/<timestamp>/`, then `git restore`s them from HEAD.
 - Tests: `python -m unittest discover hardware/helper_scripts/tests`.
 
@@ -85,7 +88,7 @@ Refactors are guarded by a netlist invariant: snapshot the netlist before, edit,
 `apply_plan.py PLAN.json [--style S.json] [--out F] [--dry-run] [--force]` runs:
 merge same-name local-label islands (`wire_local_labels`) -> `join` same-net islands (one power symbol kept) -> regroup pins (`pin_sides`) -> place parts (`at`/`rot`/`mirror`; `near: "U1.38"` + `dist`; `align: ["J4.3", "U3.30"]` + `dist` + optional `offset`) -> snap -> items attached to a pin follow it (power symbols face outward, `orient_power`; parts placed by the plan are not moved) -> wired single-pin satellites follow a moved pin (`stub_mm`) -> labels moved by name (`labels`) -> drop duplicate labels/power symbols, rip up wires/junctions -> route each island -> color by style class regex -> junctions -> refuses to save if the sheet's connectivity changed (same-net islands count as one net). The project library is written only when the sheet saves. Exit 0 only if connectivity unchanged and nothing unrouted.
 
-Plan keys: `sheet`, `snap`, `orient_power`, `stub_mm`, `wire_local_labels`, `join`, `pin_sides`, `parts`, `labels`, `texts` (move text notes by content: `{"match": "...", "at": [x, y]}`; notes don't move otherwise), `keepout` (`[[x1, y1, x2, y2]]` areas the router avoids), `fields` (`{"U3": {"Reference": [x, y, seen_angle]}}` or `{"at": [x, y], "angle": 0, "size": 1.0, "justify": "left"}`), `standard_power_text` (default on), `net_order`. Style: `{"colors": {class: "#rrggbb"}, "classes": {class: [regex, ...]}}`.
+Plan keys: `allow_shared_symbols`, `sheet`, `snap`, `orient_power`, `stub_mm`, `wire_local_labels`, `join`, `pin_sides`, `parts`, `labels`, `texts` (move text notes by content: `{"match": "...", "at": [x, y]}`; notes don't move otherwise), `keepout` (`[[x1, y1, x2, y2]]` areas the router avoids), `fields` (`{"U3": {"Reference": [x, y, seen_angle]}}` or `{"at": [x, y], "angle": 0, "size": 1.0, "justify": "left"}`), `standard_power_text` (default on), `net_order`. Style: `{"colors": {class: "#rrggbb"}, "classes": {class: [regex, ...]}}`.
 
 Modules:
 - `sexpr.py`: lossless S-expression parse/dump (`dump(parse(t)) == t`); new nodes written KiCad-style. Not a library to grow; KiCad meaning lives in `sch_model.py`.

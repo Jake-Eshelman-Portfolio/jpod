@@ -17,13 +17,14 @@ python ai_refactor_setup.py                 # once: checks for kicad-cli
 python generate-netlist.py --label before   # snapshot -> ../invariants/
 # ... AI makes readability/wiring changes ...
 python check_refactor.py                    # = generate --label after + dif-netlists + ERC
-                                            #   (--erc-errors-only ignores ERC warnings, --no-erc skips)
+                                            #   + PCB parity (--no-parity skips); ERC fails on any warning:
+                                            #   start from zero warnings (exclude accepted ones in KiCad's ERC dialog)
 python dif-netlists.py                      # newest *_before vs newest snapshot
 python dif-netlists.py --archive            # on PASS, moves snapshots to invariants/archive/
 ```
 
 `dif-netlists.py` exits 0 on PASS and 1 on FAIL. Renaming a labelled net fails; auto-named nets
-(`Net-(R5-Pad1)`) renaming is only a warning (`--strict-names` makes it fail). Changes to values and footprints fail.
+(`Net-(R5-Pad1)`) renaming is only a warning (`--strict-names` makes it fail). Changes to values, footprints and DNP/exclude flags fail.
 Ask the AI not to re-annotate (renumber refs), or the diff will be noise.
 
 Tests (sandbox fixtures only, nothing touches the real schematic):

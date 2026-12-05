@@ -296,7 +296,8 @@ def apply(plan, style, sheet_path, out_path=None, dry_run=False, force=False):
     lib_commits, lib_cache = [], {}
     for ref, layout in (plan.get("pin_sides") or {}).items():
         part = sheet.part(ref)
-        commit, others = sp.regroup_symbol(sheet, part.lib_key, layout, lib_cache)
+        commit, others = sp.regroup_symbol(sheet, part.lib_key, layout, lib_cache,
+                                           allow_shared=plan.get("allow_shared_symbols", False))
         if not lib_commits:          # one shared tree per library file: write it once
             lib_commits.append(commit)
         if others:

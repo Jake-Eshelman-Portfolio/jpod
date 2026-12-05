@@ -604,7 +604,7 @@
 			)
 		)
 		(property "Footprint" "jpod_footprints:BQ24075RGTR"
-			(at 0 0 0)
+			(at -0.508 -2.286 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -687,8 +687,8 @@
 		)
 		(symbol "BQ24075RGTR_0_0"
 			(rectangle
-				(start -12.7 -17.78)
-				(end 12.7 17.78)
+				(start -12.7 17.78)
+				(end 12.7 -17.78)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -3688,7 +3688,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "MAX17048G_T10:SON50P200X200X80-9N"
+		(property "Footprint" "jpod:MAX17048G_T10:SON50P200X200X80-9N"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
