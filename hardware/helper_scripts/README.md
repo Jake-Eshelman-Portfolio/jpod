@@ -17,7 +17,7 @@ python ai_refactor_setup.py                 # once: checks for kicad-cli
 python generate-netlist.py --label before   # snapshot -> ../invariants/
 # ... AI makes readability/wiring changes ...
 python check_refactor.py                    # = generate --label after + dif-netlists + ERC
-                                            #   + PCB parity (--no-parity skips); ERC fails on any warning:
+                                            #   (--parity also checks the PCB, once layout has started); ERC fails on any warning:
                                             #   start from zero warnings (exclude accepted ones in KiCad's ERC dialog)
 python dif-netlists.py                      # newest *_before vs newest snapshot
 python dif-netlists.py --archive            # on PASS, moves snapshots to invariants/archive/

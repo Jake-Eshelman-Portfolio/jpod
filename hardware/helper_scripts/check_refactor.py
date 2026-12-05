@@ -6,11 +6,11 @@ Usage:
     python check_refactor.py --archive    # extra flags are passed to dif-netlists.py
     python check_refactor.py --no-erc     # skip ERC
     python check_refactor.py --erc-errors-only   # escape hatch only: baseline is ZERO ERC warnings
-    python check_refactor.py --no-parity  # skip the PCB-vs-schematic parity check
+    python check_refactor.py --parity     # also check the PCB still matches the schematic (once layout has started)
 
 Exit code: 0 only if the netlist diff PASSES, ERC finds no violations (errors or
 warnings; accepted warnings must be excluded in KiCad's ERC dialog, which saves
-them in the project), and the PCB still matches the schematic.
+them in the project), and, with --parity, the PCB still matches the schematic.
 ERC reports are saved to hardware/invariants/erc_<timestamp>.rpt.
 """
 import subprocess
@@ -68,9 +68,9 @@ def main():
         print(__doc__)
         return
     skip_erc = "--no-erc" in args
-    skip_parity = "--no-parity" in args
+    run_par = "--parity" in args          # opt-in: only useful once the PCB is kept in sync
     errors_only = "--erc-errors-only" in args
-    args = [a for a in args if a not in ("--no-erc", "--erc-errors-only", "--no-parity")]
+    args = [a for a in args if a not in ("--no-erc", "--erc-errors-only", "--parity", "--no-parity")]
 
     gen = subprocess.run([sys.executable, str(HERE / "generate-netlist.py"), "--label", "after"])
     if gen.returncode != 0:
@@ -84,7 +84,7 @@ def main():
         erc_rc = run_erc(errors_only)
 
     parity_rc = 0
-    if not skip_parity:
+    if run_par:
         print("\n--- PCB vs schematic ---")
         parity_rc = run_parity()
 
