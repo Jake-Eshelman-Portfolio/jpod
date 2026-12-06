@@ -56,6 +56,18 @@ def draw_ax(sheet, ax, page=True, title=None):
             at = prop.first("at").nums()
             ax.text(at[0], at[1], prop.arg(1), fontsize=6, ha="center", va="center", color="#006060",
                     rotation=((at[2] if len(at) > 2 else 0) + part.rot) % 180)   # KiCad: field angle is symbol-relative
+    for sh in sheet.root.children("sheet"):            # hierarchical sheet boxes + their pins
+        (x, y), (w_, h_) = sh.first("at").nums()[:2], sh.first("size").nums()[:2]
+        ax.add_patch(plt.Rectangle((x, y), w_, h_, fill=False, lw=1.2, color="#804000"))
+        ax.text(x, y - 1.5, sh.prop("Sheetname") or "", fontsize=8, color="#804000")
+        for pin in sh.children("pin"):
+            px, py, pa = (pin.first("at").nums() + [0])[:3]
+            ax.plot([px], [py], marker="s", ms=3, color="#804000")
+            off = {0: (-1, 0), 180: (1, 0), 90: (0, 1), 270: (0, -1)}.get(int(pa) % 360, (0, 0))
+            ax.text(px + off[0] * 1.2, py + off[1] * 1.2, pin.arg(0), fontsize=5, color="#804000",
+                    rotation=90 if int(pa) % 180 == 90 else 0,
+                    ha="center" if off[0] == 0 else ("right" if off[0] < 0 else "left"),
+                    va="top" if off[1] > 0 else ("bottom" if off[1] < 0 else "center"))
     for w in sheet.wires:
         st = w.node.first("stroke")
         c = st.first("color") if st is not None else None

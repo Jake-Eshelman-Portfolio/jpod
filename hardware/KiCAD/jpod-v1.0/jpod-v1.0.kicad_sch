@@ -52,52 +52,6 @@
 		)
 	)
 	(sheet
-		(at -859.79 0)
-		(size 171.958 170.942)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "6162b6ba-0622-459d-a9a4-375df3b89d1d")
-		(property "Sheetname" "input"
-			(at -859.79 -0.7116 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "input.kicad_sch"
-			(at -859.79 171.5266 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
-					(page "8")
-				)
-			)
-		)
-	)
-	(sheet
 		(at -204.47 203.2)
 		(size 171.958 170.942)
 		(exclude_from_sim no)
