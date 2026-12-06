@@ -1,0 +1,46 @@
+[
+  {
+    "id": "bq24075",
+    "parts": [
+      "BQ24075RGTR"
+    ],
+    "title": "BQ2407x Standalone 1-Cell 1.5-A Linear Battery Charger with PowerPath datasheet (Rev. N)",
+    "url": "https://www.ti.com/lit/ds/symlink/bq24075.pdf",
+    "sha256": "4fe4e4f9855501f83b400c6932e3098439e51c50539e40dc45b44a8d509e8db1",
+    "pages": 55,
+    "retrieved": "2026-12-05"
+  },
+  {
+    "id": "tlv320dac3100",
+    "parts": [
+      "TLV320DAC3100IRHBT"
+    ],
+    "title": "TLV320DAC3100 Low-Power Stereo Audio DAC With\t Audio Processing \t and Mono Class-D Speaker Amplifier  datasheet (Rev. C)",
+    "url": "https://www.ti.com/lit/ds/symlink/tlv320dac3100.pdf",
+    "sha256": "2881c66e400f5a2aff35e51c4c9e753f61dcacb19ec2a681f3c984a5c2678d62",
+    "pages": 111,
+    "retrieved": "2026-12-05"
+  },
+  {
+    "id": "tlv755p",
+    "parts": [
+      "TLV75518PDBVR"
+    ],
+    "title": "TLV755P 500mA, Low-IQ , Small-Size, Low-Dropout Regulator datasheet (Rev. D)",
+    "url": "https://www.ti.com/lit/ds/symlink/tlv755p.pdf",
+    "sha256": "45404def9a9117803716726ee36e84a4d53d93bc1e430b5c26859c97bc323438",
+    "pages": 51,
+    "retrieved": "2026-12-05"
+  },
+  {
+    "id": "tps63020",
+    "parts": [
+      "TPS63020DSJT"
+    ],
+    "title": "TPS6302x High Efficiency Single Inductor\t Buck-boost Converter with 4-A Switches  datasheet (Rev. I)",
+    "url": "https://www.ti.com/lit/ds/symlink/tps63020.pdf",
+    "sha256": "d117773bb7370fd79377bc70ce987eec3469ea5979547a09df52fca5f95b2e69",
+    "pages": 34,
+    "retrieved": "2026-12-05"
+  }
+]

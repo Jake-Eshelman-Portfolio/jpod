@@ -1,0 +1,157 @@
+{
+  "title": "Footprint pads with no symbol pin (ICs)",
+  "date": "2026-12-05",
+  "scope": "The IC footprints that checks.py lists with pads no symbol pin uses: U2, U3, U4, U5, U14. Connectors (J3, P1) are out of scope.",
+  "findings": [
+    {
+      "id": "u2-pad4",
+      "subject": "U2 TLV75518PDBVR (1.8 V LDO), pad 4",
+      "status": "ok",
+      "summary": "Pad 4 of the SOT-23-5 (DBV) package is NC, so leaving it without a symbol pin is correct. The other four pins match the DBV pin table.",
+      "netlist": [
+        {"part": "U2", "footprint": "jpod:TLV75518PDBVR"},
+        {"footprint": "jpod:TLV75518PDBVR", "pad": "4", "type": "smd"},
+        {"pin": "U2.4", "absent": true},
+        {"pin": "U2.1", "name": "IN", "net": "+3V3"},
+        {"pin": "U2.2", "name": "GND", "net": "GND"},
+        {"pin": "U2.3", "name": "EN", "net": "+3V3"},
+        {"pin": "U2.5", "name": "OUT", "net": "+1V8"}
+      ],
+      "datasheet": [
+        {"id": "tlv755p", "page": 3, "quote": "Figure 4-2. DBV Package, 5-Pin SOT-23 (Top View)"},
+        {"id": "tlv755p", "page": 3, "quote": "NC — 4 4 2, 5 — No internal connection."},
+        {"id": "tlv755p", "page": 3, "quote": "OUT 1 5 5 1 O Regulated output voltage pin."}
+      ],
+      "reasoning": "The pin table's DBV column gives NC = 4 (no internal connection), IN = 1, GND = 2, EN = 3, OUT = 5. The symbol has exactly pins 1, 2, 3 and 5 with those names, and no pin 4."
+    },
+    {
+      "id": "u3-pads-4-15",
+      "subject": "U3 TLV320DAC3100IRHBT (audio DAC), pads 4 and 15",
+      "status": "ok",
+      "summary": "Pins 4 and 15 are NC on the DAC, so pads 4 and 15 correctly have no symbol pin.",
+      "netlist": [
+        {"part": "U3", "footprint": "jpod:TLV320DAC3100IRHBT"},
+        {"footprint": "jpod:TLV320DAC3100IRHBT", "pad": "4", "type": "smd"},
+        {"footprint": "jpod:TLV320DAC3100IRHBT", "pad": "15", "type": "smd"},
+        {"pin": "U3.4", "absent": true},
+        {"pin": "U3.15", "absent": true}
+      ],
+      "datasheet": [
+        {"id": "tlv320dac3100", "page": 5, "quote": "NC 4, 15 I No connection"}
+      ],
+      "reasoning": "The pin table lists pins 4 and 15 as NC (no connection). Nothing has to be connected to them, so a symbol without these pins is fine."
+    },
+    {
+      "id": "u3-thermal-vias",
+      "subject": "U3 TLV320DAC3100IRHBT (audio DAC), thermal vias (pads 34 to 38)",
+      "status": "problem",
+      "summary": "The footprint's five thermal vias are numbered 34 to 38 instead of 33 (the exposed pad). KiCad gives a pad a net by its number, and no symbol pin has these numbers, so on the board the vias belong to no net: they are not connected to ground, which the datasheet requires.",
+      "netlist": [
+        {"part": "U3", "footprint": "jpod:TLV320DAC3100IRHBT"},
+        {"pin": "U3.33", "name": "EP", "net": "GND"},
+        {"footprint": "jpod:TLV320DAC3100IRHBT", "pad": "33", "type": "smd"},
+        {"footprint": "jpod:TLV320DAC3100IRHBT", "pad": "34", "type": "thru_hole"},
+        {"footprint": "jpod:TLV320DAC3100IRHBT", "pad": "35", "type": "thru_hole"},
+        {"footprint": "jpod:TLV320DAC3100IRHBT", "pad": "36", "type": "thru_hole"},
+        {"footprint": "jpod:TLV320DAC3100IRHBT", "pad": "37", "type": "thru_hole"},
+        {"footprint": "jpod:TLV320DAC3100IRHBT", "pad": "38", "type": "thru_hole"},
+        {"pin": "U3.34", "absent": true},
+        {"pin": "U3.38", "absent": true},
+        {"footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm_ThermalVias", "pad": "33", "type": "thru_hole"},
+        {"footprint": "Package_DFN_QFN:Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm_ThermalVias", "pad": "33", "type": "thru_hole"}
+      ],
+      "datasheet": [
+        {"id": "tlv320dac3100", "page": 100, "quote": "The TLV320DAC3100 thermal pad must be connected to analog output driver ground using multiple VIAS to minimize impedance between the device and ground."}
+      ],
+      "reasoning": "Pad 33 (exposed pad, 3.45 x 3.45 mm at the centre) is on GND through symbol pin 33. The vias 34 to 38 are through-hole pads at (0, 0) and 1.475 mm from the centre, i.e. inside pad 33 (positions read from the footprint file; review.py checks their existence and type, not their position). Their numbers match no symbol pin, so they get no net. KiCad's own thermal-via footprints number every via like the exposed pad: both stock 5 x 5 mm QFN-32 thermal-via footprints use 33 for their through-hole pads.",
+      "options": [
+        {"option": "Renumber pads 34-38 to 33 in jpod:TLV320DAC3100IRHBT", "pros": ["vias join GND automatically", "same convention as KiCad's own footprints", "smallest change"], "cons": ["edits the project footprint library; the board must update the footprint afterwards"]},
+        {"option": "Use the stock Package_DFN_QFN:Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm_ThermalVias", "pros": ["made for TI's RHB package (the IRHB in the part number)", "vias already numbered 33"], "cons": ["must first be compared pad by pad with the datasheet's land pattern; not done in this review"]},
+        {"option": "Delete the vias from the footprint and place ground vias in the PCB layout", "pros": ["full freedom in layout"], "cons": ["easy to forget", "the datasheet asks for multiple vias at the pad"]},
+        {"option": "Leave as is", "pros": ["no work"], "cons": ["the vias are copper with no net inside a ground pad: not grounded, contrary to the datasheet"]}
+      ],
+      "recommendation": "Renumber pads 34-38 to 33 in jpod:TLV320DAC3100IRHBT, then update the footprint on the board. This is a footprint-library edit, which this checker does not make.",
+      "note": {"ref": "U3", "text": "Footprint thermal vias are pads 34-38, not 33 (EP), so they get no net and are not grounded. Renumber them to 33 in jpod:TLV320DAC3100IRHBT."}
+    },
+    {
+      "id": "u4-thermal-vias",
+      "subject": "U4 BQ24075RGTR (charger), thermal vias (pads 18 to 22)",
+      "status": "problem",
+      "summary": "Same as U3: the five thermal vias are numbered 18 to 22 instead of 17 (the exposed pad, on GND), so on the board they belong to no net.",
+      "netlist": [
+        {"part": "U4", "footprint": "jpod:BQ24075RGTR"},
+        {"pin": "U4.17", "name": "EXP", "net": "GND"},
+        {"pin": "U4.8", "name": "VSS", "net": "GND"},
+        {"footprint": "jpod:BQ24075RGTR", "pad": "17", "type": "smd"},
+        {"footprint": "jpod:BQ24075RGTR", "pad": "18", "type": "thru_hole"},
+        {"footprint": "jpod:BQ24075RGTR", "pad": "22", "type": "thru_hole"},
+        {"pin": "U4.18", "absent": true},
+        {"pin": "U4.22", "absent": true}
+      ],
+      "datasheet": [
+        {"id": "bq24075", "page": 9, "quote": "The thermal pad must be connected to the same potential as the VSS pin on the printed circuit board."}
+      ],
+      "reasoning": "Pad 17 (exposed pad, 1.68 x 1.68 mm at the centre) is on GND, as is VSS (pin 8), which satisfies the datasheet for the pad itself. The vias 18 to 22 are through-hole pads at the centre and at (+/-0.58, +/-0.58) mm, i.e. inside pad 17 (positions read from the footprint file), with numbers no symbol pin has, so they get no net.",
+      "options": [
+        {"option": "Renumber pads 18-22 to 17 in jpod:BQ24075RGTR", "pros": ["vias join GND", "same convention as KiCad's own footprints"], "cons": ["footprint-library edit; update the board afterwards"]},
+        {"option": "Delete the vias and place ground vias in the PCB layout", "pros": ["layout freedom"], "cons": ["easy to forget"]},
+        {"option": "Leave as is", "pros": ["no work"], "cons": ["unconnected copper inside the ground pad"]}
+      ],
+      "recommendation": "Renumber pads 18-22 to 17 in jpod:BQ24075RGTR.",
+      "note": {"ref": "U4", "text": "Footprint thermal vias are pads 18-22, not 17 (EP), so they get no net. Renumber them to 17 in jpod:BQ24075RGTR."}
+    },
+    {
+      "id": "u5-thermal-vias",
+      "subject": "U5 TPS63020DSJT (buck-boost), thermal vias (pads 16 to 30)",
+      "status": "problem",
+      "summary": "Same as U3: fifteen thermal vias numbered 16 to 30 instead of 15 (the exposed pad, PGND), so on the board they belong to no net.",
+      "netlist": [
+        {"part": "U5", "footprint": "jpod:TPS63020DSJT"},
+        {"pin": "U5.15", "name": "PGND", "net": "GND"},
+        {"footprint": "jpod:TPS63020DSJT", "pad": "15"},
+        {"footprint": "jpod:TPS63020DSJT", "pad": "16", "type": "thru_hole"},
+        {"footprint": "jpod:TPS63020DSJT", "pad": "30", "type": "thru_hole"},
+        {"pin": "U5.16", "absent": true},
+        {"pin": "U5.30", "absent": true}
+      ],
+      "datasheet": [
+        {"id": "tps63020", "page": 4, "quote": "The exposed thermal pad is connected to PGND."}
+      ],
+      "reasoning": "Pad 15 (exposed pad, a 1.5 x 2.8 mm custom pad at the centre) is PGND on GND. The vias 16 to 30 form a 3 x 5 grid, 0.5 mm apart, within +/-0.5 x +/-1 mm of the centre, i.e. inside pad 15 (positions read from the footprint file), with numbers no symbol pin has, so they get no net.",
+      "options": [
+        {"option": "Renumber pads 16-30 to 15 in jpod:TPS63020DSJT", "pros": ["vias join GND (PGND)", "same convention as KiCad's own footprints"], "cons": ["footprint-library edit; update the board afterwards"]},
+        {"option": "Delete the vias and place ground vias in the PCB layout", "pros": ["layout freedom"], "cons": ["easy to forget; a buck-boost at up to 4 A switch current needs good thermal and ground connection"]},
+        {"option": "Leave as is", "pros": ["no work"], "cons": ["unconnected copper inside the PGND pad"]}
+      ],
+      "recommendation": "Renumber pads 16-30 to 15 in jpod:TPS63020DSJT.",
+      "note": {"ref": "U5", "text": "Footprint thermal vias are pads 16-30, not 15 (EP/PGND), so they get no net. Renumber them to 15 in jpod:TPS63020DSJT."}
+    },
+    {
+      "id": "u5-pg-open",
+      "subject": "U5 TPS63020DSJT, PG (pin 14) unconnected",
+      "status": "ok",
+      "summary": "PG is unconnected, which the datasheet allows.",
+      "netlist": [
+        {"pin": "U5.14", "name": "PG", "net": "unconnected-(U5-PG-Pad14)"}
+      ],
+      "datasheet": [
+        {"id": "tps63020", "page": 4, "quote": "PG 14 O Output power good (1 good, 0 failure; open-drain), can be left open"}
+      ],
+      "reasoning": "Found while reading the pin table for u5-thermal-vias: PG is an open-drain status output that may be left open, and it is."
+    },
+    {
+      "id": "u14-pads-10-16",
+      "subject": "U14 CP2102N-A02-GQFN24R (USB-UART bridge), pads 10 and 16",
+      "status": "unverified",
+      "summary": "Pads 10 and 16 have no symbol pin. They may be NC pins, but that is not confirmed.",
+      "netlist": [
+        {"part": "U14", "footprint": "jpod:CP2102N-A02-GQFN24R"},
+        {"footprint": "jpod:CP2102N-A02-GQFN24R", "pad": "10", "type": "smd"},
+        {"footprint": "jpod:CP2102N-A02-GQFN24R", "pad": "16", "type": "smd"},
+        {"pin": "U14.10", "absent": true},
+        {"pin": "U14.16", "absent": true}
+      ],
+      "reason": "The CP2102N datasheet could not be downloaded (silabs.com answers 403 to scripts). Download it in a browser, register it with `datasheets.py add --id cp2102n --file ...`, and check pins 10 and 16 in its QFN24 pin table."
+    }
+  ]
+}

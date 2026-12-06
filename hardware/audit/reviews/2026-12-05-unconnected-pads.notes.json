@@ -1,0 +1,16 @@
+{
+  "notes": [
+    {
+      "ref": "U3",
+      "text": "PROBLEM: Footprint thermal vias are pads 34-38, not 33 (EP), so they get no net and are not grounded. Renumber them to 33 in jpod:TLV320DAC3100IRHBT. (see hardware/audit/reviews/2026-12-05-unconnected-pads.md, u3-thermal-vias)"
+    },
+    {
+      "ref": "U4",
+      "text": "PROBLEM: Footprint thermal vias are pads 18-22, not 17 (EP), so they get no net. Renumber them to 17 in jpod:BQ24075RGTR. (see hardware/audit/reviews/2026-12-05-unconnected-pads.md, u4-thermal-vias)"
+    },
+    {
+      "ref": "U5",
+      "text": "PROBLEM: Footprint thermal vias are pads 16-30, not 15 (EP/PGND), so they get no net. Renumber them to 15 in jpod:TPS63020DSJT. (see hardware/audit/reviews/2026-12-05-unconnected-pads.md, u5-thermal-vias)"
+    }
+  ]
+}

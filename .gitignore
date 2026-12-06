@@ -82,3 +82,6 @@ mp3_samples/*.mp3
 mp3_samples/**/*.mp3
 *.history
 .history/
+
+# Datasheet PDFs for KiCad-auditor: re-download with datasheets.py fetch
+hardware/audit/datasheets/pdf/

@@ -1,0 +1,7 @@
+# KiCad-auditor settings for this repository: https://github.com/PaulBeggs/KiCad-auditor
+# The tools write what they find about the schematic into audit_dir; commit it with the
+# schematic change it describes.
+kicad_project = "hardware/KiCAD/jpod-v1.0/jpod-v1.0.kicad_pro"
+audit_dir = "hardware/audit"
+pinmap = "hardware/pinmap.md"
+bom = "hardware/BOM/bom_schematic.csv"
