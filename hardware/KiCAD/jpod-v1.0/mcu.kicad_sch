@@ -331,7 +331,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "jpod_footprints:ESP32-WROVER-E_EXP"
+			(property "Footprint" "jpod:ESP32-WROVER-E_EXP"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1893,10 +1893,6 @@
 		(uuid "fbbd71df-6c99-43d4-80bd-280717b3900c")
 	)
 	(no_connect
-		(at 231.14 125.73)
-		(uuid "04eed430-c3d6-421d-8631-12eb158d4336")
-	)
-	(no_connect
 		(at 185.42 90.17)
 		(uuid "2e315c2c-6777-4dbf-93ad-c723b4bc7fb1")
 	)
@@ -2851,6 +2847,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "ESP_BOOT"
+		(shape input)
+		(at 231.14 125.73 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c94b4d71-b14a-4440-8e0c-ac71d6955182")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 243.6199 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)

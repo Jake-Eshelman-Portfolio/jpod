@@ -1303,6 +1303,7 @@
 		)
 		(symbol "Transistor_FET:AO3400A"
 			(pin_names
+				(offset 0)
 				(hide yes)
 			)
 			(exclude_from_sim no)
@@ -1346,7 +1347,7 @@
 				)
 			)
 			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
-				(at 0 0 0)
+				(at 5.08 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1534,7 +1535,7 @@
 				)
 				(polyline
 					(pts
-						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+						(xy 2.921 0.381) (xy 3.683 0.381)
 					)
 					(stroke
 						(width 0)
@@ -2957,7 +2958,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "75318ed7-2f24-475b-a6d0-e5332aa05cd3")
 		(property "Reference" "Q1"
 			(at 124.46 115.57 0)
@@ -3006,8 +3006,9 @@
 				(justify left)
 			)
 		)
-		(property "Description" ""
-			(at 119.38 116.84 0)
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+			(at 146.304 109.728 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

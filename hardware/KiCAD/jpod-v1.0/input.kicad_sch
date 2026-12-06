@@ -176,7 +176,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "jpod_footprints:SW_TL3342F160QG_TR"
+			(property "Footprint" "jpod:SW_TL3342F160QG_TR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)

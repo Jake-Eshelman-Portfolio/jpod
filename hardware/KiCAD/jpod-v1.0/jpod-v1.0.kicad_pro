@@ -267,6 +267,14 @@
       [
         "pin_to_pin|2687320|1217930|3fd1c806-17ef-4008-a4be-33b9ec818b28|0b7c0ecb-10ad-42fa-9a39-88dcb2248a62|/6f39d746-fc34-453f-ad9d-f86b2a09a03d|/6f39d746-fc34-453f-ad9d-f86b2a09a03d|/6f39d746-fc34-453f-ad9d-f86b2a09a03d",
         ""
+      ],
+      [
+        "pin_to_pin|2740660|1680210|43e399b6-ccf2-433e-b021-404dbb9d039a|a18f3f7a-2512-45e1-857c-21c819f9c7eb|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055",
+        "BAT_2 and BAT_3 are bidirectional  since they charge and output battery"
+      ],
+      [
+        "pin_to_pin|2740660|1705610|74592c19-2a35-401f-b44b-ef40a2755665|a18f3f7a-2512-45e1-857c-21c819f9c7eb|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055",
+        "BAT_2 and BAT_3 are bidirectional since they charge and output battery"
       ]
     ],
     "meta": {

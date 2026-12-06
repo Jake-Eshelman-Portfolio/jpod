@@ -717,7 +717,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "jpod_footprints:HRS_DM3AT-SF-PEJM5"
+			(property "Footprint" "jpod:HRS_DM3AT-SF-PEJM5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)

@@ -33,7 +33,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "APT1608SGC:LED_APT1608SGC"
+		(property "Footprint" "jpod:APT1608SGC"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -318,7 +318,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "APT1608SYCK:LED_APT1608SYCK"
+		(property "Footprint" "jpod:APT1608SYCK"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -603,7 +603,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:BQ24075RGTR"
+		(property "Footprint" "jpod:BQ24075RGTR"
 			(at -0.508 -2.286 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1975,7 +1975,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:HRS_DM3AT-SF-PEJM5"
+		(property "Footprint" "jpod:HRS_DM3AT-SF-PEJM5"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2413,7 +2413,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:ESP32-WROVER-E_EXP"
+		(property "Footprint" "jpod:ESP32-WROVER-E_EXP"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3508,7 +3508,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "JS102011SAQN:SW_JS102011SAQN"
+		(property "Footprint" "jpod:JS102011SAQN"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3688,7 +3688,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod:MAX17048G_T10:SON50P200X200X80-9N"
+		(property "Footprint" "jpod:MAX17048G_T10"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3930,7 +3930,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:S2B-PH-SM4-TB"
+		(property "Footprint" "jpod:S2B-PH-SM4-TB"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4082,7 +4082,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SJ-43514-SMT-TR:CUI_SJ-43514-SMT-TR"
+		(property "Footprint" "jpod:SJ-43514-SMT-TR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4474,7 +4474,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SRP4020TA-1R5M:IND_SRP4020TA-1R5M"
+		(property "Footprint" "jpod:SRP4020TA-1R5M"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4675,7 +4675,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:SW_TL3342F160QG_TR"
+		(property "Footprint" "jpod:SW_TL3342F160QG_TR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4982,7 +4982,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:TLV320DAC3100IRHBT"
+		(property "Footprint" "jpod:TLV320DAC3100IRHBT"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5568,7 +5568,7 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin passive line
 				(at 15.24 -15.24 90)
 				(length 5.08)
 				(name "EP"
@@ -5620,7 +5620,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "TLV75518PDBVR:SOT95P280X145-5N"
+		(property "Footprint" "jpod:TLV75518PDBVR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5774,7 +5774,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "TPS63020DSJT:IC_TPS63020DSJT"
+		(property "Footprint" "jpod:TPS63020DSJT"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

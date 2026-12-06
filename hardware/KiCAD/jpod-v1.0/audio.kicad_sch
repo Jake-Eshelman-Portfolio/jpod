@@ -331,7 +331,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "SJ-43514-SMT-TR:CUI_SJ-43514-SMT-TR"
+			(property "Footprint" "jpod:SJ-43514-SMT-TR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -723,7 +723,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "jpod_footprints:TLV320DAC3100IRHBT"
+			(property "Footprint" "jpod:TLV320DAC3100IRHBT"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1309,7 +1309,7 @@
 						)
 					)
 				)
-				(pin bidirectional line
+				(pin passive line
 					(at 15.24 -15.24 90)
 					(length 5.08)
 					(name "EP"
@@ -1361,7 +1361,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "TLV75518PDBVR:SOT95P280X145-5N"
+			(property "Footprint" "jpod:TLV75518PDBVR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2514,16 +2514,6 @@
 		)
 		(uuid "207b2724-2ac3-4f14-bac4-d912cc1feb50")
 	)
-	(label "SDA"
-		(at 78.74 83.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9cc09e98-e00a-48ff-bd40-c5045154c8b6")
-	)
 	(label "HPL"
 		(at 251.46 91.44 0)
 		(effects
@@ -2534,15 +2524,29 @@
 		)
 		(uuid "cd61d1dd-1383-4910-a379-d6b5558036c3")
 	)
-	(label "SCL"
-		(at 78.74 86.36 0)
+	(global_label "SCL"
+		(shape input)
+		(at 78.74 86.36 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
-		(uuid "d1038776-fc9e-4923-b28d-f9405390bb4d")
+		(uuid "0d486c88-ee10-49a7-9fb3-dbcb15198f26")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 72.2472 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 	)
 	(global_label "EN"
 		(shape input)
@@ -2557,6 +2561,30 @@
 		(uuid "36af5ef2-55fc-4cb3-bc1a-857118f3c056")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 96.1353 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SDA"
+		(shape input)
+		(at 78.74 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5465e03d-73bc-4efd-b302-00ac984c0ac6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 72.1867 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
