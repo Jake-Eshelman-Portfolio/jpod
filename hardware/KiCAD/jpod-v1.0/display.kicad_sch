@@ -2200,7 +2200,7 @@
 		)
 		(uuid "b0f6c458-d234-4f91-864b-2e178564bb9a")
 	)
-	(global_label "EN"
+	(global_label "ESP_EN"
 		(shape input)
 		(at 76.2 124.46 0)
 		(fields_autoplaced yes)
@@ -2212,7 +2212,7 @@
 		)
 		(uuid "7c9282c6-f323-4ee6-88b7-6c37c2666e16")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.6647 124.46 0)
+			(at 86.2608 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
