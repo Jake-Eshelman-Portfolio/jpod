@@ -2850,7 +2850,7 @@
 			)
 		)
 	)
-	(global_label "ESP_BOOT"
+	(global_label "ESP_IO0"
 		(shape input)
 		(at 231.14 125.73 0)
 		(fields_autoplaced yes)

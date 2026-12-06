@@ -5209,7 +5209,7 @@
 			)
 		)
 	)
-	(global_label "D-"
+	(global_label "USB_DN"
 		(shape input)
 		(at 125.73 104.14 0)
 		(fields_autoplaced yes)
@@ -5305,7 +5305,7 @@
 			)
 		)
 	)
-	(global_label "D+"
+	(global_label "USB_DP"
 		(shape input)
 		(at 125.73 93.98 0)
 		(fields_autoplaced yes)

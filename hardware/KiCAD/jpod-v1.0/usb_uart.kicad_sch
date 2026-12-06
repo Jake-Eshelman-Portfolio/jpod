@@ -2208,7 +2208,7 @@
 			)
 		)
 	)
-	(global_label "ESP_BOOT"
+	(global_label "ESP_IO0"
 		(shape input)
 		(at 186.436 91.44 0)
 		(fields_autoplaced yes)
@@ -2256,7 +2256,7 @@
 			)
 		)
 	)
-	(global_label "D-"
+	(global_label "USB_DN"
 		(shape input)
 		(at 147.32 86.36 0)
 		(fields_autoplaced yes)
@@ -2304,7 +2304,7 @@
 			)
 		)
 	)
-	(global_label "D+"
+	(global_label "USB_DP"
 		(shape input)
 		(at 147.32 83.82 0)
 		(fields_autoplaced yes)
