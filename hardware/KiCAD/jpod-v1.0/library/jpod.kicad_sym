@@ -688,7 +688,7 @@
 		(symbol "BQ24075RGTR_0_0"
 			(rectangle
 				(start -12.7 17.78)
-				(end 12.7 -17.78)
+				(end 15.24 -30.48)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -698,7 +698,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 10.16 0)
+				(at -17.78 -15.24 0)
 				(length 5.08)
 				(name "TS"
 					(effects
@@ -716,7 +716,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 5.08 0)
+				(at 20.32 0 180)
 				(length 5.08)
 				(name "BAT_2"
 					(effects
@@ -734,7 +734,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 2.54 0)
+				(at 20.32 -2.54 180)
 				(length 5.08)
 				(name "BAT_3"
 					(effects
@@ -752,7 +752,7 @@
 				)
 			)
 			(pin input line
-				(at 17.78 -5.08 180)
+				(at 0 -35.56 90)
 				(length 5.08)
 				(name "~{CE}"
 					(effects
@@ -770,7 +770,7 @@
 				)
 			)
 			(pin input line
-				(at 17.78 -2.54 180)
+				(at 20.32 10.16 180)
 				(length 5.08)
 				(name "EN2"
 					(effects
@@ -788,7 +788,7 @@
 				)
 			)
 			(pin input line
-				(at 17.78 0 180)
+				(at 2.54 -35.56 90)
 				(length 5.08)
 				(name "EN1"
 					(effects
@@ -806,7 +806,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 12.7 180)
+				(at 20.32 -20.32 180)
 				(length 5.08)
 				(name "~{PGOOD}"
 					(effects
@@ -824,7 +824,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -15.24 180)
+				(at -5.08 -35.56 90)
 				(length 5.08)
 				(name "VSS"
 					(effects
@@ -842,7 +842,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 15.24 180)
+				(at 20.32 -12.7 180)
 				(length 5.08)
 				(name "~{CHG}"
 					(effects
@@ -860,7 +860,7 @@
 				)
 			)
 			(pin power_out line
-				(at 17.78 7.62 180)
+				(at 20.32 15.24 180)
 				(length 5.08)
 				(name "OUT_10"
 					(effects
@@ -878,7 +878,7 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 5.08 180)
+				(at 20.32 12.7 180)
 				(length 5.08)
 				(name "OUT_11"
 					(effects
@@ -896,7 +896,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 -5.08 0)
+				(at -17.78 0 0)
 				(length 5.08)
 				(name "ILIM"
 					(effects
@@ -950,7 +950,7 @@
 				)
 			)
 			(pin input line
-				(at 17.78 -7.62 180)
+				(at 5.08 -35.56 90)
 				(length 5.08)
 				(name "SYSOFF"
 					(effects
@@ -968,7 +968,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -10.16 0)
+				(at -17.78 7.62 0)
 				(length 5.08)
 				(name "ISET"
 					(effects
@@ -986,7 +986,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -12.7 180)
+				(at -2.54 -35.56 90)
 				(length 5.08)
 				(name "EXP"
 					(effects
@@ -3687,8 +3687,8 @@
 		)
 		(symbol "MAX17048G_T10_0_0"
 			(rectangle
-				(start -12.7 -15.24)
-				(end 12.7 15.24)
+				(start -12.7 15.24)
+				(end 12.7 -7.62)
 				(stroke
 					(width 0.41)
 					(type default)
@@ -3698,7 +3698,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 12.7 180)
+				(at 2.54 -12.7 90)
 				(length 5.08)
 				(name "CTG"
 					(effects
@@ -3716,7 +3716,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 10.16 180)
+				(at -2.54 20.32 270)
 				(length 5.08)
 				(name "CELL"
 					(effects
@@ -3734,7 +3734,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 7.62 180)
+				(at 0 20.32 270)
 				(length 5.08)
 				(name "VDD"
 					(effects
@@ -3752,7 +3752,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -12.7 180)
+				(at -2.54 -12.7 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -3770,7 +3770,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 0 180)
+				(at -17.78 2.54 0)
 				(length 5.08)
 				(name "~{ALERT}"
 					(effects
@@ -3788,7 +3788,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 0 0)
+				(at 5.08 -12.7 90)
 				(length 5.08)
 				(name "QSTRT"
 					(effects
@@ -3806,7 +3806,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 -2.54 0)
+				(at -17.78 7.62 0)
 				(length 5.08)
 				(name "SCL"
 					(effects
@@ -3824,7 +3824,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -7.62 0)
+				(at -17.78 5.08 0)
 				(length 5.08)
 				(name "SDA"
 					(effects
@@ -3842,7 +3842,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 5.08 180)
+				(at 0 -12.7 90)
 				(length 5.08)
 				(name "EP"
 					(effects
@@ -5907,7 +5907,7 @@
 		(symbol "TPS63020DSJT_0_0"
 			(rectangle
 				(start -12.7 17.78)
-				(end 12.7 -20.32)
+				(end 12.7 -22.86)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -5935,7 +5935,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -17.78 180)
+				(at -2.54 -27.94 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -6043,7 +6043,7 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 -2.54 180)
+				(at 17.78 2.54 180)
 				(length 5.08)
 				(name "L1_8"
 					(effects
@@ -6061,7 +6061,7 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 -5.08 180)
+				(at 17.78 0 180)
 				(length 5.08)
 				(name "L1_9"
 					(effects
@@ -6115,7 +6115,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 2.54 0)
+				(at -17.78 -7.62 0)
 				(length 5.08)
 				(name "EN"
 					(effects
@@ -6133,7 +6133,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 0 0)
+				(at -17.78 10.16 0)
 				(length 5.08)
 				(name "PS/SYNC"
 					(effects
@@ -6151,7 +6151,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 2.54 180)
+				(at 17.78 -15.24 180)
 				(length 5.08)
 				(name "PG"
 					(effects
@@ -6169,7 +6169,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -15.24 180)
+				(at 0 -27.94 90)
 				(length 5.08)
 				(name "PGND"
 					(effects
