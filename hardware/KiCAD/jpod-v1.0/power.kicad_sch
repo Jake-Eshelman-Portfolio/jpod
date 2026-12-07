@@ -4156,6 +4156,16 @@
 		)
 		(uuid "c1bada89-f175-4314-8f4e-109fe3ea0358")
 	)
+	(text "Double check this and vsys with switch and uart"
+		(exclude_from_sim no)
+		(at 166.878 99.314 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c4542d25-e3d0-4d3b-9136-8bc77d5ca46b")
+	)
 	(text "When layout PCB: Add no pin footprint for battery:\n1528-1840-ND"
 		(exclude_from_sim no)
 		(at 227.33 158.115 0)

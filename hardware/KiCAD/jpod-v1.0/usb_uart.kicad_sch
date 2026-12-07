@@ -2232,7 +2232,7 @@
 			)
 		)
 	)
-	(global_label "EN"
+	(global_label "ESP_EN"
 		(shape input)
 		(at 186.436 121.92 0)
 		(fields_autoplaced yes)

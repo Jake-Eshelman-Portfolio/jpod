@@ -2201,7 +2201,7 @@
 		)
 		(uuid "b0f6c458-d234-4f91-864b-2e178564bb9a")
 	)
-	(global_label "EN"
+	(global_label "ESP_EN"
 		(shape input)
 		(at 76.2 124.46 0)
 		(fields_autoplaced yes)
