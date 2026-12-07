@@ -269,11 +269,19 @@
         ""
       ],
       [
-        "pin_to_pin|2740660|1680210|43e399b6-ccf2-433e-b021-404dbb9d039a|a18f3f7a-2512-45e1-857c-21c819f9c7eb|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055",
+        "pin_to_pin|2740660|1680210|43e399b6-ccf2-433e-b021-404dbb9d039a|a18f3f7a-2512-45e1-857c-21c819f9c7eb|||",
         "BAT_2 and BAT_3 are bidirectional  since they charge and output battery"
       ],
       [
-        "pin_to_pin|2740660|1705610|74592c19-2a35-401f-b44b-ef40a2755665|a18f3f7a-2512-45e1-857c-21c819f9c7eb|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055",
+        "pin_to_pin|2740660|1680210|6a28b7a7-935f-4a85-bf5b-c201d7f198b4|29643c45-71e0-4161-9db3-d9b7b6ba403c|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9",
+        "these are bidirectional because they are for the battery"
+      ],
+      [
+        "pin_to_pin|2740660|1705610|048d1b53-733a-4e69-9f83-3242ff4ab4c0|29643c45-71e0-4161-9db3-d9b7b6ba403c|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9",
+        "these are bidirection because they are for the battery"
+      ],
+      [
+        "pin_to_pin|2740660|1705610|74592c19-2a35-401f-b44b-ef40a2755665|a18f3f7a-2512-45e1-857c-21c819f9c7eb|||",
         "BAT_2 and BAT_3 are bidirectional since they charge and output battery"
       ]
     ],
@@ -686,7 +694,7 @@
         "uuid": "6f39d746-fc34-453f-ad9d-f86b2a09a03d"
       }
     ],
-    "used_designators": "U1-14,J1-5,#FLG1-5,R5-60,#PWR1-3,#PWR7,#PWR9-13,#PWR19-131,C1-43,Q1-17,SW_Down2,SW_Left2,SW_Right2,SW_Sel2,SW_Up2,D1-2,L1,P1,S1",
+    "used_designators": "U1-14,J1-5,#FLG1-5,R1-60,#PWR1-3,#PWR7,#PWR9-13,#PWR19-131,C1-43,Q1-17,SW_Down1-2,SW_Left1-2,SW_Right1-2,SW_Sel1-2,SW_Up1-2,D1-2,L1,P1,S1",
     "variants": []
   },
   "sheets": [
@@ -695,16 +703,12 @@
       "jpod-v1.0"
     ],
     [
-      "d8568aed-4d9e-476e-b74c-e04cda5ae055",
+      "0cf93859-858d-43e5-a4b3-c265b0c77bc9",
       "power"
     ],
     [
       "623d6aa8-0748-4ec9-8e2f-2170321e4215",
       "usb_uart"
-    ],
-    [
-      "70a5d776-e658-43bc-b974-650cad9fec50",
-      "mcu"
     ],
     [
       "f825c575-f3bf-45c7-9065-baadc8a774e7",
@@ -719,7 +723,7 @@
       "storage"
     ],
     [
-      "6162b6ba-0622-459d-a9a4-375df3b89d1d",
+      "43c763b8-0d76-4aa4-9e36-c36c904b4df6",
       "input"
     ]
   ],
