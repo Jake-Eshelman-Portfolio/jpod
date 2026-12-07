@@ -2201,149 +2201,71 @@
 		)
 		(uuid "b0f6c458-d234-4f91-864b-2e178564bb9a")
 	)
-	(global_label "ESP_EN"
+	(hierarchical_label "ESP_EN"
 		(shape input)
 		(at 76.2 124.46 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "7c9282c6-f323-4ee6-88b7-6c37c2666e16")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.6647 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "0067c64c-c686-48a6-a120-59ca155a1286")
 	)
-	(global_label "BACKLIGHT"
+	(hierarchical_label "MOSI"
+		(shape input)
+		(at 68.58 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6895b78f-b76e-4d12-bbcd-e56e88126501")
+	)
+	(hierarchical_label "LCD_DC"
+		(shape input)
+		(at 68.58 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6e7bd614-190a-4b9e-8686-74b1ed1c5028")
+	)
+	(hierarchical_label "SPI_CLK"
+		(shape input)
+		(at 68.58 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9ceccad5-f7c2-4abc-b51e-4ed866232552")
+	)
+	(hierarchical_label "BACKLIGHT"
 		(shape input)
 		(at 91.44 116.84 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "a32e3ce9-2e3a-4f91-87b7-1fc389415d43")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.3552 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "d52d02db-0dcd-4954-8bcc-d820167411f5")
 	)
-	(global_label "LCD_CS"
+	(hierarchical_label "LCD_CS"
 		(shape input)
 		(at 68.58 119.38 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "ae971df2-544b-42e6-819f-db9d3122cfcf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.5804 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "MOSI"
-		(shape input)
-		(at 68.58 127 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d3421c48-6edf-4576-93c5-55209aeff7e5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.1614 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "LCD_DC"
-		(shape input)
-		(at 68.58 114.3 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d8c3bd9a-f913-48e0-9ffa-2fecb71ce9e7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.6409 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "SPI_CLK"
-		(shape input)
-		(at 68.58 116.84 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e44d956b-9f45-485a-9d3d-d2c5c1338387")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 79.1852 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "ff5131a9-a798-4e8d-91eb-0cf978531268")
 	)
 	(symbol
 		(lib_id "power:GND")

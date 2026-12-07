@@ -2184,173 +2184,82 @@
 		)
 		(uuid "f8afdede-ed74-4f5a-9e90-948668cb1429")
 	)
-	(global_label "RX"
-		(shape input)
-		(at 147.32 109.22 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "03e605a0-4991-4b2b-8833-58d340708937")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 152.7847 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "ESP_IO0"
-		(shape input)
-		(at 186.436 91.44 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4abc2c5d-db66-4d4b-be50-42132f70dd58")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 198.9159 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "ESP_EN"
+	(hierarchical_label "ESP_EN"
 		(shape input)
 		(at 186.436 121.92 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "5819fdb4-8796-49c9-afdd-512259e4440e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 191.9007 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "1a7f2ca6-dfea-4ed3-af0e-086772ae3266")
 	)
-	(global_label "USB_DN"
-		(shape input)
-		(at 147.32 86.36 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "66e5164f-f9fe-41d1-a5b4-872e037ce08d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.1476 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "TX"
-		(shape input)
-		(at 147.32 106.68 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "694fb032-a6af-4019-9b95-9db02f8baaed")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 152.4823 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "USB_DP"
+	(hierarchical_label "USB_DP"
 		(shape input)
 		(at 147.32 83.82 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "7d05be25-ed76-4e16-a983-616240a74be4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.1476 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "2c0d0cac-5767-4eec-be1b-2c671b9bcbae")
 	)
-	(global_label "VSYS"
+	(hierarchical_label "TX"
+		(shape input)
+		(at 147.32 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "38809af3-8ff1-4892-b915-fc3715eade05")
+	)
+	(hierarchical_label "USB_DN"
+		(shape input)
+		(at 147.32 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "654e8690-adc4-46cc-9754-72aaa156cd6e")
+	)
+	(hierarchical_label "ESP_IO0"
+		(shape input)
+		(at 186.436 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "77a94f81-0bcf-417a-a2df-cac0c217db2e")
+	)
+	(hierarchical_label "RX"
+		(shape input)
+		(at 147.32 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "960018e2-f59f-43c2-a073-0707d5c68786")
+	)
+	(hierarchical_label "VSYS"
 		(shape input)
 		(at 172.72 81.28 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "e7903ea8-e784-40e6-84a4-bc1f320da974")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.3014 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "def0933a-3de6-45e4-a3ca-8143561ba396")
 	)
 	(symbol
 		(lib_id "power:+3V3")
