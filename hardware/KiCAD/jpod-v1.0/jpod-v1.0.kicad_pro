@@ -725,6 +725,10 @@
     [
       "43c763b8-0d76-4aa4-9e36-c36c904b4df6",
       "input"
+    ],
+    [
+      "c9d88afc-725c-4539-8c69-7efc99a4c9fe",
+      "debug"
     ]
   ],
   "text_variables": {},
