@@ -33,7 +33,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "APT1608SGC:LED_APT1608SGC"
+		(property "Footprint" "jpod:APT1608SGC"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -318,7 +318,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "APT1608SYCK:LED_APT1608SYCK"
+		(property "Footprint" "jpod:APT1608SYCK"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -603,8 +603,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:BQ24075RGTR"
-			(at 0 0 0)
+		(property "Footprint" "jpod:BQ24075RGTR"
+			(at -0.508 -2.286 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -687,8 +687,8 @@
 		)
 		(symbol "BQ24075RGTR_0_0"
 			(rectangle
-				(start -12.7 -17.78)
-				(end 12.7 17.78)
+				(start -12.7 17.78)
+				(end 12.7 -17.78)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -859,7 +859,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin power_out line
 				(at 17.78 7.62 180)
 				(length 5.08)
 				(name "OUT_10"
@@ -877,7 +877,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin passive line
 				(at 17.78 5.08 180)
 				(length 5.08)
 				(name "OUT_11"
@@ -1975,7 +1975,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:HRS_DM3AT-SF-PEJM5"
+		(property "Footprint" "jpod:HRS_DM3AT-SF-PEJM5"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2413,7 +2413,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:ESP32-WROVER-E_EXP"
+		(property "Footprint" "jpod:ESP32-WROVER-E_EXP"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3508,7 +3508,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "JS102011SAQN:SW_JS102011SAQN"
+		(property "Footprint" "jpod:JS102011SAQN"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3688,7 +3688,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "MAX17048G_T10:SON50P200X200X80-9N"
+		(property "Footprint" "jpod:MAX17048G_T10"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3930,7 +3930,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:S2B-PH-SM4-TB"
+		(property "Footprint" "jpod:S2B-PH-SM4-TB"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4082,7 +4082,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SJ-43514-SMT-TR:CUI_SJ-43514-SMT-TR"
+		(property "Footprint" "jpod:SJ-43514-SMT-TR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4474,7 +4474,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "SRP4020TA-1R5M:IND_SRP4020TA-1R5M"
+		(property "Footprint" "jpod:SRP4020TA-1R5M"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4675,7 +4675,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:SW_TL3342F160QG_TR"
+		(property "Footprint" "jpod:SW_TL3342F160QG_TR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4982,7 +4982,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "jpod_footprints:TLV320DAC3100IRHBT"
+		(property "Footprint" "jpod:TLV320DAC3100IRHBT"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5019,7 +5019,7 @@
 		(symbol "TLV320DAC3100IRHBT_0_0"
 			(rectangle
 				(start -12.7 35.56)
-				(end 12.7 -45.72)
+				(end 111.76 -10.16)
 				(stroke
 					(width 0.41)
 					(type default)
@@ -5029,7 +5029,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -35.56 180)
+				(at -2.54 -15.24 90)
 				(length 5.08)
 				(name "IOVSS"
 					(effects
@@ -5047,7 +5047,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 25.4 180)
+				(at -2.54 40.64 270)
 				(length 5.08)
 				(name "IOVDD"
 					(effects
@@ -5065,7 +5065,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 30.48 180)
+				(at 22.86 40.64 270)
 				(length 5.08)
 				(name "DVDD"
 					(effects
@@ -5083,7 +5083,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 7.62 0)
+				(at 116.84 2.54 180)
 				(length 5.08)
 				(name "DIN"
 					(effects
@@ -5101,7 +5101,7 @@
 				)
 			)
 			(pin input clock
-				(at -17.78 -2.54 0)
+				(at 116.84 5.08 180)
 				(length 5.08)
 				(name "WCLK"
 					(effects
@@ -5119,7 +5119,7 @@
 				)
 			)
 			(pin input clock
-				(at -17.78 10.16 0)
+				(at 116.84 7.62 180)
 				(length 5.08)
 				(name "BCLK"
 					(effects
@@ -5137,7 +5137,7 @@
 				)
 			)
 			(pin input clock
-				(at -17.78 5.08 0)
+				(at 20.32 -15.24 90)
 				(length 5.08)
 				(name "MCLK"
 					(effects
@@ -5155,7 +5155,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -17.78 0)
+				(at -17.78 22.86 0)
 				(length 5.08)
 				(name "SDA"
 					(effects
@@ -5173,7 +5173,7 @@
 				)
 			)
 			(pin input clock
-				(at -17.78 2.54 0)
+				(at -17.78 20.32 0)
 				(length 5.08)
 				(name "SCL"
 					(effects
@@ -5191,7 +5191,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 0 0)
+				(at 25.4 -15.24 90)
 				(length 5.08)
 				(name "VOL/MICDET"
 					(effects
@@ -5209,7 +5209,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 10.16 180)
+				(at 40.64 -15.24 90)
 				(length 5.08)
 				(name "MICBIAS"
 					(effects
@@ -5227,7 +5227,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 15.24 0)
+				(at 33.02 -15.24 90)
 				(length 5.08)
 				(name "AIN1"
 					(effects
@@ -5245,7 +5245,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 12.7 0)
+				(at 35.56 -15.24 90)
 				(length 5.08)
 				(name "AIN2"
 					(effects
@@ -5263,7 +5263,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -43.18 180)
+				(at 2.54 -15.24 90)
 				(length 5.08)
 				(name "AVSS"
 					(effects
@@ -5281,7 +5281,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 33.02 180)
+				(at 48.26 40.64 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -5299,7 +5299,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -40.64 180)
+				(at 0 -15.24 90)
 				(length 5.08)
 				(name "DVSS"
 					(effects
@@ -5317,7 +5317,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 7.62 180)
+				(at 45.72 -15.24 90)
 				(length 5.08)
 				(name "SPKM"
 					(effects
@@ -5335,7 +5335,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -30.48 180)
+				(at 7.62 -15.24 90)
 				(length 5.08)
 				(name "SPKVSS"
 					(effects
@@ -5353,7 +5353,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 22.86 180)
+				(at 99.06 40.64 270)
 				(length 5.08)
 				(name "SPKVDD"
 					(effects
@@ -5371,7 +5371,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 2.54 180)
+				(at 43.18 -15.24 90)
 				(length 5.08)
 				(name "SPKP"
 					(effects
@@ -5389,7 +5389,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 5.08 180)
+				(at 50.8 -15.24 90)
 				(length 5.08)
 				(name "SPKM__1"
 					(effects
@@ -5407,7 +5407,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 20.32 180)
+				(at 104.14 40.64 270)
 				(length 5.08)
 				(name "SPKVDD__1"
 					(effects
@@ -5425,7 +5425,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -33.02 180)
+				(at 10.16 -15.24 90)
 				(length 5.08)
 				(name "SPKVSS__1"
 					(effects
@@ -5443,7 +5443,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 0 180)
+				(at 48.26 -15.24 90)
 				(length 5.08)
 				(name "SPKP__1"
 					(effects
@@ -5461,7 +5461,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 15.24 180)
+				(at 116.84 15.24 180)
 				(length 5.08)
 				(name "HPL"
 					(effects
@@ -5479,7 +5479,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 27.94 180)
+				(at 73.66 40.64 270)
 				(length 5.08)
 				(name "HPVDD"
 					(effects
@@ -5497,7 +5497,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -38.1 180)
+				(at 5.08 -15.24 90)
 				(length 5.08)
 				(name "HPVSS"
 					(effects
@@ -5515,7 +5515,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 12.7 180)
+				(at 116.84 22.86 180)
 				(length 5.08)
 				(name "HPR"
 					(effects
@@ -5533,7 +5533,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 17.78 0)
+				(at -17.78 15.24 0)
 				(length 5.08)
 				(name "~{RESET}"
 					(effects
@@ -5551,7 +5551,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -12.7 0)
+				(at 38.1 -15.24 90)
 				(length 5.08)
 				(name "GPIO1"
 					(effects
@@ -5568,8 +5568,8 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at -17.78 -7.62 0)
+			(pin passive line
+				(at 15.24 -15.24 90)
 				(length 5.08)
 				(name "EP"
 					(effects
@@ -5620,7 +5620,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "TLV75518PDBVR:SOT95P280X145-5N"
+		(property "Footprint" "jpod:TLV75518PDBVR"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5656,8 +5656,8 @@
 		)
 		(symbol "TLV75518PDBVR_0_0"
 			(rectangle
-				(start -12.7 -7.62)
-				(end 12.7 7.62)
+				(start -12.7 7.62)
+				(end 12.7 -5.08)
 				(stroke
 					(width 0.41)
 					(type default)
@@ -5667,7 +5667,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 2.54 0)
+				(at -17.78 5.08 0)
 				(length 5.08)
 				(name "IN"
 					(effects
@@ -5685,7 +5685,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -5.08 180)
+				(at -5.08 -10.16 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -5703,7 +5703,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 5.08 0)
+				(at -17.78 2.54 0)
 				(length 5.08)
 				(name "EN"
 					(effects
@@ -5774,7 +5774,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "TPS63020DSJT:IC_TPS63020DSJT"
+		(property "Footprint" "jpod:TPS63020DSJT"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5943,8 +5943,8 @@
 		)
 		(symbol "TPS63020DSJT_0_0"
 			(rectangle
-				(start -12.7 -20.32)
-				(end 12.7 17.78)
+				(start -12.7 17.78)
+				(end 12.7 -20.32)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -6007,7 +6007,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin power_out line
 				(at 17.78 15.24 180)
 				(length 5.08)
 				(name "VOUT_4"
@@ -6025,7 +6025,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin passive line
 				(at 17.78 12.7 180)
 				(length 5.08)
 				(name "VOUT_5"

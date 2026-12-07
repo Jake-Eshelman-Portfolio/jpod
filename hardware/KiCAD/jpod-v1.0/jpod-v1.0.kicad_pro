@@ -267,6 +267,14 @@
       [
         "pin_to_pin|2687320|1217930|3fd1c806-17ef-4008-a4be-33b9ec818b28|0b7c0ecb-10ad-42fa-9a39-88dcb2248a62|/6f39d746-fc34-453f-ad9d-f86b2a09a03d|/6f39d746-fc34-453f-ad9d-f86b2a09a03d|/6f39d746-fc34-453f-ad9d-f86b2a09a03d",
         ""
+      ],
+      [
+        "pin_to_pin|2740660|1680210|43e399b6-ccf2-433e-b021-404dbb9d039a|a18f3f7a-2512-45e1-857c-21c819f9c7eb|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055",
+        "BAT_2 and BAT_3 are bidirectional  since they charge and output battery"
+      ],
+      [
+        "pin_to_pin|2740660|1705610|74592c19-2a35-401f-b44b-ef40a2755665|a18f3f7a-2512-45e1-857c-21c819f9c7eb|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/d8568aed-4d9e-476e-b74c-e04cda5ae055",
+        "BAT_2 and BAT_3 are bidirectional since they charge and output battery"
       ]
     ],
     "meta": {
@@ -678,13 +686,41 @@
         "uuid": "6f39d746-fc34-453f-ad9d-f86b2a09a03d"
       }
     ],
-    "used_designators": "U7-8,R24-30,J5,#PWR100-110,C27-31,Q2-5",
+    "used_designators": "U1-14,J1-5,#FLG1-5,R5-60,#PWR1-3,#PWR7,#PWR9-13,#PWR19-131,C1-43,Q1-17,SW_Down2,SW_Left2,SW_Right2,SW_Sel2,SW_Up2,D1-2,L1,P1,S1",
     "variants": []
   },
   "sheets": [
     [
       "6f39d746-fc34-453f-ad9d-f86b2a09a03d",
       "jpod-v1.0"
+    ],
+    [
+      "d8568aed-4d9e-476e-b74c-e04cda5ae055",
+      "power"
+    ],
+    [
+      "623d6aa8-0748-4ec9-8e2f-2170321e4215",
+      "usb_uart"
+    ],
+    [
+      "70a5d776-e658-43bc-b974-650cad9fec50",
+      "mcu"
+    ],
+    [
+      "f825c575-f3bf-45c7-9065-baadc8a774e7",
+      "audio"
+    ],
+    [
+      "f656791b-3593-49bf-b58e-71621c840bec",
+      "display"
+    ],
+    [
+      "46da9608-0e3e-4deb-afae-d46971d7736c",
+      "storage"
+    ],
+    [
+      "6162b6ba-0622-459d-a9a4-375df3b89d1d",
+      "input"
     ]
   ],
   "text_variables": {},
