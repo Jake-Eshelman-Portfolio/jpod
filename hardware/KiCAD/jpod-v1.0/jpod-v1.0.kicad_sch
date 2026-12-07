@@ -1724,7 +1724,7 @@
 	)
 	(text "IO33 is left as another available\nGPIO in case we need it. Previously,\nwas used for headphone detection. \nFollow up if needbe."
 		(exclude_from_sim no)
-		(at 369.824 76.454 0)
+		(at 396.748 100.838 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1735,24 +1735,13 @@
 	)
 	(text "GPIO 0 and 2 are both \"strapping pins\"\nwhich are used during boot, but they \ncan be used afterwards for features \nlike volume / power. With these &\nGPIO 14, we can get 3 new buttons."
 		(exclude_from_sim no)
-		(at 340.106 72.136 0)
+		(at 367.03 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
 		(uuid "872480e4-1f7a-42fb-92a6-cc1ccae45320")
-	)
-	(text "Decoupling Caps. Place next to pin 2 on ESP, 0.1 uF closer.\n\n"
-		(exclude_from_sim no)
-		(at 250.952 71.374 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8aaca70f-9c1f-4f36-a594-bebb9e491d39")
 	)
 	(text "Reset pin RC circuit\n"
 		(exclude_from_sim no)
@@ -4410,7 +4399,7 @@
 		(instances
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
-					(page "8")
+					(page "7")
 				)
 			)
 		)
@@ -4516,7 +4505,7 @@
 		(instances
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
-					(page "7")
+					(page "6")
 				)
 			)
 		)
@@ -4728,7 +4717,7 @@
 		(instances
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
-					(page "6")
+					(page "5")
 				)
 			)
 		)
@@ -4834,7 +4823,7 @@
 		(instances
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
-					(page "5")
+					(page "4")
 				)
 			)
 		)
