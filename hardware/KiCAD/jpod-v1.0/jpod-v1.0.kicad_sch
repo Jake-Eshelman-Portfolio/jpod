@@ -1938,7 +1938,7 @@
 	)
 	(wire
 		(pts
-			(xy 487.68 124.46) (xy 487.68 241.3)
+			(xy 487.68 124.46) (xy 487.68 246.38)
 		)
 		(stroke
 			(width 0)
@@ -2004,18 +2004,7 @@
 	)
 	(wire
 		(pts
-			(xy 492.76 246.38) (xy 482.6 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 127 127 127 1)
-		)
-		(uuid "186fad32-e3b6-4f41-9dfd-50b3f7156ffd")
-	)
-	(wire
-		(pts
-			(xy 487.68 241.3) (xy 482.6 241.3)
+			(xy 487.68 246.38) (xy 482.6 246.38)
 		)
 		(stroke
 			(width 0)
@@ -2023,6 +2012,17 @@
 			(color 127 127 127 1)
 		)
 		(uuid "1be31bde-8b77-4e73-87bf-a1f1997e863f")
+	)
+	(wire
+		(pts
+			(xy 485.14 127) (xy 485.14 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 127 127 127 1)
+		)
+		(uuid "1d0bd218-9b4b-4a6a-b30f-9453191dda61")
 	)
 	(wire
 		(pts
@@ -2134,17 +2134,6 @@
 	)
 	(wire
 		(pts
-			(xy 492.76 129.54) (xy 492.76 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 127 127 127 1)
-		)
-		(uuid "39685017-c0ef-46e7-b770-95d61dc4043f")
-	)
-	(wire
-		(pts
 			(xy 454.66 218.44) (xy 459.74 218.44)
 		)
 		(stroke
@@ -2164,17 +2153,6 @@
 			(color 31 119 180 1)
 		)
 		(uuid "3e71ac3d-b159-4265-9459-ecdb235bebbe")
-	)
-	(wire
-		(pts
-			(xy 482.6 127) (xy 490.22 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 127 127 127 1)
-		)
-		(uuid "3eacc890-411c-41a1-8f94-27c45483de72")
 	)
 	(wire
 		(pts
@@ -2567,6 +2545,17 @@
 	)
 	(wire
 		(pts
+			(xy 482.6 127) (xy 485.14 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 127 127 127 1)
+		)
+		(uuid "9d081e6b-39b2-49dc-8504-4f49fb3d3527")
+	)
+	(wire
+		(pts
 			(xy 370.84 182.88) (xy 414.02 182.88)
 		)
 		(stroke
@@ -2629,17 +2618,6 @@
 			(color 31 119 180 1)
 		)
 		(uuid "a56a4eb5-102e-41ee-b504-d4a0fc38ab80")
-	)
-	(wire
-		(pts
-			(xy 490.22 127) (xy 490.22 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 127 127 127 1)
-		)
-		(uuid "a6a879cf-5888-4373-ac3b-f230f62427c6")
 	)
 	(wire
 		(pts
@@ -2824,6 +2802,17 @@
 	)
 	(wire
 		(pts
+			(xy 485.14 243.84) (xy 482.6 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 127 127 127 1)
+		)
+		(uuid "cbc40451-409f-4575-b82a-06357b08f3c8")
+	)
+	(wire
+		(pts
 			(xy 401.32 246.38) (xy 459.74 246.38)
 		)
 		(stroke
@@ -2865,17 +2854,6 @@
 			(color 140 86 75 1)
 		)
 		(uuid "d881c598-1f92-4825-a827-a9d96e7b6fe0")
-	)
-	(wire
-		(pts
-			(xy 482.6 129.54) (xy 492.76 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 127 127 127 1)
-		)
-		(uuid "da258a32-0acb-4bbd-b3fa-88567466871a")
 	)
 	(wire
 		(pts
@@ -2929,17 +2907,6 @@
 			(color 31 119 180 1)
 		)
 		(uuid "ed1d0920-fda7-49c7-aef7-14edeb1f6b0c")
-	)
-	(wire
-		(pts
-			(xy 490.22 243.84) (xy 482.6 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 127 127 127 1)
-		)
-		(uuid "f778380f-27b4-4628-b581-bee85858a91d")
 	)
 	(wire
 		(pts
@@ -3044,16 +3011,6 @@
 		)
 		(uuid "28bbcbfa-129d-491d-9963-1ffb29cb43b7")
 	)
-	(label "USB_DN"
-		(at 485.14 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "408baa61-ce66-40c6-a179-54402b90a9a8")
-	)
 	(label "LCD_CS"
 		(at 378.46 170.18 0)
 		(effects
@@ -3093,16 +3050,6 @@
 			(justify left bottom)
 		)
 		(uuid "89692035-b096-4dab-b589-69e2d7d76236")
-	)
-	(label "USB_DP"
-		(at 485.14 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8a6e02d6-d464-42fc-9e11-4f1e7e9f2fcb")
 	)
 	(label "ESP_IO0"
 		(at 378.46 142.24 0)
@@ -4344,29 +4291,19 @@
 				(justify left)
 			)
 		)
-		(pin "USB_DN" input
-			(at 482.6 246.38 0)
-			(uuid "f1c37f75-92ee-46f9-a17c-17424b3ca54c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "USB_DP" input
-			(at 482.6 243.84 0)
-			(uuid "346dd366-49f0-4898-b254-4db95019a676")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "VSYS" input
-			(at 482.6 241.3 0)
+			(at 482.6 246.38 0)
 			(uuid "df733cb8-46ce-4a64-9e27-433150ae82aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VBUS" input
+			(at 482.6 243.84 0)
+			(uuid "15d6d752-00dc-4acd-a088-6a8fe7bee034")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4662,29 +4599,19 @@
 				(justify left)
 			)
 		)
-		(pin "USB_DN" input
-			(at 482.6 129.54 0)
-			(uuid "6a6763fe-1a1a-42cb-8c28-3810ced03d5d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "USB_DP" input
-			(at 482.6 127 0)
-			(uuid "89ee60fc-0157-44d2-bbe9-6c80f4df2c21")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "VSYS" input
 			(at 482.6 124.46 0)
 			(uuid "c3b986e3-5fe4-49a1-9b8f-e72a554ac7cb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VBUS" input
+			(at 482.6 127 0)
+			(uuid "4147941a-2003-407f-af80-d177a38f6313")
 			(effects
 				(font
 					(size 1.27 1.27)
