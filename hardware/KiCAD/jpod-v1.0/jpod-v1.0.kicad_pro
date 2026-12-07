@@ -273,6 +273,14 @@
         "BAT_2 and BAT_3 are bidirectional  since they charge and output battery"
       ],
       [
+        "pin_to_pin|2740660|1680210|6a28b7a7-935f-4a85-bf5b-c201d7f198b4|29643c45-71e0-4161-9db3-d9b7b6ba403c|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9",
+        "these are bidirectional because they are for the battery"
+      ],
+      [
+        "pin_to_pin|2740660|1705610|048d1b53-733a-4e69-9f83-3242ff4ab4c0|29643c45-71e0-4161-9db3-d9b7b6ba403c|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9",
+        "these are bidirection because they are for the battery"
+      ],
+      [
         "pin_to_pin|2740660|1705610|74592c19-2a35-401f-b44b-ef40a2755665|a18f3f7a-2512-45e1-857c-21c819f9c7eb|||",
         "BAT_2 and BAT_3 are bidirectional since they charge and output battery"
       ]
