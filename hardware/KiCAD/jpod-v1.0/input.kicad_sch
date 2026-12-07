@@ -1055,125 +1055,60 @@
 		)
 		(uuid "ede6c673-1121-4c6a-8bf2-f95d31d7d2f9")
 	)
-	(global_label "BTN_SEL"
-		(shape input)
-		(at 246.38 85.09 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1129c1d3-0ae2-4aed-ad49-b55926d3a23e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 257.2875 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "BTN_UP"
-		(shape input)
-		(at 114.3 85.09 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "17a0315b-200a-4979-b4ce-2655e05ce67b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.4214 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "BTN_RIGHT"
+	(hierarchical_label "BTN_RIGHT"
 		(shape input)
 		(at 213.36 85.09 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "3dd8565e-fded-44f8-a49b-e30f16a3ef8a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 226.3238 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "22fe3bc0-a951-4a31-a0b0-b756ff748c27")
 	)
-	(global_label "BTN_LEFT"
+	(hierarchical_label "BTN_UP"
+		(shape input)
+		(at 114.3 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3b0fa830-2a3f-4797-8e87-4212d4ba212b")
+	)
+	(hierarchical_label "BTN_LEFT"
 		(shape input)
 		(at 180.34 85.09 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "a3cde50c-c614-435d-8881-bb8ac591543f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 192.0942 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "529cc831-7b6d-4610-97fa-c434ab9614de")
 	)
-	(global_label "BTN_DOWN"
+	(hierarchical_label "BTN_SEL"
+		(shape input)
+		(at 246.38 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "74847681-092d-4938-a418-c1960da0b371")
+	)
+	(hierarchical_label "BTN_DOWN"
 		(shape input)
 		(at 147.32 85.09 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "bda1ac1a-02ee-430d-95da-ccf29653f2a2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.2233 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "f5cdab15-3cd2-4abf-9a5f-40aa9be6f1c2")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1245,7 +1180,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0126")
 					(unit 1)
 				)
@@ -1263,7 +1198,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2a0c599a-3c95-4538-803a-566f5b0107fe")
-		(property "Reference" "R26"
+		(property "Reference" "R3"
 			(at 163.068 80.137 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1323,8 +1258,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "R26")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -1400,7 +1335,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0107")
 					(unit 1)
 				)
@@ -1477,7 +1412,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0128")
 					(unit 1)
 				)
@@ -1495,7 +1430,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4373c17d-4ea4-4b71-be48-71b5304b3f81")
-		(property "Reference" "R29"
+		(property "Reference" "R4"
 			(at 196.215 82.804 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1555,8 +1490,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "R29")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -1574,7 +1509,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "62a64c22-f8e2-4f0e-920e-441e0a3f080d")
-		(property "Reference" "SW_Up2"
+		(property "Reference" "SW_Up1"
 			(at 91.313 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1655,8 +1590,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "SW_Up2")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "SW_Up1")
 					(unit 1)
 				)
 			)
@@ -1673,7 +1608,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7bdcf52b-4687-4213-822f-bbcdebb45963")
-		(property "Reference" "R27"
+		(property "Reference" "R2"
 			(at 130.302 82.677 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1733,8 +1668,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "R27")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -1751,7 +1686,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7cce88f0-5acf-4dcb-90d6-cdc28a761a0f")
-		(property "Reference" "R28"
+		(property "Reference" "R1"
 			(at 97.409 82.677 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1811,8 +1746,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "R28")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -1888,7 +1823,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0106")
 					(unit 1)
 				)
@@ -1965,7 +1900,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0105")
 					(unit 1)
 				)
@@ -2043,7 +1978,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0131")
 					(unit 1)
 				)
@@ -2120,7 +2055,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0129")
 					(unit 1)
 				)
@@ -2197,7 +2132,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0127")
 					(unit 1)
 				)
@@ -2216,7 +2151,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9f82fd48-535d-4e04-bbf6-43a4b48732c3")
-		(property "Reference" "SW_Down2"
+		(property "Reference" "SW_Down1"
 			(at 124.714 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2297,8 +2232,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "SW_Down2")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "SW_Down1")
 					(unit 1)
 				)
 			)
@@ -2316,7 +2251,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c37239f0-6a33-4bed-af3f-08938e88486a")
-		(property "Reference" "SW_Right2"
+		(property "Reference" "SW_Right1"
 			(at 188.087 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2396,8 +2331,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "SW_Right2")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "SW_Right1")
 					(unit 1)
 				)
 			)
@@ -2415,7 +2350,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c7cfe3cd-55bf-4afd-9a5e-5183d71363bf")
-		(property "Reference" "SW_Left2"
+		(property "Reference" "SW_Left1"
 			(at 157.734 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2496,8 +2431,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "SW_Left2")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "SW_Left1")
 					(unit 1)
 				)
 			)
@@ -2573,7 +2508,7 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
 					(reference "#PWR0130")
 					(unit 1)
 				)
@@ -2592,7 +2527,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ecb5dba0-ca02-44f9-863d-55a0a7546e35")
-		(property "Reference" "SW_Sel2"
+		(property "Reference" "SW_Sel1"
 			(at 223.647 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2673,8 +2608,8 @@
 		)
 		(instances
 			(project "jpod-v1.0"
-				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/6162b6ba-0622-459d-a9a4-375df3b89d1d"
-					(reference "SW_Sel2")
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/70a5d776-e658-43bc-b974-650cad9fec50/7a56ccef-18bd-41b4-8d84-12a148010136"
+					(reference "SW_Sel1")
 					(unit 1)
 				)
 			)
