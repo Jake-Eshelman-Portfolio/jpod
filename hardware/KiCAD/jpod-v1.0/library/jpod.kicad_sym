@@ -1517,8 +1517,8 @@
 		)
 		(symbol "CP2102N-A02-GQFN24R_0_0"
 			(rectangle
-				(start -17.78 -25.4)
-				(end 17.78 22.86)
+				(start -17.78 22.86)
+				(end 17.78 -40.64)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -1528,7 +1528,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 7.62 180)
+				(at 22.86 -2.54 180)
 				(length 5.08)
 				(name "~{RI}/CLK"
 					(effects
@@ -1546,7 +1546,7 @@
 				)
 			)
 			(pin power_in line
-				(at 22.86 -20.32 180)
+				(at -10.16 -45.72 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -1564,7 +1564,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -22.86 7.62 0)
+				(at 22.86 12.7 180)
 				(length 5.08)
 				(name "D+"
 					(effects
@@ -1582,7 +1582,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -22.86 5.08 0)
+				(at 22.86 2.54 180)
 				(length 5.08)
 				(name "D-"
 					(effects
@@ -1600,7 +1600,7 @@
 				)
 			)
 			(pin power_in line
-				(at 22.86 17.78 180)
+				(at -5.08 27.94 270)
 				(length 5.08)
 				(name "VIO"
 					(effects
@@ -1618,7 +1618,7 @@
 				)
 			)
 			(pin power_in line
-				(at 22.86 20.32 180)
+				(at -7.62 27.94 270)
 				(length 5.08)
 				(name "VDD"
 					(effects
@@ -1636,7 +1636,7 @@
 				)
 			)
 			(pin input line
-				(at -22.86 15.24 0)
+				(at -10.16 27.94 270)
 				(length 5.08)
 				(name "VREGIN"
 					(effects
@@ -1654,7 +1654,7 @@
 				)
 			)
 			(pin input line
-				(at -22.86 10.16 0)
+				(at -22.86 12.7 0)
 				(length 5.08)
 				(name "VBUS"
 					(effects
@@ -1672,7 +1672,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 12.7 180)
+				(at 0 27.94 270)
 				(length 5.08)
 				(name "~{RST}"
 					(effects
@@ -1690,7 +1690,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -12.7 180)
+				(at 22.86 -5.08 180)
 				(length 5.08)
 				(name "GPIO.3/WAKEUP"
 					(effects
@@ -1708,7 +1708,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -10.16 180)
+				(at 22.86 -7.62 180)
 				(length 5.08)
 				(name "GPIO.2/RS485"
 					(effects
@@ -1726,7 +1726,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -7.62 180)
+				(at 22.86 -10.16 180)
 				(length 5.08)
 				(name "GPIO.1/RXT"
 					(effects
@@ -1744,7 +1744,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -5.08 180)
+				(at 22.86 -12.7 180)
 				(length 5.08)
 				(name "GPIO.0/TXT"
 					(effects
@@ -1762,7 +1762,7 @@
 				)
 			)
 			(pin output line
-				(at 22.86 0 180)
+				(at 22.86 -15.24 180)
 				(length 5.08)
 				(name "SUSPENDB"
 					(effects
@@ -1780,7 +1780,7 @@
 				)
 			)
 			(pin output line
-				(at 22.86 2.54 180)
+				(at 22.86 -17.78 180)
 				(length 5.08)
 				(name "SUSPEND"
 					(effects
@@ -1798,7 +1798,7 @@
 				)
 			)
 			(pin input line
-				(at -22.86 0 0)
+				(at 22.86 -20.32 180)
 				(length 5.08)
 				(name "~{CTS}"
 					(effects
@@ -1816,7 +1816,7 @@
 				)
 			)
 			(pin output line
-				(at -22.86 -2.54 0)
+				(at -22.86 -10.16 0)
 				(length 5.08)
 				(name "~{RTS}"
 					(effects
@@ -1834,7 +1834,7 @@
 				)
 			)
 			(pin input line
-				(at -22.86 -15.24 0)
+				(at -22.86 -5.08 0)
 				(length 5.08)
 				(name "RXD"
 					(effects
@@ -1852,7 +1852,7 @@
 				)
 			)
 			(pin output line
-				(at -22.86 -17.78 0)
+				(at -22.86 -2.54 0)
 				(length 5.08)
 				(name "TXD"
 					(effects
@@ -1870,7 +1870,7 @@
 				)
 			)
 			(pin input line
-				(at -22.86 -5.08 0)
+				(at 22.86 -22.86 180)
 				(length 5.08)
 				(name "~{DSR}"
 					(effects
@@ -1888,7 +1888,7 @@
 				)
 			)
 			(pin output line
-				(at -22.86 -10.16 0)
+				(at -22.86 -30.48 0)
 				(length 5.08)
 				(name "~{DTR}"
 					(effects
@@ -1906,7 +1906,7 @@
 				)
 			)
 			(pin input line
-				(at -22.86 -7.62 0)
+				(at 22.86 -25.4 180)
 				(length 5.08)
 				(name "~{DCD}"
 					(effects
@@ -1924,7 +1924,7 @@
 				)
 			)
 			(pin power_in line
-				(at 22.86 -22.86 180)
+				(at -7.62 -45.72 90)
 				(length 5.08)
 				(name "GND__1"
 					(effects
@@ -2060,7 +2060,7 @@
 		(symbol "DM3AT-SF-PEJM5_0_0"
 			(rectangle
 				(start -10.16 20.32)
-				(end 10.16 -27.94)
+				(end 17.78 -22.86)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -2182,7 +2182,7 @@
 				)
 			)
 			(pin power_in line
-				(at 15.24 17.78 180)
+				(at 22.86 17.78 180)
 				(length 5.08)
 				(name "VDD"
 					(effects
@@ -2218,7 +2218,7 @@
 				)
 			)
 			(pin power_in line
-				(at 15.24 -17.78 180)
+				(at 5.08 -27.94 90)
 				(length 5.08)
 				(name "VSS"
 					(effects
@@ -2272,7 +2272,7 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 -15.24 0)
+				(at 0 -27.94 90)
 				(length 5.08)
 				(name "SHIELD"
 					(effects
@@ -2290,7 +2290,7 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 -17.78 0)
+				(at 2.54 -27.94 90)
 				(length 5.08)
 				(name "SHIELD__1"
 					(effects
@@ -2308,7 +2308,7 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 -20.32 0)
+				(at 7.62 -27.94 90)
 				(length 5.08)
 				(name "SHIELD__2"
 					(effects
@@ -2326,7 +2326,7 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 -22.86 0)
+				(at 10.16 -27.94 90)
 				(length 5.08)
 				(name "SHIELD__3"
 					(effects
@@ -6304,8 +6304,8 @@
 		)
 		(symbol "USB4105-GF-A_0_0"
 			(rectangle
-				(start -15.24 -25.4)
-				(end 15.24 12.7)
+				(start -15.24 12.7)
+				(end 15.24 -25.4)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -6315,7 +6315,7 @@
 				)
 			)
 			(pin power_in line
-				(at 20.32 -10.16 180)
+				(at -7.62 -30.48 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -6333,7 +6333,7 @@
 				)
 			)
 			(pin power_in line
-				(at 20.32 10.16 180)
+				(at -7.62 17.78 270)
 				(length 5.08)
 				(name "VBUS"
 					(effects
@@ -6351,7 +6351,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -20.32 5.08 0)
+				(at -20.32 2.54 0)
 				(length 5.08)
 				(name "CC1"
 					(effects
@@ -6369,7 +6369,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -20.32 2.54 0)
+				(at 20.32 2.54 180)
 				(length 5.08)
 				(name "DP1"
 					(effects
@@ -6387,7 +6387,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -20.32 0 0)
+				(at 20.32 -7.62 180)
 				(length 5.08)
 				(name "DN1"
 					(effects
@@ -6405,7 +6405,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -20.32 -2.54 0)
+				(at -20.32 -7.62 0)
 				(length 5.08)
 				(name "SBU1"
 					(effects
@@ -6423,7 +6423,7 @@
 				)
 			)
 			(pin power_in line
-				(at 20.32 -12.7 180)
+				(at -5.08 -30.48 90)
 				(length 5.08)
 				(name "GND__1"
 					(effects
@@ -6441,7 +6441,7 @@
 				)
 			)
 			(pin power_in line
-				(at 20.32 7.62 180)
+				(at -5.08 17.78 270)
 				(length 5.08)
 				(name "VBUS__1"
 					(effects
@@ -6459,7 +6459,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 20.32 2.54 180)
+				(at -20.32 0 0)
 				(length 5.08)
 				(name "CC2"
 					(effects
@@ -6495,7 +6495,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 20.32 -2.54 180)
+				(at 20.32 -10.16 180)
 				(length 5.08)
 				(name "DN2"
 					(effects
@@ -6513,7 +6513,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 20.32 -5.08 180)
+				(at -20.32 -10.16 0)
 				(length 5.08)
 				(name "SBU2"
 					(effects
@@ -6531,7 +6531,7 @@
 				)
 			)
 			(pin power_in line
-				(at 20.32 -15.24 180)
+				(at -2.54 -30.48 90)
 				(length 5.08)
 				(name "SHELL_GND"
 					(effects
@@ -6549,7 +6549,7 @@
 				)
 			)
 			(pin power_in line
-				(at 20.32 -17.78 180)
+				(at 0 -30.48 90)
 				(length 5.08)
 				(name "SHELL_GND__1"
 					(effects
@@ -6567,7 +6567,7 @@
 				)
 			)
 			(pin power_in line
-				(at 20.32 -20.32 180)
+				(at 2.54 -30.48 90)
 				(length 5.08)
 				(name "SHELL_GND__2"
 					(effects
@@ -6585,7 +6585,7 @@
 				)
 			)
 			(pin power_in line
-				(at 20.32 -22.86 180)
+				(at 5.08 -30.48 90)
 				(length 5.08)
 				(name "SHELL_GND__3"
 					(effects
