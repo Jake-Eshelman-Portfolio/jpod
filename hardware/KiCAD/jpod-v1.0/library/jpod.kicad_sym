@@ -2582,7 +2582,7 @@
 		(symbol "ESP32-WROVER-E-N16R8_0_0"
 			(rectangle
 				(start 7.62 5.08)
-				(end 55.88 -86.36)
+				(end 55.88 -88.9)
 				(stroke
 					(width 0.1524)
 					(type default)
@@ -2592,7 +2592,7 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 -91.44 90)
+				(at 2.54 -48.26 0)
 				(length 5.08)
 				(name "GND_2"
 					(effects
@@ -2646,7 +2646,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -30.48 180)
+				(at 45.72 -93.98 90)
 				(length 5.08)
 				(name "SENSOR_VP"
 					(effects
@@ -2664,7 +2664,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -33.02 180)
+				(at 43.18 -93.98 90)
 				(length 5.08)
 				(name "SENSOR_VN"
 					(effects
@@ -2682,7 +2682,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -25.4 180)
+				(at 50.8 -93.98 90)
 				(length 5.08)
 				(name "IO34"
 					(effects
@@ -2700,7 +2700,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -27.94 180)
+				(at 48.26 -93.98 90)
 				(length 5.08)
 				(name "IO35"
 					(effects
@@ -2718,7 +2718,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -35.56 180)
+				(at 40.64 -93.98 90)
 				(length 5.08)
 				(name "IO32"
 					(effects
@@ -2844,7 +2844,7 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 -91.44 90)
+				(at 2.54 -50.8 0)
 				(length 5.08)
 				(name "GND_3"
 					(effects
@@ -3258,7 +3258,7 @@
 				)
 			)
 			(pin passive line
-				(at 20.32 -91.44 90)
+				(at 2.54 -53.34 0)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -3276,7 +3276,7 @@
 				)
 			)
 			(pin passive line
-				(at 22.86 -91.44 90)
+				(at 2.54 -55.88 0)
 				(length 5.08)
 				(name "EPAD_2"
 					(effects
@@ -3294,7 +3294,7 @@
 				)
 			)
 			(pin passive line
-				(at 25.4 -91.44 90)
+				(at 2.54 -58.42 0)
 				(length 5.08)
 				(name "EPAD_3"
 					(effects
@@ -3312,7 +3312,7 @@
 				)
 			)
 			(pin passive line
-				(at 27.94 -91.44 90)
+				(at 2.54 -60.96 0)
 				(length 5.08)
 				(name "EPAD_4"
 					(effects
@@ -3330,7 +3330,7 @@
 				)
 			)
 			(pin passive line
-				(at 30.48 -91.44 90)
+				(at 2.54 -63.5 0)
 				(length 5.08)
 				(name "EPAD_5"
 					(effects
@@ -3348,7 +3348,7 @@
 				)
 			)
 			(pin passive line
-				(at 33.02 -91.44 90)
+				(at 2.54 -66.04 0)
 				(length 5.08)
 				(name "EPAD_6"
 					(effects
@@ -3366,7 +3366,7 @@
 				)
 			)
 			(pin passive line
-				(at 35.56 -91.44 90)
+				(at 2.54 -68.58 0)
 				(length 5.08)
 				(name "EPAD_7"
 					(effects
@@ -3384,7 +3384,7 @@
 				)
 			)
 			(pin passive line
-				(at 38.1 -91.44 90)
+				(at 2.54 -71.12 0)
 				(length 5.08)
 				(name "EPAD_8"
 					(effects
@@ -3402,7 +3402,7 @@
 				)
 			)
 			(pin passive line
-				(at 40.64 -91.44 90)
+				(at 2.54 -73.66 0)
 				(length 5.08)
 				(name "EPAD_9"
 					(effects
@@ -3420,7 +3420,7 @@
 				)
 			)
 			(pin passive line
-				(at 43.18 -91.44 90)
+				(at 2.54 -76.2 0)
 				(length 5.08)
 				(name "EPAD"
 					(effects
