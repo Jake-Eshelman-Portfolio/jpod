@@ -4982,7 +4982,7 @@
 		(symbol "TLV320DAC3100IRHBT_0_0"
 			(rectangle
 				(start -12.7 35.56)
-				(end 111.76 -10.16)
+				(end 114.3 -35.56)
 				(stroke
 					(width 0.41)
 					(type default)
@@ -4992,7 +4992,7 @@
 				)
 			)
 			(pin power_in line
-				(at -2.54 -15.24 90)
+				(at -2.54 -40.64 90)
 				(length 5.08)
 				(name "IOVSS"
 					(effects
@@ -5010,7 +5010,7 @@
 				)
 			)
 			(pin power_in line
-				(at -2.54 40.64 270)
+				(at 22.86 40.64 270)
 				(length 5.08)
 				(name "IOVDD"
 					(effects
@@ -5028,7 +5028,7 @@
 				)
 			)
 			(pin power_in line
-				(at 22.86 40.64 270)
+				(at -2.54 40.64 270)
 				(length 5.08)
 				(name "DVDD"
 					(effects
@@ -5046,7 +5046,7 @@
 				)
 			)
 			(pin input line
-				(at 116.84 2.54 180)
+				(at -17.78 0 0)
 				(length 5.08)
 				(name "DIN"
 					(effects
@@ -5064,7 +5064,7 @@
 				)
 			)
 			(pin input clock
-				(at 116.84 5.08 180)
+				(at -17.78 2.54 0)
 				(length 5.08)
 				(name "WCLK"
 					(effects
@@ -5082,7 +5082,7 @@
 				)
 			)
 			(pin input clock
-				(at 116.84 7.62 180)
+				(at -17.78 5.08 0)
 				(length 5.08)
 				(name "BCLK"
 					(effects
@@ -5100,7 +5100,7 @@
 				)
 			)
 			(pin input clock
-				(at 20.32 -15.24 90)
+				(at -17.78 -2.54 0)
 				(length 5.08)
 				(name "MCLK"
 					(effects
@@ -5154,7 +5154,7 @@
 				)
 			)
 			(pin input line
-				(at 25.4 -15.24 90)
+				(at 15.24 -40.64 90)
 				(length 5.08)
 				(name "VOL/MICDET"
 					(effects
@@ -5172,7 +5172,7 @@
 				)
 			)
 			(pin output line
-				(at 40.64 -15.24 90)
+				(at 119.38 17.78 180)
 				(length 5.08)
 				(name "MICBIAS"
 					(effects
@@ -5190,7 +5190,7 @@
 				)
 			)
 			(pin input line
-				(at 33.02 -15.24 90)
+				(at 119.38 22.86 180)
 				(length 5.08)
 				(name "AIN1"
 					(effects
@@ -5208,7 +5208,7 @@
 				)
 			)
 			(pin input line
-				(at 35.56 -15.24 90)
+				(at 119.38 20.32 180)
 				(length 5.08)
 				(name "AIN2"
 					(effects
@@ -5226,7 +5226,7 @@
 				)
 			)
 			(pin power_in line
-				(at 2.54 -15.24 90)
+				(at 2.54 -40.64 90)
 				(length 5.08)
 				(name "AVSS"
 					(effects
@@ -5262,7 +5262,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0 -15.24 90)
+				(at 0 -40.64 90)
 				(length 5.08)
 				(name "DVSS"
 					(effects
@@ -5280,7 +5280,7 @@
 				)
 			)
 			(pin output line
-				(at 45.72 -15.24 90)
+				(at 119.38 10.16 180)
 				(length 5.08)
 				(name "SPKM"
 					(effects
@@ -5298,7 +5298,7 @@
 				)
 			)
 			(pin power_in line
-				(at 7.62 -15.24 90)
+				(at 7.62 -40.64 90)
 				(length 5.08)
 				(name "SPKVSS"
 					(effects
@@ -5334,7 +5334,7 @@
 				)
 			)
 			(pin output line
-				(at 43.18 -15.24 90)
+				(at 119.38 12.7 180)
 				(length 5.08)
 				(name "SPKP"
 					(effects
@@ -5352,7 +5352,7 @@
 				)
 			)
 			(pin output line
-				(at 50.8 -15.24 90)
+				(at 119.38 5.08 180)
 				(length 5.08)
 				(name "SPKM__1"
 					(effects
@@ -5388,7 +5388,7 @@
 				)
 			)
 			(pin power_in line
-				(at 10.16 -15.24 90)
+				(at 10.16 -40.64 90)
 				(length 5.08)
 				(name "SPKVSS__1"
 					(effects
@@ -5406,7 +5406,7 @@
 				)
 			)
 			(pin output line
-				(at 48.26 -15.24 90)
+				(at 119.38 7.62 180)
 				(length 5.08)
 				(name "SPKP__1"
 					(effects
@@ -5424,7 +5424,7 @@
 				)
 			)
 			(pin output line
-				(at 116.84 15.24 180)
+				(at -17.78 -15.24 0)
 				(length 5.08)
 				(name "HPL"
 					(effects
@@ -5460,7 +5460,7 @@
 				)
 			)
 			(pin power_in line
-				(at 5.08 -15.24 90)
+				(at 5.08 -40.64 90)
 				(length 5.08)
 				(name "HPVSS"
 					(effects
@@ -5478,7 +5478,7 @@
 				)
 			)
 			(pin output line
-				(at 116.84 22.86 180)
+				(at -17.78 -22.86 0)
 				(length 5.08)
 				(name "HPR"
 					(effects
@@ -5496,7 +5496,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 15.24 0)
+				(at -17.78 12.7 0)
 				(length 5.08)
 				(name "~{RESET}"
 					(effects
@@ -5514,7 +5514,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 38.1 -15.24 90)
+				(at 119.38 15.24 180)
 				(length 5.08)
 				(name "GPIO1"
 					(effects
@@ -5532,7 +5532,7 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 -15.24 90)
+				(at 12.7 -40.64 90)
 				(length 5.08)
 				(name "EP"
 					(effects
