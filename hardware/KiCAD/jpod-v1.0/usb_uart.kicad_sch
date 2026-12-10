@@ -2933,39 +2933,6 @@
 		)
 		(uuid "10456182-b094-441a-bab3-eec6bd93d950")
 	)
-	(text "Double check this and vsys with switch and uart"
-		(exclude_from_sim no)
-		(at 180.34 95.25 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6541c9cd-b21f-4255-a87f-aba9668bba4e")
-	)
-	(text "References from ESP TX to UART RX"
-		(exclude_from_sim no)
-		(at 182.88 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "99f11abb-763e-4271-b267-1d553f6bed84")
-	)
-	(text "References from ESP RX to UART TX"
-		(exclude_from_sim no)
-		(at 182.88 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e0d3bf28-b118-44eb-8740-2cfe854a0fda")
-	)
 	(junction
 		(at 60.96 134.62)
 		(diameter 0)
@@ -3644,7 +3611,7 @@
 		)
 		(uuid "960018e2-f59f-43c2-a073-0707d5c68786")
 	)
-	(hierarchical_label "VSYS"
+	(hierarchical_label "VBUS"
 		(shape input)
 		(at 199.39 101.6 0)
 		(effects
@@ -3653,7 +3620,7 @@
 			)
 			(justify left)
 		)
-		(uuid "def0933a-3de6-45e4-a3ca-8143561ba396")
+		(uuid "be243634-5712-4585-8c89-045bd8cbe756")
 	)
 	(symbol
 		(lib_id "power:+3V3")

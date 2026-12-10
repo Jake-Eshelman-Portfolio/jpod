@@ -2905,7 +2905,7 @@
 	)
 	(text "BAT_2 and BAT_3 are bidirectional \nsince they charge/output battery\nIgnore warning."
 		(exclude_from_sim no)
-		(at 215.9 121.92 0)
+		(at 120.396 77.724 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3876,6 +3876,16 @@
 		)
 		(uuid "241dbf1e-fdb8-4c36-9a4e-bcdf22b7eb16")
 	)
+	(label "VSYS"
+		(at 129.54 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3f26f940-67d6-4e1c-b3a8-7e92a56fed5a")
+	)
 	(label "FB"
 		(at 299.72 93.98 0)
 		(effects
@@ -3978,17 +3988,6 @@
 			(justify right)
 		)
 		(uuid "85c72ed0-5e61-4e4f-a4f0-b4d81972a77a")
-	)
-	(hierarchical_label "VSYS"
-		(shape input)
-		(at 129.54 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b8ecb9cb-45c7-4d54-be34-119d5d0e033c")
 	)
 	(hierarchical_label "VBUS"
 		(shape input)
