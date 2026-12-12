@@ -5,6 +5,129 @@
 	(uuid "fe0bce3a-a767-4e31-862a-b17ba66674e9")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -2933,6 +3056,50 @@
 		)
 		(uuid "10456182-b094-441a-bab3-eec6bd93d950")
 	)
+	(text "AI CHECK NOTES ([n] = marker next to the part). Safe to delete.\n[1] PROBLEM: /TX (U1.35 TXD0 -> U14.20 RXD) has no series resistor;\n    Espressif recommends 499 Ohm on U0TXD (ESP32 HW guide 1.3.7). (see\n    KiCad-Tools/ai_auditor/audit/reviews/2026-12-09-usb-uart.md,\n    tx-series-resistor)\n[2] Q16: PROBLEM: No test pads or BOOT button on IO0/EN/TX/RX; pinmap.md\n    asks for test pads as a manual-flash fallback. (see\n    KiCad-Tools/ai_auditor/audit/reviews/2026-12-09-usb-uart.md,\n    manual-flash-fallback)\n[3] U14 pin 5 VIO (net +3V3): PROBLEM: CP2102N DS p6: 4.7 uF + 0.1 uF\n    required per power pin; VIO has no pair of its own (C42/C43 serve\n    VDD/VREGIN). (see\n    KiCad-Tools/ai_auditor/audit/reviews/2026-12-09-usb-uart.md,\n    u14-vio-bypass)\n[4] R56: PROBLEM: CP2102N DS p5 recommends 1 kOhm on RSTb; R56 is 2K.\n    (see KiCad-Tools/ai_auditor/audit/reviews/2026-12-09-usb-uart.md,\n    u14-rst)"
+		(exclude_from_sim no)
+		(at 15.24 15.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c4ecc4ec-5882-46cc-87cb-000000000000")
+	)
+	(text "[2]"
+		(exclude_from_sim no)
+		(at 241.3 121.9199 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify bottom)
+		)
+		(uuid "c4ecc4ec-5882-46cc-87cb-000000000002")
+	)
+	(text "[3]"
+		(exclude_from_sim no)
+		(at 134.62 156.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify bottom)
+		)
+		(uuid "c4ecc4ec-5882-46cc-87cb-000000000003")
+	)
+	(text "[4]"
+		(exclude_from_sim no)
+		(at 154.305 77.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify bottom)
+		)
+		(uuid "c4ecc4ec-5882-46cc-87cb-000000000004")
+	)
 	(junction
 		(at 60.96 134.62)
 		(diameter 0)
@@ -2998,6 +3165,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7231deb5-b596-4e2c-889d-032696d5f2c7")
+	)
+	(junction
+		(at 74.93 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "73abaa54-e210-48b2-9443-3098aedc80f0")
 	)
 	(junction
 		(at 81.28 111.76)
@@ -3257,6 +3430,16 @@
 	)
 	(wire
 		(pts
+			(xy 74.93 81.28) (xy 88.9 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c3e4b61-a8bc-4a6c-9e47-ece86d9c3537")
+	)
+	(wire
+		(pts
 			(xy 81.28 114.3) (xy 81.28 111.76)
 		)
 		(stroke
@@ -3447,7 +3630,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 81.28) (xy 88.9 81.28)
+			(xy 63.5 81.28) (xy 74.93 81.28)
 		)
 		(stroke
 			(width 0)
@@ -6171,6 +6354,85 @@
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/623d6aa8-0748-4ec9-8e2f-2170321e4215"
 					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 74.93 81.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "da4ff557-7dc4-4ce8-8a84-b230e58707e6")
+		(property "Reference" "TP2"
+			(at 77.47 76.7079 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 77.47 79.2479 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 80.01 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 74.93 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "87d36696-0f10-46b0-97f9-df9fdc43e797")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/623d6aa8-0748-4ec9-8e2f-2170321e4215"
+					(reference "TP2")
 					(unit 1)
 				)
 			)

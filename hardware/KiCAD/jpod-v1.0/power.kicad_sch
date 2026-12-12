@@ -5,6 +5,129 @@
 	(uuid "3dd23593-8e2b-424b-b32c-a7f13bc994fc")
 	(paper "A3")
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -2925,7 +3048,7 @@
 		)
 		(uuid "4b386f9d-d407-46ac-97dd-598c6e9c6476")
 	)
-	(text "Iset: 1A, K = 890 R = 887 Ichrg = K_Iset/R_Iset\nIlim: 1.5A, k = 1610 R = 1.07K. Ilim = K/R"
+	(text "Iset: 1A, K = 890 R = 887 Ichrg = K_Iset/R_Iset\nIlim: 1.5A, k = 1341 R = 1.20K. Ilim = K/R"
 		(exclude_from_sim no)
 		(at 64.77 104.14 0)
 		(effects
@@ -3086,6 +3209,12 @@
 		(uuid "78efe02b-cd6a-49aa-bbae-1f8aece1d4a0")
 	)
 	(junction
+		(at 139.7 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7966fd37-0fb3-4b75-a7f2-a35cbdd17801")
+	)
+	(junction
 		(at 167.64 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3128,6 +3257,12 @@
 		(uuid "9ffc367e-624c-414a-9268-9e7edb69dfcf")
 	)
 	(junction
+		(at 304.8 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a76fb64c-0a8d-4dd9-b021-b54abf21fa45")
+	)
+	(junction
 		(at 157.48 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3138,6 +3273,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c013825f-ce90-4500-8fad-8a5ffe3ae28d")
+	)
+	(junction
+		(at 147.32 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c1a672c2-e795-417d-876b-f37474734d0f")
 	)
 	(junction
 		(at 139.7 86.36)
@@ -3515,6 +3656,16 @@
 	)
 	(wire
 		(pts
+			(xy 147.32 86.36) (xy 139.7 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d6e6b97-7212-474d-8f6e-f264bad944cc")
+	)
+	(wire
+		(pts
 			(xy 69.85 101.6) (xy 69.85 109.22)
 		)
 		(stroke
@@ -3525,7 +3676,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 86.36) (xy 312.42 86.36)
+			(xy 297.18 86.36) (xy 304.8 86.36)
 		)
 		(stroke
 			(width 0)
@@ -3545,7 +3696,7 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 86.36) (xy 139.7 86.36)
+			(xy 153.67 86.36) (xy 147.32 86.36)
 		)
 		(stroke
 			(width 0)
@@ -3592,6 +3743,16 @@
 			(type default)
 		)
 		(uuid "902801d9-7787-4094-8167-eddc4a09dc88")
+	)
+	(wire
+		(pts
+			(xy 139.7 101.6) (xy 132.08 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92ef3b99-7ffc-46a8-afc4-efc251e4f291")
 	)
 	(wire
 		(pts
@@ -3645,7 +3806,7 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 101.6) (xy 132.08 101.6)
+			(xy 157.48 101.6) (xy 139.7 101.6)
 		)
 		(stroke
 			(width 0)
@@ -3714,6 +3875,16 @@
 			(color 227 119 194 1)
 		)
 		(uuid "cff3a080-a549-480e-b69b-927ee094fdc1")
+	)
+	(wire
+		(pts
+			(xy 304.8 86.36) (xy 312.42 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3448701-aa94-4a52-af09-a6e07224aaf3")
 	)
 	(wire
 		(pts
@@ -4153,6 +4324,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 304.8 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0cde63d6-385a-4e2a-9a99-96e813ae30af")
+		(property "Reference" "TP3"
+			(at 307.34 81.7879 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 307.34 84.3279 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 309.88 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 304.8 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4d05f3bb-029e-4ae0-ad16-bc7953cb07d0")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 69.85 121.92 0)
 		(unit 1)
@@ -4477,6 +4727,85 @@
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9"
 					(reference "S1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 147.32 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "23eaeea5-5e42-4102-a088-85cf7e3733bb")
+		(property "Reference" "TP1"
+			(at 149.86 81.7879 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 149.86 84.3279 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 147.32 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f5d36233-c53f-4459-ac4b-d9a2cc3c15dc")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9"
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -5580,7 +5909,7 @@
 				)
 			)
 		)
-		(property "Value" "1.07K"
+		(property "Value" "1.20K"
 			(at 73.66 103.8 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7429,6 +7758,85 @@
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9"
 					(reference "C24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 139.7 101.6 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dabe7a70-a4cb-4cfc-9775-201c0892a4fd")
+		(property "Reference" "TP4"
+			(at 142.24 103.6319 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 142.24 106.1719 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 139.7 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d29f861d-8a12-44e6-84f9-9b1380622960")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9"
+					(reference "TP4")
 					(unit 1)
 				)
 			)

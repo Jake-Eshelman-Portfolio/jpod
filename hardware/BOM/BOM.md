@@ -25,6 +25,7 @@ The prototype and first hardware build share the ESP32-WROVER platform, TLV320DA
 | --- | --- | --- |
 | ESP32-WROVER-E-N16R8 | `1965-ESP32-WROVER-E-N16R8CT-ND` | This stocked ESP32 module provides 16 MB flash and 8 MB PSRAM for the production compute, Wi-Fi, Bluetooth, and buffered-audio platform and has its own PCB antenna. |
 | TLV320DAC3100IRHBT | `296-39266-1-ND` | This stocked TLV320DAC3100 in the same VQFN-32 package as the prototype codec converts I2S audio to headphone-level analog output. |
+| T520B227M006ATE025 | `399-11708-1-ND` | KEMET T520 polymer tantalum capacitors, 220 uF +/-20%, 6.3 V, 25 milliohm ESR, B case (3528), qty 2 for audio C29 and C31. Stock (30,000) and unit price ($1.97) were read from the DigiKey product page on 2026-12-10, not checked with the API. [DigiKey product page](https://www.digikey.com/en/products/detail/kemet/T520B227M006ATE025/5131690). |
 | TLV75518PDBVR | `296-50410-1-ND` | This stocked 1.8 V regulator powers the DAC digital supply within its required voltage range. |
 | BQ24075RGTR | `296-38874-1-ND` | This stocked charger safely charges the single-cell LiPo while powering the player from USB. |
 | APT1608SGC | `N/A` | Green 1608 SMD charge-indicator LED; verify supply, footprint, LED polarity, current-limiting resistor, and charger status wiring before release. |
