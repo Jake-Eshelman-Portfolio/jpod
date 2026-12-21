@@ -115,9 +115,9 @@ impl Dac<'_> {
         self.select_page(reg.page)?;
         self.i2c_bus.write(DAC_ADDR, &[reg.addr, value], BLOCK)
     }
-    // TODO: update to return a result later when less tired
+    // TODO: return a Result instead of unwrapping
     fn read(&mut self, reg: Reg, len: usize) -> () {
-        self.select_page(reg.page).unwrap(); //yolo
+        self.select_page(reg.page).unwrap();
         let mut buf = [0u8; 128];
         match self.i2c_bus.write_read(DAC_ADDR, &[reg.addr], &mut buf[..len], BLOCK) {
             Ok(()) => { log::info!("Bytes Read: {:?} ", buf); }
@@ -125,7 +125,11 @@ impl Dac<'_> {
         }
     }
 
-    // AI code (cringe)
+    fn modify(&mut self, reg: Reg, mask: u8, value: u8) -> Result<(), EspError> {
+        let current = self.read_u8(reg)?;
+        self.write(reg, (current & !mask) | (value & mask))
+    }
+
     fn read_u8(&mut self, reg: Reg) -> Result<u8, EspError> {
         self.select_page(reg.page)?;
         let mut value = [0u8; 1];
@@ -232,7 +236,7 @@ impl Dac<'_> {
                     .flat_map(|sample| sample.to_le_bytes())
                     .collect();
                 if let Err(error) = self.i2s_bus.write_all(&bytes, BLOCK) {
-                    log::error!("dac: {error}; fix ur shit"); // lgtm
+                    log::error!("dac: I2S write failed: {error}");
                 }
             }
         }

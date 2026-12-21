@@ -37,7 +37,7 @@ pub struct Mailbox<Message> {
 }
 
 /// Creates addresses before launching workers so their dependencies can be wired first.
-pub fn mailbox<Message>(capacity: NonZeroUsize) -> (Address<Message>, Mailbox<Message>) {
+pub fn mailbox<Message>(capacity: NonZeroUsize) -> (Address<Message>, Mailbox<Message>) { 
     let (sender, receiver) = mpsc::sync_channel(capacity.get());
     (Address { sender }, Mailbox { receiver })
 }
