@@ -1518,7 +1518,7 @@
 		(symbol "CP2102N-A02-GQFN24R_0_0"
 			(rectangle
 				(start -17.78 22.86)
-				(end 17.78 -40.64)
+				(end 66.04 -43.18)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -1528,7 +1528,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -2.54 180)
+				(at -22.86 -2.54 0)
 				(length 5.08)
 				(name "~{RI}/CLK"
 					(effects
@@ -1546,7 +1546,7 @@
 				)
 			)
 			(pin power_in line
-				(at -10.16 -45.72 90)
+				(at 2.54 -48.26 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -1564,7 +1564,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 12.7 180)
+				(at -22.86 12.7 0)
 				(length 5.08)
 				(name "D+"
 					(effects
@@ -1582,7 +1582,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 2.54 180)
+				(at -22.86 2.54 0)
 				(length 5.08)
 				(name "D-"
 					(effects
@@ -1600,7 +1600,7 @@
 				)
 			)
 			(pin power_in line
-				(at -5.08 27.94 270)
+				(at 7.62 27.94 270)
 				(length 5.08)
 				(name "VIO"
 					(effects
@@ -1618,7 +1618,7 @@
 				)
 			)
 			(pin power_in line
-				(at -7.62 27.94 270)
+				(at 33.02 27.94 270)
 				(length 5.08)
 				(name "VDD"
 					(effects
@@ -1636,7 +1636,7 @@
 				)
 			)
 			(pin input line
-				(at -10.16 27.94 270)
+				(at 58.42 27.94 270)
 				(length 5.08)
 				(name "VREGIN"
 					(effects
@@ -1654,7 +1654,7 @@
 				)
 			)
 			(pin input line
-				(at -22.86 12.7 0)
+				(at 71.12 12.7 180)
 				(length 5.08)
 				(name "VBUS"
 					(effects
@@ -1690,7 +1690,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -5.08 180)
+				(at -22.86 -5.08 0)
 				(length 5.08)
 				(name "GPIO.3/WAKEUP"
 					(effects
@@ -1708,7 +1708,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -7.62 180)
+				(at -22.86 -7.62 0)
 				(length 5.08)
 				(name "GPIO.2/RS485"
 					(effects
@@ -1726,7 +1726,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -10.16 180)
+				(at -22.86 -10.16 0)
 				(length 5.08)
 				(name "GPIO.1/RXT"
 					(effects
@@ -1744,7 +1744,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -12.7 180)
+				(at -22.86 -12.7 0)
 				(length 5.08)
 				(name "GPIO.0/TXT"
 					(effects
@@ -1762,7 +1762,7 @@
 				)
 			)
 			(pin output line
-				(at 22.86 -15.24 180)
+				(at -22.86 -15.24 0)
 				(length 5.08)
 				(name "SUSPENDB"
 					(effects
@@ -1780,7 +1780,7 @@
 				)
 			)
 			(pin output line
-				(at 22.86 -17.78 180)
+				(at -22.86 -17.78 0)
 				(length 5.08)
 				(name "SUSPEND"
 					(effects
@@ -1798,7 +1798,7 @@
 				)
 			)
 			(pin input line
-				(at 22.86 -20.32 180)
+				(at -22.86 -20.32 0)
 				(length 5.08)
 				(name "~{CTS}"
 					(effects
@@ -1816,7 +1816,7 @@
 				)
 			)
 			(pin output line
-				(at -22.86 -10.16 0)
+				(at 71.12 -12.7 180)
 				(length 5.08)
 				(name "~{RTS}"
 					(effects
@@ -1834,7 +1834,7 @@
 				)
 			)
 			(pin input line
-				(at -22.86 -5.08 0)
+				(at 71.12 -7.62 180)
 				(length 5.08)
 				(name "RXD"
 					(effects
@@ -1852,7 +1852,7 @@
 				)
 			)
 			(pin output line
-				(at -22.86 -2.54 0)
+				(at 71.12 -5.08 180)
 				(length 5.08)
 				(name "TXD"
 					(effects
@@ -1870,7 +1870,7 @@
 				)
 			)
 			(pin input line
-				(at 22.86 -22.86 180)
+				(at -22.86 -22.86 0)
 				(length 5.08)
 				(name "~{DSR}"
 					(effects
@@ -1888,7 +1888,7 @@
 				)
 			)
 			(pin output line
-				(at -22.86 -30.48 0)
+				(at 71.12 -33.02 180)
 				(length 5.08)
 				(name "~{DTR}"
 					(effects
@@ -1906,7 +1906,7 @@
 				)
 			)
 			(pin input line
-				(at 22.86 -25.4 180)
+				(at -22.86 -25.4 0)
 				(length 5.08)
 				(name "~{DCD}"
 					(effects
@@ -1924,7 +1924,7 @@
 				)
 			)
 			(pin power_in line
-				(at -7.62 -45.72 90)
+				(at 0 -48.26 90)
 				(length 5.08)
 				(name "GND__1"
 					(effects
@@ -2582,7 +2582,7 @@
 		(symbol "ESP32-WROVER-E-N16R8_0_0"
 			(rectangle
 				(start 7.62 5.08)
-				(end 55.88 -114.3)
+				(end 55.88 -124.46)
 				(stroke
 					(width 0.1524)
 					(type default)
@@ -2646,7 +2646,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 35.56 -119.38 90)
+				(at 35.56 -129.54 90)
 				(length 5.08)
 				(name "SENSOR_VP"
 					(effects
@@ -2664,7 +2664,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 40.64 -119.38 90)
+				(at 40.64 -129.54 90)
 				(length 5.08)
 				(name "SENSOR_VN"
 					(effects
@@ -2682,7 +2682,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 25.4 -119.38 90)
+				(at 25.4 -129.54 90)
 				(length 5.08)
 				(name "IO34"
 					(effects
@@ -2700,7 +2700,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 30.48 -119.38 90)
+				(at 30.48 -129.54 90)
 				(length 5.08)
 				(name "IO35"
 					(effects
@@ -2718,7 +2718,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 45.72 -119.38 90)
+				(at 45.72 -129.54 90)
 				(length 5.08)
 				(name "IO32"
 					(effects
@@ -2754,7 +2754,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -60.96 180)
+				(at 60.96 -71.12 180)
 				(length 5.08)
 				(name "IO25"
 					(effects
@@ -2772,7 +2772,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -58.42 180)
+				(at 60.96 -68.58 180)
 				(length 5.08)
 				(name "IO26"
 					(effects
@@ -2790,7 +2790,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -76.2 180)
+				(at 60.96 -86.36 180)
 				(length 5.08)
 				(name "IO27"
 					(effects
@@ -2808,7 +2808,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -63.5 180)
+				(at 60.96 -73.66 180)
 				(length 5.08)
 				(name "IO14"
 					(effects
@@ -2862,7 +2862,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -101.6 180)
+				(at 60.96 -111.76 180)
 				(length 5.08)
 				(name "IO13"
 					(effects
@@ -3042,7 +3042,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -73.66 180)
+				(at 60.96 -83.82 180)
 				(length 5.08)
 				(name "IO4"
 					(effects
@@ -3096,7 +3096,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -78.74 180)
+				(at 60.96 -88.9 180)
 				(length 5.08)
 				(name "IO5"
 					(effects
@@ -3114,7 +3114,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -81.28 180)
+				(at 60.96 -91.44 180)
 				(length 5.08)
 				(name "IO18"
 					(effects
@@ -3132,7 +3132,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -99.06 180)
+				(at 60.96 -109.22 180)
 				(length 5.08)
 				(name "IO19"
 					(effects
@@ -3168,7 +3168,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -43.18 180)
+				(at 60.96 -53.34 180)
 				(length 5.08)
 				(name "IO21"
 					(effects
@@ -3222,7 +3222,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -40.64 180)
+				(at 60.96 -50.8 180)
 				(length 5.08)
 				(name "IO22"
 					(effects
@@ -3240,7 +3240,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 60.96 -83.82 180)
+				(at 60.96 -93.98 180)
 				(length 5.08)
 				(name "IO23"
 					(effects
@@ -4607,6 +4607,325 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "T520B227M006ATE025"
+		(body_styles demorgan)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 3.81 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Value" "T520B227M006ATE025"
+			(at 3.81 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Footprint" "jpod:T520B227M006ATE025"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "https://content.kemet.com/datasheets/KEM_T2076_T52X-530.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_locked" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "T520B227M006ATE025"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "CAPMP3.7X2.8_2N_KEM CAPMP3.7X2.8_2N_KEM-M CAPMP3.7X2.8_2N_KEM-L"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "T520B227M006ATE025_1_1"
+			(polyline
+				(pts
+					(xy 1.5748 1.27) (xy 2.8448 1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.2098 0.635) (xy 2.2098 1.905)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 0) (xy 3.4798 0)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.4798 -1.905) (xy 3.4798 1.905)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.1148 0) (xy 5.08 0)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 4.7541 -1.9108)
+				(mid 4.1148 0)
+				(end 4.7541 1.9108)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at 0 0 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "T520B227M006ATE025_1_2"
+			(polyline
+				(pts
+					(xy -1.905 -3.4798) (xy 1.905 -3.4798)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -2.54) (xy 0 -3.4798)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -4.1148) (xy 0 -5.08)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -1.9108 -4.7541)
+				(mid 0 -4.1148)
+				(end 1.9108 -4.7541)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 -2.2098) (xy 1.905 -2.2098)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.5748) (xy 1.27 -2.8448)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at 0 0 270)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	(symbol "TL3342F160QG_TR"
 		(pin_names
 			(offset 1.016)
@@ -4923,26 +5242,26 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U"
-			(at -12.7 36.56 0)
+		(property "Reference" "U3"
+			(at 109.22 -27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify right)
 			)
 		)
-		(property "Value" "TLV320DAC3100IRHBT"
-			(at -12.7 -49.72 0)
+		(property "Value" "DAC"
+			(at 109.22 -30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify right)
 			)
 		)
 		(property "Footprint" "jpod:TLV320DAC3100IRHBT"
@@ -4972,7 +5291,6 @@
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4982,7 +5300,7 @@
 		(symbol "TLV320DAC3100IRHBT_0_0"
 			(rectangle
 				(start -12.7 35.56)
-				(end 114.3 -35.56)
+				(end 134.62 -35.56)
 				(stroke
 					(width 0.41)
 					(type default)
@@ -5172,7 +5490,7 @@
 				)
 			)
 			(pin output line
-				(at 119.38 17.78 180)
+				(at 139.7 17.78 180)
 				(length 5.08)
 				(name "MICBIAS"
 					(effects
@@ -5190,7 +5508,7 @@
 				)
 			)
 			(pin input line
-				(at 119.38 22.86 180)
+				(at 139.7 22.86 180)
 				(length 5.08)
 				(name "AIN1"
 					(effects
@@ -5208,7 +5526,7 @@
 				)
 			)
 			(pin input line
-				(at 119.38 20.32 180)
+				(at 139.7 20.32 180)
 				(length 5.08)
 				(name "AIN2"
 					(effects
@@ -5280,7 +5598,7 @@
 				)
 			)
 			(pin output line
-				(at 119.38 10.16 180)
+				(at 139.7 10.16 180)
 				(length 5.08)
 				(name "SPKM"
 					(effects
@@ -5334,7 +5652,7 @@
 				)
 			)
 			(pin output line
-				(at 119.38 12.7 180)
+				(at 139.7 12.7 180)
 				(length 5.08)
 				(name "SPKP"
 					(effects
@@ -5352,7 +5670,7 @@
 				)
 			)
 			(pin output line
-				(at 119.38 5.08 180)
+				(at 139.7 5.08 180)
 				(length 5.08)
 				(name "SPKM__1"
 					(effects
@@ -5370,7 +5688,7 @@
 				)
 			)
 			(pin power_in line
-				(at 104.14 40.64 270)
+				(at 124.46 40.64 270)
 				(length 5.08)
 				(name "SPKVDD__1"
 					(effects
@@ -5406,7 +5724,7 @@
 				)
 			)
 			(pin output line
-				(at 119.38 7.62 180)
+				(at 139.7 7.62 180)
 				(length 5.08)
 				(name "SPKP__1"
 					(effects
@@ -5514,7 +5832,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 119.38 15.24 180)
+				(at 139.7 15.24 180)
 				(length 5.08)
 				(name "GPIO1"
 					(effects
