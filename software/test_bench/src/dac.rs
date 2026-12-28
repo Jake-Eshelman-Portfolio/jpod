@@ -115,20 +115,21 @@ impl Dac<'_> {
         self.select_page(reg.page)?;
         self.i2c_bus.write(DAC_ADDR, &[reg.addr, value], BLOCK)
     }
-    // TODO: return a Result instead of unwrapping
-    fn read(&mut self, reg: Reg, len: usize) -> () {
-        self.select_page(reg.page).unwrap();
-        let mut buf = [0u8; 128];
-        match self.i2c_bus.write_read(DAC_ADDR, &[reg.addr], &mut buf[..len], BLOCK) {
-            Ok(()) => { log::info!("Bytes Read: {:?} ", buf); }
-            Err(e) => { log::error!("{e}; restarting"); }
-        }
-    }
-
-    fn modify(&mut self, reg: Reg, mask: u8, value: u8) -> Result<(), EspError> {
-        let current = self.read_u8(reg)?;
-        self.write(reg, (current & !mask) | (value & mask))
-    }
+    // Uncomment and add tests when implemented:
+    // // TODO: return a Result instead of unwrapping
+    // fn read(&mut self, reg: Reg, len: usize) -> () {
+    //     self.select_page(reg.page).unwrap();
+    //     let mut buf = [0u8; 128];
+    //     match self.i2c_bus.write_read(DAC_ADDR, &[reg.addr], &mut buf[..len], BLOCK) {
+    //         Ok(()) => { log::info!("Bytes Read: {:?} ", buf); }
+    //         Err(e) => { log::error!("{e}; restarting"); }
+    //     }
+    // }
+    //
+    // fn modify(&mut self, reg: Reg, mask: u8, value: u8) -> Result<(), EspError> {
+    //     let current = self.read_u8(reg)?;
+    //     self.write(reg, (current & !mask) | (value & mask))
+    // }
 
     fn read_u8(&mut self, reg: Reg) -> Result<u8, EspError> {
         self.select_page(reg.page)?;
@@ -193,34 +194,35 @@ impl Dac<'_> {
         Ok(())
     }
 
-    // Planned for mute button in future
-    fn config_volume_channels(&mut self, mute: bool) -> Result<(), EspError> {
-        // configures (un)mute and sets right volume control to be same as left's
-        let mute_channel_mask: u8 = 0x0E;
-        let unmute_channel_mask: u8 = 0x02;
-        if mute {
-            self.write(LR_CHANNEL, mute_channel_mask)
-        } else {
-            self.write(LR_CHANNEL, unmute_channel_mask)
-        }
-    }
-
-    fn change_volume(&mut self, turn_up: bool) -> Result<(), EspError> {
-        const MAX_VOLUME: i8 = 0; // goes up to 47
-        const MIN_VOLUME: i8 = -127;
-
-        let current_vol: u8 = self.read_u8(LEFT_DAC_VOLUME)?;
-        let mut altered_vol: i8 = current_vol as i8;
-        altered_vol = if turn_up {
-            altered_vol.saturating_add(2).min(MAX_VOLUME)
-        } else {
-            altered_vol.saturating_sub(2).max(MIN_VOLUME)
-        };
-
-        log::info!("dac: Changed volume to {}", altered_vol);
-        self.write(LEFT_DAC_VOLUME, altered_vol as u8)?;
-        self.write(RIGHT_DAC_VOLUME, altered_vol as u8)
-    }
+    // Uncomment and add tests when implemented:
+    // // Planned for mute button in future
+    // fn config_volume_channels(&mut self, mute: bool) -> Result<(), EspError> {
+    //     // configures (un)mute and sets right volume control to be same as left's
+    //     let mute_channel_mask: u8 = 0x0E;
+    //     let unmute_channel_mask: u8 = 0x02;
+    //     if mute {
+    //         self.write(LR_CHANNEL, mute_channel_mask)
+    //     } else {
+    //         self.write(LR_CHANNEL, unmute_channel_mask)
+    //     }
+    // }
+    //
+    // fn change_volume(&mut self, turn_up: bool) -> Result<(), EspError> {
+    //     const MAX_VOLUME: i8 = 0; // goes up to 47
+    //     const MIN_VOLUME: i8 = -127;
+    //
+    //     let current_vol: u8 = self.read_u8(LEFT_DAC_VOLUME)?;
+    //     let mut altered_vol: i8 = current_vol as i8;
+    //     altered_vol = if turn_up {
+    //         altered_vol.saturating_add(2).min(MAX_VOLUME)
+    //     } else {
+    //         altered_vol.saturating_sub(2).max(MIN_VOLUME)
+    //     };
+    //
+    //     log::info!("dac: Changed volume to {}", altered_vol);
+    //     self.write(LEFT_DAC_VOLUME, altered_vol as u8)?;
+    //     self.write(RIGHT_DAC_VOLUME, altered_vol as u8)
+    // }
 
     fn handle_message(&mut self, message: DacMessage) -> ControlFlow<()> {
         match message {
@@ -277,4 +279,72 @@ fn initialize_dac<'env>(
     dac.init_analog()?;
     dac.init_power_up()?;
     Ok(dac)
+}
+
+#[cfg(all(test, not(target_os = "espidf")))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn given_dac_on_same_page_when_writing_registers_then_page_select_is_cached() {
+        let i2c_bus = I2cDriver::default();
+        let i2c = i2c_bus.bus();
+        let mut dac = Dac {
+            i2c_bus,
+            i2s_bus: I2sDriver::default(),
+            current_page: None,
+        };
+
+        dac.write(LEFT_DAC_VOLUME, 0x10).unwrap();
+        dac.write(RIGHT_DAC_VOLUME, 0x20).unwrap();
+        dac.write(POP_REMOVAL, 0x4E).unwrap();
+
+        assert_eq!(
+            i2c.lock().unwrap().writes,
+            vec![
+                (DAC_ADDR, vec![0x00, Page::Control as u8]),
+                (DAC_ADDR, vec![LEFT_DAC_VOLUME.addr, 0x10]),
+                (DAC_ADDR, vec![RIGHT_DAC_VOLUME.addr, 0x20]),
+                (DAC_ADDR, vec![0x00, Page::Analog as u8]),
+                (DAC_ADDR, vec![POP_REMOVAL.addr, 0x4E]),
+            ]
+        );
+    }
+
+    #[test]
+    fn given_i2c_write_fails_when_initializing_dac_then_esp_error_is_returned() {
+        let i2c_bus = I2cDriver::default();
+        i2c_bus.bus().lock().unwrap().fail_next_write = true;
+
+        let result = initialize_dac(i2c_bus, I2sDriver::default());
+
+        assert!(matches!(result, Err(DacError::Esp(_))));
+    }
+
+    #[test]
+    fn given_i2c_write_fails_when_test_i2c_is_handled_then_dac_stops() {
+        let i2c_bus = I2cDriver::default();
+        let i2c = i2c_bus.bus();
+        let mut dac = initialize_dac(i2c_bus, I2sDriver::default()).unwrap();
+        i2c.lock().unwrap().fail_next_write = true;
+
+        assert_eq!(
+            dac.handle_message(DacMessage::TestI2c),
+            ControlFlow::Break(())
+        );
+    }
+
+    #[test]
+    fn given_i2s_write_fails_when_play_chunk_is_handled_then_dac_continues() {
+        let i2s_bus = I2sDriver::default();
+        let i2s = i2s_bus.output();
+        let mut dac = initialize_dac(I2cDriver::default(), i2s_bus).unwrap();
+        i2s.lock().unwrap().fail_next_write = true;
+
+        assert_eq!(
+            dac.handle_message(DacMessage::PlayChunk(vec![1, 2])),
+            ControlFlow::Continue(())
+        );
+        assert!(i2s.lock().unwrap().bytes.is_empty());
+    }
 }

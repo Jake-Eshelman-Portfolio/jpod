@@ -82,7 +82,7 @@ return success; the current fakes do not inject hardware failures.
 ## Integration test flow and assertions
 
 The actor-flow test in [src/actor_tests.rs](src/actor_tests.rs) is named
-`given_songs_on_sd_when_select_is_short_pressed_then_decoded_audio_reaches_i2s`.
+`given_system_has_songs_on_sd_when_select_is_short_pressed_then_decoded_audio_reaches_i2s`.
 
 1. Create a temporary SD directory containing `mp3_samples/silence.mp3`. The
    fixture is generated in the test: three 417-byte MPEG-1 Layer III stereo
@@ -118,7 +118,7 @@ do not run:
 - `given_screen_is_on_when_select_is_long_pressed_then_screen_sleeps` sends
   `ShortSelectPress(true)` with an unused SD mailbox and asserts the backlight
   was turned on at startup and then off.
-- `given_screen_on_song_menu_when_up_or_down_is_pressed_then_select_plays_the_highlighted_song`
+- `given_screen_is_on_song_menu_when_up_or_down_is_pressed_then_select_plays_the_highlighted_song`
   shares three songs, sends Down, Down, Up, then a short select. A test-only
   recording worker on the real mailbox runtime stands in for SD and stores
   requests; the test asserts exactly one `DecodeMP3(1)`. Highlight pixels are

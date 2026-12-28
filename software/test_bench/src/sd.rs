@@ -95,10 +95,6 @@ struct SdFilesystem<MountGuard> {
 }
 
 impl<MountGuard> SdFilesystem<MountGuard> {
-    pub fn list_files_recursive(&self, directory: impl AsRef<Path>) -> Result<(), SdError> {
-        list_directory(directory.as_ref())
-    }
-
     fn handle_message(&mut self, message: SdMessage) -> ControlFlow<()> {
         match message {
             SdMessage::FetchSongs(screen_address) => {
@@ -112,11 +108,14 @@ impl<MountGuard> SdFilesystem<MountGuard> {
                 }
             }
             SdMessage::DecodeMP3(song_position) => {
-                decode_to_pcm_and_post(&self.songs[song_position].path, &self.dac_address);
-                
-                // if self.dac_address.try_post(DacMessage::PlaySong(song_position)).is_err() {
-                //     log::error!("sd: DAC worker mailbox is unavailable");
-                // }
+                if let Some(song) = self.songs.get(song_position) {
+                    decode_to_pcm_and_post(&song.path, &self.dac_address);
+                } else {
+                    log::warn!(
+                        "sd: requested song index {song_position} is out of bounds ({} songs)",
+                        self.songs.len()
+                    );
+                }
             }
         }
         ControlFlow::Continue(())
@@ -205,21 +204,6 @@ fn verify_file_operations(test_file: &Path) -> Result<(), SdError> {
     Ok(())
 }
 
-fn list_directory(directory: &Path) -> Result<(), SdError> {
-    for entry in fs::read_dir(directory)? {
-        let entry = entry?;
-        let path = entry.path();
-
-        if entry.file_type()?.is_dir() {
-            list_directory(&path)?;
-        } else if entry.file_type()?.is_file() {
-            info!("sd:   {}", path.display());
-        }
-    }
-
-    Ok(())
-}
-
 fn is_mp3(path: &Path) -> bool {
     match path.extension().and_then(|extension| extension.to_str()) {
         Some(extension) => extension.eq_ignore_ascii_case("mp3"),
@@ -229,96 +213,69 @@ fn is_mp3(path: &Path) -> bool {
 
 
 
-// Sample
 fn decode_to_pcm_and_post(path: &Path, dac_address: &Address<DacMessage>) {
-    // Open the media source.
-    let src = std::fs::File::open(path).expect("failed to open media");
+    let src = match std::fs::File::open(path) {
+        Ok(file) => file,
+        Err(err) => {
+            log::error!("sd: failed to open {}: {err}", path.display());
+            return;
+        }
+    };
 
-    // Create the media source stream.
     let mss = MediaSourceStream::new(Box::new(src), Default::default());
 
-    // Create a probe hint using the file's extension. [Optional]
     let mut hint = Hint::new();
     hint.with_extension("mp3");
 
-    // Use the default options for metadata and format readers.
     let meta_opts: MetadataOptions = Default::default();
     let fmt_opts: FormatOptions = Default::default();
 
-    // Probe the media source.
-    let mut format = symphonia::default::get_probe()
-        .probe(&hint, mss, fmt_opts, meta_opts)
-        .expect("unsupported format");
+    let mut format = match symphonia::default::get_probe().probe(&hint, mss, fmt_opts, meta_opts) {
+        Ok(format) => format,
+        Err(err) => {
+            log::error!("sd: unsupported format for {}: {err}", path.display());
+            return;
+        }
+    };
 
-    // Find the first audio track with a known (decodeable) codec.
-    let track = format.default_track(TrackType::Audio).expect("no audio track");
+    let Some(track) = format.default_track(TrackType::Audio) else {
+        log::error!("sd: no audio track in {}", path.display());
+        return;
+    };
 
-    // Use the default options for the decoder.
+    let Some(audio_params) = track.codec_params.as_ref().and_then(|params| params.audio()) else {
+        log::error!("sd: missing audio codec parameters in {}", path.display());
+        return;
+    };
+
     let dec_opts: AudioDecoderOptions = Default::default();
+    let mut decoder = match symphonia::default::get_codecs().make_audio_decoder(audio_params, &dec_opts) {
+        Ok(decoder) => decoder,
+        Err(err) => {
+            log::error!("sd: unsupported codec in {}: {err}", path.display());
+            return;
+        }
+    };
 
-    // Create a decoder for the track.
-    let mut decoder = symphonia::default::get_codecs()
-        .make_audio_decoder(
-            track.codec_params.as_ref().expect("codec parameters missing").audio().unwrap(),
-            &dec_opts,
-        )
-        .expect("unsupported codec");
-
-    // Store the track identifier, it will be used to filter packets.
-    let track_id = track.id;
-
-    // The decode loop.
     loop {
-        // Get the next packet from the media format.
         let packet = match format.next_packet() {
             Ok(Some(packet)) => packet,
-            Ok(None) => {
-                // Reached the end of the stream.
-                break;
-            }
-            Err(SymphoniaError::ResetRequired) => {
-                // The track list has been changed. Re-examine it and create a new set of decoders,
-                // then restart the decode loop. This is an advanced feature and it is not
-                // unreasonable to consider this "the end." As of v0.5.0, the only usage of this is
-                // for chained OGG physical streams.
-                unimplemented!();
-            }
+            Ok(None) => break,
             Err(err) => {
-                // A unrecoverable error occurred, halt decoding.
-                panic!("{}", err);
+                log::error!("sd: failed to read MP3 packet: {err}");
+                break;
             }
         };
 
-        // Consume any new metadata that has been read since the last packet.
-        while !format.metadata().is_latest() {
-            // Pop the old head of the metadata queue.
-            format.metadata().pop();
-
-            // Consume the new metadata at the head of the metadata queue.
-        }
-
-        // If the packet does not belong to the selected track, skip over it.
-        if packet.track_id != track_id {
-            continue;
-        }
-
-        // Decode the packet into audio samples.
         match decoder.decode(&packet) {
             Ok(decoded) => {
                 let samples = decoded_to_pcm(decoded);
                 let _ = dac_address.post(DacMessage::PlayChunk(samples));
             }
-            Err(SymphoniaError::IoError(_)) => {
-                // The packet failed to decode due to an IO error, skip the packet.
-                continue;
-            }
-            Err(SymphoniaError::DecodeError(_)) => {
-                // The packet failed to decode due to invalid data, skip the packet.
-                continue;
-            }
+            Err(SymphoniaError::IoError(_) | SymphoniaError::DecodeError(_)) => continue,
             Err(err) => {
-                // An unrecoverable error occurred, halt decoding.
-                panic!("{}", err);
+                log::error!("sd: failed to decode MP3 packet: {err}");
+                break;
             }
         }
     }
@@ -332,7 +289,8 @@ fn decoded_to_pcm(decoded: GenericAudioBufferRef<'_>) -> Vec<i16> {
 
 #[cfg(all(test, not(target_os = "espidf")))]
 mod tests {
-    use super::decoded_to_pcm;
+    use super::*;
+    use crate::active_object::mailbox;
     use symphonia::core::audio::{layouts::CHANNEL_LAYOUT_STEREO, AudioBuffer, AudioSpec};
 
     #[test]
@@ -351,5 +309,94 @@ mod tests {
             samples,
             [i16::MIN, i16::MAX, -16_384, 16_384, 0, 8_192, i16::MIN, i16::MAX]
         );
+    }
+
+    #[test]
+    fn given_directory_has_mixed_files_and_subdirs_when_collecting_songs_then_only_mp3_files_are_returned() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("track1.mp3"), b"").unwrap();
+        fs::write(dir.path().join("TRACK2.MP3"), b"").unwrap();
+        fs::write(dir.path().join("notes.txt"), b"").unwrap();
+        fs::write(dir.path().join("no_extension"), b"").unwrap();
+        fs::create_dir(dir.path().join("nested.mp3")).unwrap();
+
+        let songs = collect_songs(dir.path()).unwrap();
+        let mut names: Vec<String> = songs.into_iter().map(|song| song.name).collect();
+        names.sort_unstable();
+
+        assert_eq!(names, ["TRACK2", "track1"]);
+    }
+
+    #[test]
+    fn given_writable_mount_when_verifying_file_operations_then_test_file_is_removed() {
+        let dir = tempfile::tempdir().unwrap();
+        let test_file = dir.path().join(TEST_FILE);
+
+        verify_file_operations(&test_file).unwrap();
+
+        assert!(!test_file.exists());
+    }
+
+    #[test]
+    fn given_missing_mp3_directory_when_initializing_sd_then_io_error_is_returned() {
+        let dir = tempfile::tempdir().unwrap();
+        let bus = SpiDriver::default();
+        let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
+
+        let result = initialize_sd(&bus, Gpio13::default(), dac_address, dir.path().to_str().unwrap());
+
+        assert!(matches!(result, Err(SdError::Io(_))));
+    }
+
+    #[test]
+    fn given_screen_mailbox_is_closed_when_fetch_songs_is_handled_then_sd_stops_cleanly() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::create_dir(dir.path().join(MP3_DIR)).unwrap();
+        let bus = SpiDriver::default();
+        let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
+        let mut sd = initialize_sd(&bus, Gpio13::default(), dac_address, dir.path().to_str().unwrap()).unwrap();
+
+        let (screen_address, screen_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
+        drop(screen_mailbox);
+
+        assert_eq!(
+            sd.handle_message(SdMessage::FetchSongs(screen_address)),
+            ControlFlow::Break(())
+        );
+    }
+
+    #[test]
+    fn given_sd_host_init_fails_when_initializing_sd_then_esp_error_is_returned() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::create_dir(dir.path().join(MP3_DIR)).unwrap();
+        let bus = SpiDriver::default();
+        bus.fail_next_sd_init();
+        let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
+
+        let result = initialize_sd(&bus, Gpio13::default(), dac_address, dir.path().to_str().unwrap());
+
+        assert!(matches!(result, Err(SdError::Esp(_))));
+    }
+
+    #[test]
+    fn given_song_index_is_out_of_bounds_when_decode_mp3_is_handled_then_sd_continues() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::create_dir(dir.path().join(MP3_DIR)).unwrap();
+        let bus = SpiDriver::default();
+        let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
+        let mut sd = initialize_sd(&bus, Gpio13::default(), dac_address, dir.path().to_str().unwrap()).unwrap();
+
+        assert_eq!(
+            sd.handle_message(SdMessage::DecodeMP3(0)),
+            ControlFlow::Continue(())
+        );
+    }
+
+    #[test]
+    fn given_missing_song_file_when_decoding_then_sd_returns_without_panicking() {
+        let dir = tempfile::tempdir().unwrap();
+        let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
+
+        decode_to_pcm_and_post(&dir.path().join("missing.mp3"), &dac_address);
     }
 }

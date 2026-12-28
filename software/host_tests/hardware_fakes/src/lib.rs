@@ -150,13 +150,14 @@ pub mod hal {
         };
 
         use super::delay::TickType_t;
-        use crate::sys::EspError;
+        use crate::sys::{EspError, ESP_FAIL};
 
         /// Outgoing I2C bytes per address, and bytes returned by later reads.
         #[derive(Debug, Default)]
         pub struct I2cBus {
             pub writes: Vec<(u8, Vec<u8>)>,
             pub readbacks: VecDeque<u8>,
+            pub fail_next_write: bool,
         }
 
         #[derive(Default)]
@@ -171,7 +172,11 @@ pub mod hal {
             }
 
             pub fn write(&mut self, addr: u8, bytes: &[u8], _timeout: TickType_t) -> Result<(), EspError> {
-                self.bus.lock().unwrap().writes.push((addr, bytes.to_vec()));
+                let mut bus = self.bus.lock().unwrap();
+                if std::mem::take(&mut bus.fail_next_write) {
+                    return Err(EspError(ESP_FAIL));
+                }
+                bus.writes.push((addr, bytes.to_vec()));
                 Ok(())
             }
 
@@ -199,7 +204,7 @@ pub mod hal {
         };
 
         use super::delay::TickType_t;
-        use crate::sys::EspError;
+        use crate::sys::{EspError, ESP_FAIL};
 
         pub struct I2sTx {}
 
@@ -208,6 +213,7 @@ pub mod hal {
         pub struct I2sOutput {
             pub enabled: bool,
             pub bytes: Vec<u8>,
+            pub fail_next_write: bool,
         }
 
         pub struct I2sDriver<'d, Dir> {
@@ -237,21 +243,38 @@ pub mod hal {
             }
 
             pub fn write_all(&mut self, data: &[u8], _timeout: TickType_t) -> Result<(), EspError> {
-                self.output.lock().unwrap().bytes.extend_from_slice(data);
+                let mut output = self.output.lock().unwrap();
+                if std::mem::take(&mut output.fail_next_write) {
+                    return Err(EspError(ESP_FAIL));
+                }
+                output.bytes.extend_from_slice(data);
                 Ok(())
             }
         }
     }
 
     pub mod spi {
-        use std::{borrow::Borrow, marker::PhantomData};
+        use std::{
+            borrow::Borrow,
+            marker::PhantomData,
+            sync::atomic::{AtomicBool, Ordering},
+        };
 
         use super::{gpio::OutputPin, units::Hertz};
         use crate::sys::EspError;
         use embedded_hal::spi::Mode;
 
         #[derive(Default)]
-        pub struct SpiDriver<'d>(PhantomData<&'d mut ()>);
+        pub struct SpiDriver<'d> {
+            pub(crate) fail_next_sd_init: AtomicBool,
+            _p: PhantomData<&'d mut ()>,
+        }
+
+        impl SpiDriver<'_> {
+            pub fn fail_next_sd_init(&self) {
+                self.fail_next_sd_init.store(true, Ordering::Relaxed);
+            }
+        }
 
         #[derive(Default)]
         pub struct SpiConfig;
@@ -327,13 +350,17 @@ pub mod hal {
         }
 
         pub mod spi {
-            use std::{borrow::Borrow, marker::PhantomData};
+            use std::{
+                borrow::Borrow,
+                marker::PhantomData,
+                sync::atomic::Ordering,
+            };
 
             use crate::hal::{
                 gpio::{InputPin, OutputPin},
                 spi::SpiDriver,
             };
-            use crate::sys::EspError;
+            use crate::sys::{EspError, ESP_FAIL};
 
             pub struct SdSpiHostDriver<'d, T> {
                 _spi_driver: T,
@@ -349,6 +376,13 @@ pub mod hal {
                     _int: Option<impl InputPin + 'd>,
                     _wp_active_high: Option<bool>,
                 ) -> Result<Self, EspError> {
+                    if spi_driver
+                        .borrow()
+                        .fail_next_sd_init
+                        .swap(false, Ordering::Relaxed)
+                    {
+                        return Err(EspError(ESP_FAIL));
+                    }
                     Ok(Self {
                         _spi_driver: spi_driver,
                         _p: PhantomData,

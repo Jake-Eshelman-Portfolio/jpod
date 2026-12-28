@@ -373,7 +373,7 @@ mod tests {
     }
 
     #[test]
-    fn given_screen_on_song_menu_when_status_is_received_status_updates() {
+    fn given_screen_on_song_menu_when_status_is_received_then_status_updates() {
         let bus = SpiDriver::default();
         let (mut screen, _sd_mailbox) = test_screen(&bus, Default::default());
         assert_eq!(
@@ -401,7 +401,7 @@ mod tests {
     }
 
     #[test]
-    fn given_start_position_is_on_first_song_of_second_page_and_up_is_pressed_screen_updates_to_previous() {
+    fn given_screen_is_on_first_song_of_second_page_when_up_is_pressed_then_screen_updates_to_previous_page() {
         let bus = SpiDriver::default();
         let (mut screen, _sd_mailbox) = test_screen(&bus, Default::default());
         screen.songs_reference = Arc::new(
@@ -427,7 +427,7 @@ mod tests {
     }
 
     #[test]
-    fn given_start_position_is_on_last_song_and_down_is_pressed_screen_updates_to_next() {
+    fn given_screen_is_on_last_song_of_page_when_down_is_pressed_then_screen_updates_to_next_page() {
         let bus = SpiDriver::default();
         let (mut screen, _sd_mailbox) = test_screen(&bus, Default::default());
         screen.songs_reference = Arc::new(
@@ -500,7 +500,7 @@ mod tests {
         );
     }
     #[test]
-    fn update_menu_position_called_with_unexpected_value() {
+    fn given_screen_on_song_menu_when_update_menu_position_receives_unexpected_direction_then_position_is_unchanged() {
         let bus = SpiDriver::default();
         let (mut screen, sd_mailbox) = test_screen(&bus, Default::default());
         drop(sd_mailbox);
