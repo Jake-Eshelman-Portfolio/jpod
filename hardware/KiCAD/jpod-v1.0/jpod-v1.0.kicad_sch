@@ -2108,28 +2108,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "IO33 is left as another available\nGPIO in case we need it. Previously,\nwas used for headphone detection. \nFollow up if needbe."
-		(exclude_from_sim no)
-		(at 97.79 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "54fce120-20fc-4b57-adf2-18d9d3789706")
-	)
-	(text "GPIO 0 and 2 are both \"strapping pins\"\nwhich are used during boot, but they \ncan be used afterwards for features \nlike volume / power. With these &\nGPIO 14, we can get 3 new buttons."
-		(exclude_from_sim no)
-		(at 97.79 57.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "872480e4-1f7a-42fb-92a6-cc1ccae45320")
-	)
 	(text "Decoupling Caps. Place next to pin 2 on ESP, 0.1 uF closer.\n\n"
 		(exclude_from_sim no)
 		(at 149.86 55.88 0)
@@ -2151,6 +2129,17 @@
 			(justify left bottom)
 		)
 		(uuid "b5ba5575-f630-453d-9e3d-01c7c241e9c4")
+	)
+	(text "Spare GPIOs for up to 3 extra buttons (volume/power): \nIO33 (pin 9)\nIO2 (pin 24)\nIO12 (pin 14)\n\nNote: IO2 and IO12 are strapping pins: no external pull-ups.\nPlan: Leave NC for now, handle in firmware."
+		(exclude_from_sim no)
+		(at 82.804 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e437c6ec-8fd6-4da0-b5ec-63e815a4b1f9")
 	)
 	(junction
 		(at 160.02 149.86)
