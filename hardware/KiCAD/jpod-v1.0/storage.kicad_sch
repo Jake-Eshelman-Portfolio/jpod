@@ -989,7 +989,7 @@
 	)
 	(text "NC due to no GPIO. This tells if SD card is inserted."
 		(exclude_from_sim no)
-		(at 62.23 71.628 0)
+		(at 49.53 71.628 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2666,8 +2666,18 @@
 				)
 			)
 		)
-		(property "Value" "SD_Card"
+		(property "Value" "DM3AT-SF-PEJM5"
 			(at 132.08 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "microSD card slot"
+			(at 132.08 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -4259,8 +4259,18 @@
 				)
 			)
 		)
-		(property "Value" "ESD"
+		(property "Value" "USBLC6-2P6"
 			(at 106.68 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "USB ESD protection"
+			(at 106.68 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4467,25 +4477,33 @@
 		(dnp no)
 		(uuid "37044c62-d26d-47d7-974a-d20076be069e")
 		(property "Reference" "U14"
-			(at 215.9 154.94 0)
+			(at 177.8 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Value" "UART_Bridge"
-			(at 215.9 157.48 0)
+		(property "Value" "CP2102N-A02-GQFN24R"
+			(at 177.8 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+			)
+		)
+		(property "Function" "USB-UART bridge"
+			(at 177.8 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "jpod:CP2102N-A02-GQFN24R"
@@ -6619,7 +6637,7 @@
 		(fields_autoplaced yes)
 		(uuid "c56f3be3-c7de-4530-af01-d33c995d7179")
 		(property "Reference" "J5"
-			(at 60.96 86.36 0)
+			(at 62.23 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6628,8 +6646,18 @@
 				)
 			)
 		)
-		(property "Value" "USB_CON"
-			(at 60.96 88.9 0)
+		(property "Value" "USB4105-GF-A"
+			(at 62.23 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "USB-C port"
+			(at 62.23 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

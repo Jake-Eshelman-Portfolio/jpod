@@ -1878,7 +1878,7 @@
 	)
 	(text "IM pins: 0110 for 4-line 8bit serial I/F\n0 already set. 3-5 = 110"
 		(exclude_from_sim no)
-		(at 110.49 41.91 0)
+		(at 128.27 41.91 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2291,7 +2291,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 86.36 57.15 90)
+			(at 81.915 60.198 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2522,8 +2522,18 @@
 				)
 			)
 		)
-		(property "Value" "LCD_HEADER"
+		(property "Value" "FH12-22S-0.5SH(55)"
 			(at 67.31 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "LCD connector"
+			(at 67.31 24.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

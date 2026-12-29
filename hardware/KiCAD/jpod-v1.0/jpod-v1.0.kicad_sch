@@ -3526,7 +3526,7 @@
 		(fields_autoplaced yes)
 		(uuid "0f9ea9a2-8f7e-4a37-95ef-2519cbcd6cf4")
 		(property "Reference" "U1"
-			(at 182.88 70.739 0)
+			(at 189.23 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3535,8 +3535,18 @@
 				)
 			)
 		)
-		(property "Value" "ESP32"
-			(at 182.88 73.279 0)
+		(property "Value" "ESP32-WROVER-E-N16R8"
+			(at 189.23 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "ESP32 module"
+			(at 189.23 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

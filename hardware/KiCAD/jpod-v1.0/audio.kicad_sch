@@ -3650,7 +3650,7 @@
 		(dnp no)
 		(uuid "36bbdc8c-2d4c-4deb-806b-25a00937497c")
 		(property "Reference" "C29"
-			(at 71.12 128.27 0)
+			(at 66.62 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3660,7 +3660,7 @@
 			)
 		)
 		(property "Value" "220uF"
-			(at 71.12 130.81 0)
+			(at 66.62 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4212,8 +4212,18 @@
 				)
 			)
 		)
-		(property "Value" "1.8V_Regulator"
+		(property "Value" "TLV75518PDBVR"
 			(at 68.58 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "1.8V regulator"
+			(at 68.58 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4384,7 +4394,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -4457,8 +4467,18 @@
 				)
 			)
 		)
-		(property "Value" "3.5mm Jack"
-			(at 29.21 129.78 0)
+		(property "Value" "SJ-43514-SMT-TR"
+			(at 29.21 130.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "3.5mm headphone jack"
+			(at 29.21 124.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5235,7 +5255,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -5531,25 +5551,33 @@
 		(dnp no)
 		(uuid "9678e9fd-977b-48a8-8989-76593bd9f928")
 		(property "Reference" "U3"
-			(at 210.82 147.32 0)
+			(at 162.56 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
-		(property "Value" "DAC"
-			(at 210.82 149.86 0)
+		(property "Value" "TLV320DAC3100IRHBT"
+			(at 162.56 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+			)
+		)
+		(property "Function" "Audio DAC"
+			(at 162.56 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" "jpod:TLV320DAC3100IRHBT"
