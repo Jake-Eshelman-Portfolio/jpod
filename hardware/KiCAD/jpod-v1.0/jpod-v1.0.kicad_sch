@@ -2143,7 +2143,7 @@
 	)
 	(text "Reset pin RC circuit\n"
 		(exclude_from_sim no)
-		(at 373.38 138.43 0)
+		(at 369.316 136.906 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2247,6 +2247,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6a0f934d-2449-4c0b-a8ca-2b3b97fd1d93")
+	)
+	(junction
+		(at 394.97 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7fd09351-288c-422e-bac7-6cbd71d34a88")
 	)
 	(junction
 		(at 327.66 104.14)
@@ -2675,17 +2681,6 @@
 	)
 	(wire
 		(pts
-			(xy 370.84 142.24) (xy 401.32 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 255 127 14 1)
-		)
-		(uuid "5d3241e0-34fb-4150-83ba-cba5165bf305")
-	)
-	(wire
-		(pts
 			(xy 401.32 228.6) (xy 398.78 228.6)
 		)
 		(stroke
@@ -2707,6 +2702,17 @@
 	)
 	(wire
 		(pts
+			(xy 370.84 147.32) (xy 394.97 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 255 127 14 1)
+		)
+		(uuid "610a2c4f-4e46-4a7b-899d-e82453645aaf")
+	)
+	(wire
+		(pts
 			(xy 312.42 165.1) (xy 312.42 162.56)
 		)
 		(stroke
@@ -2717,6 +2723,17 @@
 	)
 	(wire
 		(pts
+			(xy 394.97 152.4) (xy 394.97 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 255 127 14 1)
+		)
+		(uuid "6debcf3f-8259-48b9-87e9-4ce3caf65ff0")
+	)
+	(wire
+		(pts
 			(xy 424.18 124.46) (xy 425.45 124.46)
 		)
 		(stroke
@@ -2724,6 +2741,17 @@
 			(type default)
 		)
 		(uuid "6e8e41dd-ee05-49a5-be84-3e1cabd24b51")
+	)
+	(wire
+		(pts
+			(xy 401.32 142.24) (xy 394.97 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 255 127 14 1)
+		)
+		(uuid "711613af-3c7d-47c3-9785-49e4a370de1b")
 	)
 	(wire
 		(pts
@@ -2746,6 +2774,17 @@
 			(color 148 103 189 1)
 		)
 		(uuid "754f8783-01f7-463c-80db-d3db0f4a38e8")
+	)
+	(wire
+		(pts
+			(xy 401.32 147.32) (xy 394.97 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 255 127 14 1)
+		)
+		(uuid "76bc1ea1-e38e-422e-867a-04d2d3009c0a")
 	)
 	(wire
 		(pts
@@ -2885,6 +2924,17 @@
 			(color 214 39 40 1)
 		)
 		(uuid "b530c539-b038-4807-b035-5128dd84ce1f")
+	)
+	(wire
+		(pts
+			(xy 370.84 142.24) (xy 387.35 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 255 127 14 1)
+		)
+		(uuid "beb015ee-a7c0-45c7-83a9-1779b6ffde32")
 	)
 	(wire
 		(pts
@@ -3029,17 +3079,6 @@
 			(type default)
 		)
 		(uuid "e71d9790-8eec-4a78-9f42-b174f48b6d8c")
-	)
-	(wire
-		(pts
-			(xy 370.84 147.32) (xy 401.32 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 255 127 14 1)
-		)
-		(uuid "eabc6671-793e-46ac-aaaf-e248755be947")
 	)
 	(wire
 		(pts
@@ -4669,14 +4708,13 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 393.7 133.35 0)
+			(at 394.462 134.112 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5051,6 +5089,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 387.35 152.4 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d0ec42e0-6cb3-485e-a0a0-3ee38cc7f76c")
+		(property "Reference" "#PWR097"
+			(at 391.16 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 381 152.4 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 387.35 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 387.35 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 387.35 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1d878af-e111-415f-95e5-9f44094b7fec")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
+					(reference "#PWR097")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 298.45 181.61 0)
 		(unit 1)
@@ -5205,6 +5320,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 391.16 152.4 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f11542c7-2eab-42fa-8b84-2877df172c5b")
+		(property "Reference" "R26"
+			(at 391.16 149.884 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "10K"
+			(at 391.16 154.916 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 391.16 150.622 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "54151bb2-a4c8-4ace-b9f1-577ba3ca522f")
+		)
+		(pin "2"
+			(uuid "6f30d521-2824-4b71-97bf-e9484dd7cb1e")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 317.5 107.95 180)
 		(unit 1)
@@ -5279,6 +5473,84 @@
 			(project "jpod-v1.0"
 				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
 					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 391.16 142.24 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fcdf6b22-bcde-44dc-a302-b2861fbfbbce")
+		(property "Reference" "R27"
+			(at 391.16 138.176 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "500"
+			(at 391.16 139.724 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 391.16 144.018 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fd2bcf48-f48d-4401-a036-776e3d762f4e")
+		)
+		(pin "2"
+			(uuid "23336263-9446-4d88-b5c8-e892ba93faaa")
+		)
+		(instances
+			(project "jpod-v1.0"
+				(path "/6f39d746-fc34-453f-ad9d-f86b2a09a03d"
+					(reference "R27")
 					(unit 1)
 				)
 			)
