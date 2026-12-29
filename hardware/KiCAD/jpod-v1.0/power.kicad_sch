@@ -5998,16 +5998,6 @@
 				)
 			)
 		)
-		(property "Function" "Battery charger"
-			(at 120.65 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "jpod:BQ24075RGTR"
 			(at 120.65 137.16 0)
 			(hide yes)
@@ -6033,6 +6023,16 @@
 		)
 		(property "Description" ""
 			(at 120.65 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Battery charger"
+			(at 120.65 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6753,16 +6753,6 @@
 				)
 			)
 		)
-		(property "Function" "3.3V buck-boost"
-			(at 298.45 111.76 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "jpod:TPS63020DSJT"
 			(at 298.45 137.16 0)
 			(hide yes)
@@ -6796,6 +6786,16 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "Function" "3.3V buck-boost"
+			(at 298.45 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "MFANUFACTURER" "Texas Instruments"
@@ -7404,17 +7404,6 @@
 				(justify left)
 			)
 		)
-		(property "Function" "Battery connector"
-			(at 212.09 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "jpod:S2B-PH-SM4-TB"
 			(at 214.63 138.43 0)
 			(hide yes)
@@ -7446,6 +7435,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "Battery connector"
+			(at 212.09 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(property "MANUFACTURER" "JST"
@@ -7987,17 +7987,6 @@
 				(justify left)
 			)
 		)
-		(property "Function" "Fuel gauge"
-			(at 204.47 171.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(property "Footprint" "jpod:MAX17048G_T10"
 			(at 189.23 190.5 0)
 			(hide yes)
@@ -8029,6 +8018,17 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Function" "Fuel gauge"
+			(at 204.47 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"

@@ -4222,16 +4222,6 @@
 				)
 			)
 		)
-		(property "Function" "1.8V regulator"
-			(at 68.58 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "jpod:TLV75518PDBVR"
 			(at 68.58 66.04 0)
 			(hide yes)
@@ -4257,6 +4247,16 @@
 		)
 		(property "Description" ""
 			(at 68.58 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "1.8V regulator"
+			(at 68.58 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4477,16 +4477,6 @@
 				)
 			)
 		)
-		(property "Function" "3.5mm headphone jack"
-			(at 29.21 124.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "jpod:SJ-43514-SMT-TR"
 			(at 26.67 142.24 0)
 			(hide yes)
@@ -4512,6 +4502,16 @@
 		)
 		(property "Description" ""
 			(at 26.67 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "3.5mm headphone jack"
+			(at 29.21 124.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5570,16 +5570,6 @@
 				)
 			)
 		)
-		(property "Function" "Audio DAC"
-			(at 162.56 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "jpod:TLV320DAC3100IRHBT"
 			(at 101.6 119.38 0)
 			(hide yes)
@@ -5605,6 +5595,16 @@
 		)
 		(property "Description" ""
 			(at 101.6 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "Audio DAC"
+			(at 162.56 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -1328,7 +1328,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 60.96 -25.4 180)
+					(at 60.96 -20.32 180)
 					(length 5.08)
 					(name "IO0"
 						(effects
@@ -1490,7 +1490,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 60.96 -22.86 180)
+					(at 60.96 -17.78 180)
 					(length 5.08)
 					(name "RXD0"
 						(effects
@@ -1508,7 +1508,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 60.96 -20.32 180)
+					(at 60.96 -15.24 180)
 					(length 5.08)
 					(name "TXD0"
 						(effects
@@ -2121,7 +2121,7 @@
 	)
 	(text "Reset pin RC circuit\n"
 		(exclude_from_sim no)
-		(at 216.916 96.266 0)
+		(at 216.916 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2238,7 +2238,7 @@
 		(uuid "6a0f934d-2449-4c0b-a8ca-2b3b97fd1d93")
 	)
 	(junction
-		(at 242.57 106.68)
+		(at 242.57 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7fd09351-288c-422e-bac7-6cbd71d34a88")
@@ -2352,7 +2352,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 104.14) (xy 248.92 104.14)
+			(xy 218.44 99.06) (xy 248.92 99.06)
 		)
 		(stroke
 			(width 0)
@@ -2691,7 +2691,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 106.68) (xy 242.57 106.68)
+			(xy 218.44 101.6) (xy 242.57 101.6)
 		)
 		(stroke
 			(width 0)
@@ -2712,17 +2712,6 @@
 	)
 	(wire
 		(pts
-			(xy 242.57 111.76) (xy 242.57 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-			(color 255 127 14 1)
-		)
-		(uuid "6debcf3f-8259-48b9-87e9-4ce3caf65ff0")
-	)
-	(wire
-		(pts
 			(xy 271.78 83.82) (xy 273.05 83.82)
 		)
 		(stroke
@@ -2733,7 +2722,7 @@
 	)
 	(wire
 		(pts
-			(xy 248.92 101.6) (xy 242.57 101.6)
+			(xy 248.92 96.52) (xy 234.95 96.52)
 		)
 		(stroke
 			(width 0)
@@ -2766,7 +2755,7 @@
 	)
 	(wire
 		(pts
-			(xy 248.92 106.68) (xy 242.57 106.68)
+			(xy 248.92 101.6) (xy 242.57 101.6)
 		)
 		(stroke
 			(width 0)
@@ -2916,7 +2905,7 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 101.6) (xy 234.95 101.6)
+			(xy 218.44 96.52) (xy 227.33 96.52)
 		)
 		(stroke
 			(width 0)
@@ -3124,7 +3113,7 @@
 		(uuid "ffb89ccc-a5f3-4a3a-97d9-6c4a4e90b139")
 	)
 	(label "RX"
-		(at 223.52 104.14 0)
+		(at 223.52 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3324,7 +3313,7 @@
 		(uuid "71e1bb3a-d653-4f84-a2ff-91b165793a17")
 	)
 	(label "TX"
-		(at 223.52 101.6 0)
+		(at 223.52 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3354,7 +3343,7 @@
 		(uuid "91b38116-1514-40c3-94be-c1f7b4fdf4b8")
 	)
 	(label "ESP_IO0"
-		(at 223.52 106.68 0)
+		(at 223.52 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3545,16 +3534,6 @@
 				)
 			)
 		)
-		(property "Function" "ESP32 module"
-			(at 189.23 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "jpod:ESP32-WROVER-E_EXP"
 			(at 157.48 81.28 0)
 			(hide yes)
@@ -3588,6 +3567,16 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "Function" "ESP32 module"
+			(at 189.23 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "MF" "Espressif Systems"
@@ -4057,7 +4046,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left"
 			(at 129.54 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -4226,7 +4215,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Vertical_SMD_Pin1Left"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left"
 			(at 129.54 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -5025,7 +5014,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Vertical_SMD_Pin1Left"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left"
 			(at 129.54 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -5089,7 +5078,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 234.95 111.76 90)
+		(at 242.57 109.22 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5100,7 +5089,7 @@
 		(fields_autoplaced yes)
 		(uuid "d0ec42e0-6cb3-485e-a0a0-3ee38cc7f76c")
 		(property "Reference" "#PWR097"
-			(at 238.76 111.76 0)
+			(at 242.57 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5111,7 +5100,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 228.6 111.76 90)
+			(at 242.57 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5121,7 +5110,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 234.95 111.76 0)
+			(at 242.57 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5132,7 +5121,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 234.95 111.76 0)
+			(at 242.57 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5143,7 +5132,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 234.95 111.76 0)
+			(at 242.57 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5320,7 +5309,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 238.76 111.76 270)
+		(at 242.57 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5331,27 +5320,29 @@
 		(fields_autoplaced yes)
 		(uuid "f11542c7-2eab-42fa-8b84-2877df172c5b")
 		(property "Reference" "R26"
-			(at 238.76 109.244 90)
+			(at 244.475 104.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10K"
-			(at 238.76 114.276 90)
+			(at 244.475 106.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1 1)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 238.76 109.982 90)
+			(at 242.57 103.632 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5362,7 +5353,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 111.76 0)
+			(at 242.57 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5373,7 +5364,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 238.76 111.76 0)
+			(at 242.57 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5479,7 +5470,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 238.76 101.6 90)
+		(at 231.14 96.52 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5489,7 +5480,7 @@
 		(dnp no)
 		(uuid "fcdf6b22-bcde-44dc-a302-b2861fbfbbce")
 		(property "Reference" "R27"
-			(at 238.76 97.536 90)
+			(at 231.14 92.456 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5499,7 +5490,7 @@
 			)
 		)
 		(property "Value" "500"
-			(at 238.76 99.084 90)
+			(at 231.14 94.004 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5509,7 +5500,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 238.76 103.378 90)
+			(at 231.14 98.298 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5520,7 +5511,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 101.6 0)
+			(at 231.14 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5531,7 +5522,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 238.76 101.6 0)
+			(at 231.14 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5952,7 +5943,7 @@
 			)
 		)
 		(pin "ESP_IO0" input
-			(at 248.92 106.68 180)
+			(at 248.92 101.6 180)
 			(uuid "8df75e59-061d-47b7-a0f2-11a4d889a06c")
 			(effects
 				(font
@@ -5962,7 +5953,7 @@
 			)
 		)
 		(pin "RX" input
-			(at 248.92 104.14 180)
+			(at 248.92 99.06 180)
 			(uuid "cfdb7399-3a71-4311-8090-8a1aa1de5746")
 			(effects
 				(font
@@ -5972,7 +5963,7 @@
 			)
 		)
 		(pin "TX" input
-			(at 248.92 101.6 180)
+			(at 248.92 96.52 180)
 			(uuid "31d10a52-e5ae-49b4-b230-4adf1be1c4ae")
 			(effects
 				(font

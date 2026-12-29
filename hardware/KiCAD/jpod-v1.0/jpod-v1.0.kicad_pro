@@ -72,24 +72,8 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "courtyards_overlap|101125000|57955000|9cdd1c3f-8a2b-4aad-9093-1b24a2388f8f|e60e97ac-b40a-4bda-813d-16e09f448c82",
+          "courtyards_overlap|156425000|140555000|9cdd1c3f-8a2b-4aad-9093-1b24a2388f8f|e60e97ac-b40a-4bda-813d-16e09f448c82",
           "J4 courtyard is an oversized box. D4 sits in free space beside the jack body, no physical overlap."
-        ],
-        [
-          "hole_clearance|139700000|143220000|dc7f6062-714a-40e9-ad6d-6db701ac253f|e5d943ae-df53-406e-b1e1-3a5c594786ff",
-          ""
-        ],
-        [
-          "hole_clearance|139900000|143220000|db528efd-f9d5-4689-b7e1-b2f2612e453d|e5d943ae-df53-406e-b1e1-3a5c594786ff",
-          "Pad-to-peg spacing is set by the USB4105 connector footprint. Check against fab limits before ordering."
-        ],
-        [
-          "hole_clearance|145300000|143220000|67866b26-1846-4c0d-ac6c-d2cb4bb24773|91c0effc-dad5-4217-8f4c-759745d74cc3",
-          "Pad-to-peg spacing is set by the USB4105 connector footprint. Check against fab limits before ordering."
-        ],
-        [
-          "hole_clearance|145500000|143220000|504bde26-5902-47d1-a106-dc7acceddb94|91c0effc-dad5-4217-8f4c-759745d74cc3",
-          "Pad-to-peg spacing is set by the USB4105 connector footprint. Check against fab limits before ordering."
         ]
       ],
       "meta": {
@@ -573,6 +557,14 @@
   },
   "erc": {
     "erc_exclusions": [
+      [
+        "pin_to_pin|1409700|1371600|6a28b7a7-935f-4a85-bf5b-c201d7f198b4|29643c45-71e0-4161-9db3-d9b7b6ba403c|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9",
+        "battery line is bidirectional"
+      ],
+      [
+        "pin_to_pin|1409700|1397000|048d1b53-733a-4e69-9f83-3242ff4ab4c0|29643c45-71e0-4161-9db3-d9b7b6ba403c|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9|/6f39d746-fc34-453f-ad9d-f86b2a09a03d/0cf93859-858d-43e5-a4b3-c265b0c77bc9",
+        "battery line is bidirectional"
+      ],
       [
         "pin_to_pin|2687320|1217930|3fd1c806-17ef-4008-a4be-33b9ec818b28|0b7c0ecb-10ad-42fa-9a39-88dcb2248a62|/6f39d746-fc34-453f-ad9d-f86b2a09a03d|/6f39d746-fc34-453f-ad9d-f86b2a09a03d|/6f39d746-fc34-453f-ad9d-f86b2a09a03d",
         ""
@@ -1140,7 +1132,7 @@
         "uuid": "6f39d746-fc34-453f-ad9d-f86b2a09a03d"
       }
     ],
-    "used_designators": "U1-14,J1-7,#FLG1-5,R1-61,#PWR1-3,#PWR7,#PWR9-13,#PWR19-131,C1-43,Q1-17,SW_Down1-2,SW_Left1-2,SW_Right1-2,SW_Sel1-2,SW_Up1-2,D1-4,L1,P1,S1,TP1-7",
+    "used_designators": "U1-14,#FLG1-5,R1-61,J1-7,#PWR1-3,#PWR7,#PWR9-13,#PWR19-131,C1-43,Q1-17,SW_Down1-2,SW_Left1-2,SW_Right1-2,SW_Sel1-2,SW_Up1-2,D1-4,L1,P1,S1,TP1-7",
     "variants": []
   },
   "sheets": [

@@ -2676,16 +2676,6 @@
 				)
 			)
 		)
-		(property "Function" "microSD card slot"
-			(at 132.08 34.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "jpod:HRS_DM3AT-SF-PEJM5"
 			(at 132.08 62.23 0)
 			(hide yes)
@@ -2711,6 +2701,16 @@
 		)
 		(property "Description" ""
 			(at 132.08 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "microSD card slot"
+			(at 132.08 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
