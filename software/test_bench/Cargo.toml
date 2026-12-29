@@ -1,7 +1,7 @@
 [package]
 name = "test_bench"
 version = "0.1.0"
-authors = ["PaulBeggs <paulbeggs03@gmail.com>"]
+authors = ["PaulBeggs"]
 edition = "2021"
 resolver = "2"
 rust-version = "1.82"
