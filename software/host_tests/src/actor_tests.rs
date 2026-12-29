@@ -8,18 +8,18 @@ use std::{
     thread::{self, Scope, ScopedJoinHandle},
 };
 
-use esp_idf_svc::hal::{
-    gpio::{Gpio13, Gpio27, Gpio4, Gpio5},
-    i2c::I2cDriver,
-    i2s::{I2sDriver, I2sTx},
-    spi::SpiDriver,
-};
 use crate::{
     active_object::{mailbox, ActiveObject, Address},
     dac::{spawn_dac_worker, DacMessage, DacWorker},
     screen::{spawn_screen_worker, ScreenMessage, ScreenWorker},
     sd::{spawn_sd_worker, SdMessage, SdWorker, MP3_DIR},
     shared_types::Song,
+};
+use esp_idf_svc::hal::{
+    gpio::{Gpio13, Gpio27, Gpio4, Gpio5},
+    i2c::I2cDriver,
+    i2s::{I2sDriver, I2sTx},
+    spi::SpiDriver,
 };
 
 // Same capacity as firmware `main.rs`.
@@ -70,13 +70,21 @@ fn launch_screen<'scope, 'env: 'scope>(
 fn launch_recording_sd<'scope, 'env: 'scope>(
     scope: &'scope Scope<'scope, 'env>,
     requests: &'scope mut Vec<SdMessage>,
-) -> (Address<SdMessage>, ScopedJoinHandle<'scope, Result<(), Infallible>>) {
+) -> (
+    Address<SdMessage>,
+    ScopedJoinHandle<'scope, Result<(), Infallible>>,
+) {
     let (address, mailbox) = mailbox(capacity());
     let worker = ActiveObject::new("sd", NonZeroUsize::new(8 * 1024).unwrap())
-        .spawn_scoped(scope, mailbox, || Ok(()), move |_, message| {
-            requests.push(message);
-            ControlFlow::Continue(())
-        })
+        .spawn_scoped(
+            scope,
+            mailbox,
+            || Ok(()),
+            move |_, message| {
+                requests.push(message);
+                ControlFlow::Continue(())
+            },
+        )
         .unwrap();
     (address, worker)
 }
@@ -85,13 +93,21 @@ fn launch_recording_sd<'scope, 'env: 'scope>(
 fn launch_recording_screen<'scope, 'env: 'scope>(
     scope: &'scope Scope<'scope, 'env>,
     messages: &'scope mut Vec<ScreenMessage>,
-) -> (Address<ScreenMessage>, ScopedJoinHandle<'scope, Result<(), Infallible>>) {
+) -> (
+    Address<ScreenMessage>,
+    ScopedJoinHandle<'scope, Result<(), Infallible>>,
+) {
     let (address, mailbox) = mailbox(capacity());
     let worker = ActiveObject::new("screen", NonZeroUsize::new(8 * 1024).unwrap())
-        .spawn_scoped(scope, mailbox, || Ok(()), move |_, message| {
-            messages.push(message);
-            ControlFlow::Continue(())
-        })
+        .spawn_scoped(
+            scope,
+            mailbox,
+            || Ok(()),
+            move |_, message| {
+                messages.push(message);
+                ControlFlow::Continue(())
+            },
+        )
         .unwrap();
     (address, worker)
 }
@@ -100,13 +116,21 @@ fn launch_recording_screen<'scope, 'env: 'scope>(
 fn launch_recording_dac<'scope, 'env: 'scope>(
     scope: &'scope Scope<'scope, 'env>,
     messages: &'scope mut Vec<DacMessage>,
-) -> (Address<DacMessage>, ScopedJoinHandle<'scope, Result<(), Infallible>>) {
+) -> (
+    Address<DacMessage>,
+    ScopedJoinHandle<'scope, Result<(), Infallible>>,
+) {
     let (address, mailbox) = mailbox(capacity());
     let worker = ActiveObject::new("dac", NonZeroUsize::new(8 * 1024).unwrap())
-        .spawn_scoped(scope, mailbox, || Ok(()), move |_, message| {
-            messages.push(message);
-            ControlFlow::Continue(())
-        })
+        .spawn_scoped(
+            scope,
+            mailbox,
+            || Ok(()),
+            move |_, message| {
+                messages.push(message);
+                ControlFlow::Continue(())
+            },
+        )
         .unwrap();
     (address, worker)
 }
@@ -180,7 +204,10 @@ fn given_system_has_songs_on_sd_when_select_is_short_pressed_then_decoded_audio_
     });
 
     // Then
-    assert_eq!(i2c.lock().unwrap().writes.first(), Some(&(0x18, vec![0x00, 0x00])));
+    assert_eq!(
+        i2c.lock().unwrap().writes.first(),
+        Some(&(0x18, vec![0x00, 0x00]))
+    );
     let i2s = i2s.lock().unwrap();
     assert!(i2s.enabled);
     assert_eq!(i2s.bytes.len(), 3 * 1152 * 2 * 2);
@@ -214,16 +241,18 @@ fn given_screen_is_on_when_select_is_long_pressed_then_screen_sleeps() {
 }
 
 #[test]
-fn given_screen_is_on_song_menu_when_up_or_down_is_pressed_then_select_plays_the_highlighted_song() {
+fn given_screen_is_on_song_menu_when_up_or_down_is_pressed_then_select_plays_the_highlighted_song()
+{
     // Given
     let spi_bus = SpiDriver::default();
     let mut sd_requests = Vec::new();
 
     thread::scope(|scope| {
         let (sd_address, sd) = launch_recording_sd(scope, &mut sd_requests);
-        let (screen_address, screen) =
-            launch_screen(scope, &spi_bus, Gpio4::default(), sd_address);
-        screen_address.post(ScreenMessage::ShareSongs(songs(3))).unwrap();
+        let (screen_address, screen) = launch_screen(scope, &spi_bus, Gpio4::default(), sd_address);
+        screen_address
+            .post(ScreenMessage::ShareSongs(songs(3)))
+            .unwrap();
 
         // When
         screen_address.post(ScreenMessage::DownPressed).unwrap();
@@ -311,7 +340,8 @@ fn given_sd_has_no_songs_when_fetch_songs_is_received_then_sd_shares_empty_song_
 }
 
 #[test]
-fn given_sd_has_multiple_songs_when_decode_mp3_is_received_then_sd_streams_selected_song_pcm_to_dac() {
+fn given_sd_has_multiple_songs_when_decode_mp3_is_received_then_sd_streams_selected_song_pcm_to_dac(
+) {
     // Given
     let sd_card = tempfile::tempdir().unwrap();
     write_silent_mp3_file(sd_card.path(), "short.mp3", 1);
@@ -351,9 +381,7 @@ fn given_sd_has_multiple_songs_when_decode_mp3_is_received_then_sd_streams_selec
             .unwrap();
 
         // When
-        sd_address
-            .post(SdMessage::DecodeMP3(longer_index))
-            .unwrap();
+        sd_address.post(SdMessage::DecodeMP3(longer_index)).unwrap();
 
         drop(sd_address);
         sd.join().unwrap().unwrap();
@@ -373,7 +401,8 @@ fn given_sd_has_multiple_songs_when_decode_mp3_is_received_then_sd_streams_selec
 }
 
 #[test]
-fn given_sd_has_mp3_with_corrupt_frame_when_decode_mp3_is_received_then_sd_skips_bad_frame_and_continues_streaming() {
+fn given_sd_has_mp3_with_corrupt_frame_when_decode_mp3_is_received_then_sd_skips_bad_frame_and_continues_streaming(
+) {
     // Given: valid frame, frame with invalid Layer III side-info, then another valid frame.
     let sd_card = tempfile::tempdir().unwrap();
     let mut valid_frame = [0u8; 417];
@@ -422,7 +451,11 @@ fn given_sd_has_unplayable_mp3_when_decode_mp3_is_received_then_sd_stays_alive_f
     // Given
     let sd_card = tempfile::tempdir().unwrap();
     write_silent_mp3_file(sd_card.path(), "valid.mp3", 2);
-    fs::write(sd_card.path().join(MP3_DIR).join("broken.mp3"), b"not an mp3").unwrap();
+    fs::write(
+        sd_card.path().join(MP3_DIR).join("broken.mp3"),
+        b"not an mp3",
+    )
+    .unwrap();
     let mount = sd_card.path().to_str().unwrap();
     let spi_bus = SpiDriver::default();
     let mut dac_messages = Vec::new();
@@ -516,7 +549,8 @@ fn given_dac_is_powered_on_when_initialized_then_dac_resets_enables_i2s_and_powe
 }
 
 #[test]
-fn given_dac_is_initialized_when_play_chunk_is_received_then_pcm_samples_are_streamed_to_i2s_in_order() {
+fn given_dac_is_initialized_when_play_chunk_is_received_then_pcm_samples_are_streamed_to_i2s_in_order(
+) {
     // Given
     let i2c_bus = I2cDriver::default();
     let i2s_bus = I2sDriver::default();
@@ -551,7 +585,8 @@ fn given_dac_is_initialized_when_play_chunk_is_received_then_pcm_samples_are_str
 }
 
 #[test]
-fn given_dac_is_initialized_when_test_i2c_is_received_then_dac_verifies_readback_and_restores_register() {
+fn given_dac_is_initialized_when_test_i2c_is_received_then_dac_verifies_readback_and_restores_register(
+) {
     // Given
     let i2c_bus = I2cDriver::default();
     let i2s_bus = I2sDriver::default();
@@ -579,5 +614,3 @@ fn given_dac_is_initialized_when_test_i2c_is_received_then_dac_verifies_readback
         &[(0x18, vec![28, 0x00]), (0x18, vec![28])]
     );
 }
-
-

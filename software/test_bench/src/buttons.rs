@@ -55,7 +55,6 @@ fn register_button_interrupt(
     button.enable_interrupt()
 }
 
-
 pub fn register_button_interrupts(
     mut buttons: Buttons,
     screen_address: Address<ScreenMessage>,
@@ -74,7 +73,6 @@ pub fn register_button_interrupts(
         // Button press interrupt will arrive here, debounce check, reenable, back to sleep
         FreeRtos::delay_ms(30);
         if is_pressed(&buttons.up) {
-            
             match screen_address.try_post(ScreenMessage::SetStatus(ScreenStatus::UpPressed)) {
                 Ok(()) | Err(TrySendError::Full(_)) => {}
                 Err(TrySendError::Disconnected(_)) => break,

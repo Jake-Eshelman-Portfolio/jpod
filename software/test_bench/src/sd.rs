@@ -4,9 +4,9 @@ use std::{
     io::{Read, Write},
     num::NonZeroUsize,
     ops::ControlFlow,
-    path::{Path},
-    thread::{Scope, ScopedJoinHandle},
+    path::Path,
     sync::Arc,
+    thread::{Scope, ScopedJoinHandle},
 };
 
 use crate::{
@@ -31,9 +31,9 @@ use symphonia::core::{
     audio::GenericAudioBufferRef,
     codecs::audio::AudioDecoderOptions,
     errors::Error as SymphoniaError,
-    formats::{FormatOptions, TrackType, probe::Hint},
+    formats::{probe::Hint, FormatOptions, TrackType},
     io::MediaSourceStream,
-    meta::MetadataOptions
+    meta::MetadataOptions,
 };
 
 pub const MOUNT: &str = "/sdcard";
@@ -99,7 +99,7 @@ impl<MountGuard> SdFilesystem<MountGuard> {
         match message {
             SdMessage::FetchSongs(screen_address) => {
                 if screen_address
-                // Post (address, message)
+                    // Post (address, message)
                     .post(ScreenMessage::ShareSongs(Arc::clone(&self.songs)))
                     .is_err()
                 {
@@ -211,8 +211,6 @@ fn is_mp3(path: &Path) -> bool {
     }
 }
 
-
-
 fn decode_to_pcm_and_post(path: &Path, dac_address: &Address<DacMessage>) {
     let src = match std::fs::File::open(path) {
         Ok(file) => file,
@@ -243,19 +241,24 @@ fn decode_to_pcm_and_post(path: &Path, dac_address: &Address<DacMessage>) {
         return;
     };
 
-    let Some(audio_params) = track.codec_params.as_ref().and_then(|params| params.audio()) else {
+    let Some(audio_params) = track
+        .codec_params
+        .as_ref()
+        .and_then(|params| params.audio())
+    else {
         log::error!("sd: missing audio codec parameters in {}", path.display());
         return;
     };
 
     let dec_opts: AudioDecoderOptions = Default::default();
-    let mut decoder = match symphonia::default::get_codecs().make_audio_decoder(audio_params, &dec_opts) {
-        Ok(decoder) => decoder,
-        Err(err) => {
-            log::error!("sd: unsupported codec in {}: {err}", path.display());
-            return;
-        }
-    };
+    let mut decoder =
+        match symphonia::default::get_codecs().make_audio_decoder(audio_params, &dec_opts) {
+            Ok(decoder) => decoder,
+            Err(err) => {
+                log::error!("sd: unsupported codec in {}: {err}", path.display());
+                return;
+            }
+        };
 
     loop {
         let packet = match format.next_packet() {
@@ -307,12 +310,22 @@ mod tests {
         // Each frame is left, right; normalized floats scale by 32768 and saturate.
         assert_eq!(
             samples,
-            [i16::MIN, i16::MAX, -16_384, 16_384, 0, 8_192, i16::MIN, i16::MAX]
+            [
+                i16::MIN,
+                i16::MAX,
+                -16_384,
+                16_384,
+                0,
+                8_192,
+                i16::MIN,
+                i16::MAX
+            ]
         );
     }
 
     #[test]
-    fn given_directory_has_mixed_files_and_subdirs_when_collecting_songs_then_only_mp3_files_are_returned() {
+    fn given_directory_has_mixed_files_and_subdirs_when_collecting_songs_then_only_mp3_files_are_returned(
+    ) {
         let dir = tempfile::tempdir().unwrap();
         fs::write(dir.path().join("track1.mp3"), b"").unwrap();
         fs::write(dir.path().join("TRACK2.MP3"), b"").unwrap();
@@ -343,7 +356,12 @@ mod tests {
         let bus = SpiDriver::default();
         let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
 
-        let result = initialize_sd(&bus, Gpio13::default(), dac_address, dir.path().to_str().unwrap());
+        let result = initialize_sd(
+            &bus,
+            Gpio13::default(),
+            dac_address,
+            dir.path().to_str().unwrap(),
+        );
 
         assert!(matches!(result, Err(SdError::Io(_))));
     }
@@ -354,7 +372,13 @@ mod tests {
         fs::create_dir(dir.path().join(MP3_DIR)).unwrap();
         let bus = SpiDriver::default();
         let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
-        let mut sd = initialize_sd(&bus, Gpio13::default(), dac_address, dir.path().to_str().unwrap()).unwrap();
+        let mut sd = initialize_sd(
+            &bus,
+            Gpio13::default(),
+            dac_address,
+            dir.path().to_str().unwrap(),
+        )
+        .unwrap();
 
         let (screen_address, screen_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
         drop(screen_mailbox);
@@ -373,7 +397,12 @@ mod tests {
         bus.fail_next_sd_init();
         let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
 
-        let result = initialize_sd(&bus, Gpio13::default(), dac_address, dir.path().to_str().unwrap());
+        let result = initialize_sd(
+            &bus,
+            Gpio13::default(),
+            dac_address,
+            dir.path().to_str().unwrap(),
+        );
 
         assert!(matches!(result, Err(SdError::Esp(_))));
     }
@@ -384,7 +413,13 @@ mod tests {
         fs::create_dir(dir.path().join(MP3_DIR)).unwrap();
         let bus = SpiDriver::default();
         let (dac_address, _dac_mailbox) = mailbox(NonZeroUsize::new(1).unwrap());
-        let mut sd = initialize_sd(&bus, Gpio13::default(), dac_address, dir.path().to_str().unwrap()).unwrap();
+        let mut sd = initialize_sd(
+            &bus,
+            Gpio13::default(),
+            dac_address,
+            dir.path().to_str().unwrap(),
+        )
+        .unwrap();
 
         assert_eq!(
             sd.handle_message(SdMessage::DecodeMP3(0)),

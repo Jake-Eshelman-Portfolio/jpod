@@ -8,7 +8,12 @@ use std::{
 
 use crate::active_object::{ActiveObject, Mailbox};
 use esp_idf_svc::{
-    hal::{delay::{BLOCK, FreeRtos}, i2c::I2cDriver, i2s::{I2sDriver, I2sTx}}, sys::EspError,
+    hal::{
+        delay::{FreeRtos, BLOCK},
+        i2c::I2cDriver,
+        i2s::{I2sDriver, I2sTx},
+    },
+    sys::EspError,
 };
 
 #[derive(Clone, Copy)]
@@ -17,30 +22,98 @@ struct Reg {
     addr: u8,
 }
 const DAC_ADDR: u8 = 0x18;
-const SOFTWARE_RESET: Reg = Reg { page: Page::Control, addr: 1 };
-const LR_CHANNEL: Reg = Reg { page: Page::Control, addr: 64 };
-const LEFT_DAC_VOLUME: Reg = Reg { page: Page::Control, addr: 65 };
-const RIGHT_DAC_VOLUME: Reg = Reg { page: Page::Control, addr: 66 };
-const DATA_SLOT_OFFSET: Reg = Reg { page: Page::Control, addr: 28 };
-const PLL_CLOCK_SET: Reg = Reg { page: Page::Control, addr: 4 };
-const PLL_PR: Reg = Reg { page: Page::Control, addr: 5 };
-const PLL_J: Reg = Reg { page: Page::Control, addr: 6 };
-const PLL_D_MSB: Reg = Reg { page: Page::Control, addr: 7 };
-const PLL_D_LSB: Reg = Reg { page: Page::Control, addr: 8 };
-const NDAC: Reg = Reg { page: Page::Control, addr: 11 };
-const MDAC: Reg = Reg { page: Page::Control, addr: 12 };
-const DOSR_MSB: Reg = Reg { page: Page::Control, addr: 13 };
-const DOSR_LSB: Reg = Reg { page: Page::Control, addr: 14 };
-const TIMER_CLOCK: Reg = Reg { page: Page::Timer, addr: 16 };
-const POP_REMOVAL: Reg = Reg { page: Page::Analog, addr: 33 };
-const MIXER_ROUTING: Reg = Reg { page: Page::Analog, addr: 35 }; 
-const LEFT_ANALOG_VOL: Reg = Reg { page: Page::Analog, addr: 36 }; 
-const RIGHT_ANALOG_VOL: Reg = Reg { page: Page::Analog, addr: 37 }; 
-const HPL_DRIVER: Reg = Reg { page: Page::Analog, addr: 40 }; 
-const HPR_DRIVER: Reg = Reg { page: Page::Analog, addr: 41 }; 
-const OUTPUT_DRIVER: Reg = Reg { page: Page::Analog, addr: 31 }; 
-const DAC_POWER: Reg = Reg { page: Page::Control, addr: 63 };
-
+const SOFTWARE_RESET: Reg = Reg {
+    page: Page::Control,
+    addr: 1,
+};
+const LR_CHANNEL: Reg = Reg {
+    page: Page::Control,
+    addr: 64,
+};
+const LEFT_DAC_VOLUME: Reg = Reg {
+    page: Page::Control,
+    addr: 65,
+};
+const RIGHT_DAC_VOLUME: Reg = Reg {
+    page: Page::Control,
+    addr: 66,
+};
+const DATA_SLOT_OFFSET: Reg = Reg {
+    page: Page::Control,
+    addr: 28,
+};
+const PLL_CLOCK_SET: Reg = Reg {
+    page: Page::Control,
+    addr: 4,
+};
+const PLL_PR: Reg = Reg {
+    page: Page::Control,
+    addr: 5,
+};
+const PLL_J: Reg = Reg {
+    page: Page::Control,
+    addr: 6,
+};
+const PLL_D_MSB: Reg = Reg {
+    page: Page::Control,
+    addr: 7,
+};
+const PLL_D_LSB: Reg = Reg {
+    page: Page::Control,
+    addr: 8,
+};
+const NDAC: Reg = Reg {
+    page: Page::Control,
+    addr: 11,
+};
+const MDAC: Reg = Reg {
+    page: Page::Control,
+    addr: 12,
+};
+const DOSR_MSB: Reg = Reg {
+    page: Page::Control,
+    addr: 13,
+};
+const DOSR_LSB: Reg = Reg {
+    page: Page::Control,
+    addr: 14,
+};
+const TIMER_CLOCK: Reg = Reg {
+    page: Page::Timer,
+    addr: 16,
+};
+const POP_REMOVAL: Reg = Reg {
+    page: Page::Analog,
+    addr: 33,
+};
+const MIXER_ROUTING: Reg = Reg {
+    page: Page::Analog,
+    addr: 35,
+};
+const LEFT_ANALOG_VOL: Reg = Reg {
+    page: Page::Analog,
+    addr: 36,
+};
+const RIGHT_ANALOG_VOL: Reg = Reg {
+    page: Page::Analog,
+    addr: 37,
+};
+const HPL_DRIVER: Reg = Reg {
+    page: Page::Analog,
+    addr: 40,
+};
+const HPR_DRIVER: Reg = Reg {
+    page: Page::Analog,
+    addr: 41,
+};
+const OUTPUT_DRIVER: Reg = Reg {
+    page: Page::Analog,
+    addr: 31,
+};
+const DAC_POWER: Reg = Reg {
+    page: Page::Control,
+    addr: 63,
+};
 
 #[repr(u8)]
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -103,7 +176,8 @@ impl Dac<'_> {
     // IMPORTANT: Only access pages thru the page enum, read/write to any other pages can brick the DAC
     fn select_page(&mut self, page: Page) -> Result<(), EspError> {
         if self.current_page != Some(page) {
-            self.i2c_bus.write(DAC_ADDR, &[Page::Control as u8, page as u8], BLOCK)?;
+            self.i2c_bus
+                .write(DAC_ADDR, &[Page::Control as u8, page as u8], BLOCK)?;
             self.current_page = Some(page);
         }
         Ok(())
@@ -160,7 +234,7 @@ impl Dac<'_> {
     }
 
     fn init_clocking(&mut self) -> Result<(), EspError> {
-        self.write(TIMER_CLOCK, 0x00)?; // 
+        self.write(TIMER_CLOCK, 0x00)?; //
         self.write(PLL_CLOCK_SET, 0x07)?;
         self.write(PLL_J, 20)?;
         self.write(PLL_D_MSB, 0)?;
@@ -270,7 +344,7 @@ fn initialize_dac<'env>(
     let mut dac = Dac {
         i2c_bus,
         i2s_bus,
-        current_page
+        current_page,
     };
     dac.reset_dac()?;
     FreeRtos::delay_ms(Delays::ResetDelay as u32);

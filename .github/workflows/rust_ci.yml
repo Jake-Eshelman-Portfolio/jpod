@@ -1,39 +1,208 @@
-{
-  "name": "main needs a passing PR",
-  "target": "branch",
-  "enforcement": "active",
-  "conditions": {
-    "ref_name": {
-      "include": [
-        "~DEFAULT_BRANCH"
-      ],
-      "exclude": []
-    }
-  },
-  "rules": [
-    {
-      "type": "pull_request",
-      "parameters": {
-        "required_approving_review_count": 0,
-        "dismiss_stale_reviews_on_push": false,
-        "require_code_owner_review": false,
-        "require_last_push_approval": false,
-        "required_review_thread_resolution": false
-      }
-    },
-    {
-      "type": "required_status_checks",
-      "parameters": {
-        "strict_required_status_checks_policy": false,
-        "do_not_enforce_on_create": false,
-        "required_status_checks": [
+name: Software CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "software/**"
+      - "helper_scripts/generate_requirements.py"
+      - ".github/workflows/rust_ci.yml"
+  # No path filter here: "CI gate" is a required check, so it must report on every PR.
+  # The "changes" job skips the real work when a PR does not touch software.
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older run
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect software changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      software: ${{ steps.detect.outputs.software }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - id: detect
+        shell: bash
+        run: |
+          software=true
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            # HEAD is the PR merged into main, HEAD^1 is main
+            files=$(git diff --name-only HEAD^1 HEAD)
+            echo "$files"
+            grep -qE '^(software/|helper_scripts/generate_requirements\.py$|\.github/workflows/rust_ci\.yml$)' <<< "$files" || software=false
+          fi
+          echo "software=$software" >> "$GITHUB_OUTPUT"
+
+  # Unit tests + actor (spec) tests on the host, no ESP32 toolchain needed
+  host-tests:
+    name: Tests, coverage and spec
+    needs: changes
+    if: ${{ needs.changes.outputs.software == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: always
+    defaults:
+      run:
+        shell: bash
+        working-directory: software/host_tests
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component llvm-tools-preview
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: software/host_tests -> target
+
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov
+
+      - name: Run unit and spec tests
+        run: cargo llvm-cov --locked --all-targets --no-report
+
+      - name: Coverage report
+        env:
+          # Same exclusions as `cargo html` (src/bin/html.rs)
+          IGNORE: "/host_tests/src/(bin/|lib[.]rs$|actor_tests[.]rs$)"
+        run: |
+          cargo llvm-cov report --html --ignore-filename-regex "$IGNORE"
           {
-            "context": "CI gate",
-            "integration_id": 15368
+            echo "## Coverage"
+            echo '```'
+            CARGO_TERM_COLOR=never cargo llvm-cov report --ignore-filename-regex "$IGNORE"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate spec
+        if: ${{ !cancelled() }}
+        working-directory: .
+        run: |
+          python3 helper_scripts/generate_requirements.py
+          cat software/requirements.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-report
+          path: software/host_tests/target/llvm-cov/html
+          if-no-files-found: ignore
+
+      - name: Upload spec
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: software-requirements
+          path: software/requirements.md
+
+      - name: Committed spec is up to date
+        if: ${{ !cancelled() }}
+        working-directory: .
+        run: |
+          git diff --exit-code -- software/requirements.md || {
+            echo "::error::software/requirements.md is out of date. Run: python3 helper_scripts/generate_requirements.py"
+            exit 1
           }
-        ]
-      }
-    }
-  ],
-  "bypass_actors": []
-}
+
+      - name: Formatting
+        if: ${{ !cancelled() }}
+        working-directory: software
+        run: |
+          status=0
+          (cd host_tests && cargo +stable fmt --all -- --check) || status=1
+          (cd test_bench && cargo +stable fmt --all -- --check) || status=1
+          exit $status
+
+  # Real ESP32 build against ESP-IDF
+  firmware:
+    name: Firmware build and clippy
+    needs: changes
+    if: ${{ needs.changes.outputs.software == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: never
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: software/test_bench
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up ESP Rust
+        uses: esp-rs/xtensa-toolchain@v1.6
+        with:
+          default: true
+          buildtargets: esp32
+          ldproxy: true
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: software/test_bench -> target
+
+      - name: Build
+        run: cargo build --release --locked 2>&1 | tee "$RUNNER_TEMP/firmware.log"
+
+      # Lints are reported but do not fail the job. Add `-- -D warnings` once they are cleaned up.
+      - name: Clippy
+        run: cargo clippy --release --locked 2>&1 | tee "$RUNNER_TEMP/firmware.log"
+
+      # Puts the real error on the run page, readable without opening the log
+      - name: Show what failed
+        if: ${{ failure() }}
+        run: |
+          log="$RUNNER_TEMP/firmware.log"
+          [ -f "$log" ] || exit 0
+          {
+            echo "## Firmware failure (last 80 lines)"
+            echo '```'
+            tail -n 80 "$log" | cut -c1-600
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          errors=$(grep -E '^error|fatal error|undefined reference|overflowed|will not fit|FAILED:|CMake Error' "$log" | cut -c1-300 | head -n 12 || true)
+          [ -n "$errors" ] || errors=$(tail -n 12 "$log" | cut -c1-300)
+          errors=${errors//'%'/'%25'}
+          errors=${errors//$'\n'/'%0A'}
+          echo "::error title=Firmware failure::$errors"
+
+  # The one check the main branch ruleset requires
+  gate:
+    name: CI gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [changes, host-tests, firmware]
+    if: ${{ always() }}
+    steps:
+      - name: Every job passed or was not needed
+        shell: bash
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          TESTS: ${{ needs.host-tests.result }}
+          FIRMWARE: ${{ needs.firmware.result }}
+        run: |
+          echo "changes=$CHANGES tests=$TESTS firmware=$FIRMWARE"
+          [ "$CHANGES" = "success" ] || exit 1
+          for result in "$TESTS" "$FIRMWARE"; do
+            case "$result" in
+              success|skipped) ;;
+              *) exit 1 ;;
+            esac
+          done

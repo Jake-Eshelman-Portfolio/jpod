@@ -26,5 +26,8 @@ fn main() {
         .current_dir("/mnt/c/Windows")
         .status()
         .expect("failed to launch report in Windows browser");
-    assert!(opened.success(), "failed to launch report in Windows browser");
+    assert!(
+        opened.success(),
+        "failed to launch report in Windows browser"
+    );
 }

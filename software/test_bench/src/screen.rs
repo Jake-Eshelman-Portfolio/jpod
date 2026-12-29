@@ -1,15 +1,15 @@
 use std::{
     num::NonZeroUsize,
     ops::ControlFlow,
-    thread::{Scope, ScopedJoinHandle},
     sync::Arc,
+    thread::{Scope, ScopedJoinHandle},
 };
 
+use crate::shared_types::Song;
 use crate::{
     active_object::{ActiveObject, Address, Mailbox},
     sd::SdMessage,
 };
-use crate::shared_types::Song;
 use display_interface_spi::SPIInterfaceNoCS;
 use embedded_graphics::{
     mono_font::{ascii::FONT_10X20, MonoTextStyle},
@@ -21,9 +21,12 @@ use embedded_graphics::{
 use embedded_hal::spi::MODE_3;
 use esp_idf_svc::{
     hal::{
-        delay::Ets, gpio::{Gpio4, Gpio5, Gpio27, Output, PinDriver}, 
-        spi::{SpiConfig, SpiDeviceDriver, SpiDriver}, units::FromValueType,
-    }, sys::EspError,
+        delay::Ets,
+        gpio::{Gpio27, Gpio4, Gpio5, Output, PinDriver},
+        spi::{SpiConfig, SpiDeviceDriver, SpiDriver},
+        units::FromValueType,
+    },
+    sys::EspError,
 };
 use mipidsi::{models::ST7789, Builder, Display};
 
@@ -58,7 +61,7 @@ pub enum ScreenMessage {
     UpPressed,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)] 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ScreenStatus {
     UpPressed,
     DownPressed,
@@ -84,14 +87,11 @@ impl Screen<'_> {
             .draw(&mut self.display)
             .expect("ST7789 background draw failed");
     }
-    
+
     fn clear_dimensions(&mut self, x: i32, y: i32, size_x: u32, size_y: u32) {
         let starting_point = Point::new(x, y);
         let rectangle_size = Size::new(size_x, size_y);
-        let bounds = Rectangle::new(
-            starting_point,
-            rectangle_size,
-        );
+        let bounds = Rectangle::new(starting_point, rectangle_size);
         bounds
             .into_styled(PrimitiveStyle::with_fill(Rgb565::BLACK))
             .draw(&mut self.display)
@@ -111,9 +111,10 @@ impl Screen<'_> {
     fn draw_status(&mut self, status: ScreenStatus) {
         let style = MonoTextStyle::new(&FONT_10X20, Rgb565::WHITE);
         self.clear_dimensions(
-            0, 
-            (self.height - Screen::STATUS_CLEAR_HEIGHT) as i32, 
-            self.width, Screen::STATUS_CLEAR_HEIGHT
+            0,
+            (self.height - Screen::STATUS_CLEAR_HEIGHT) as i32,
+            self.width,
+            Screen::STATUS_CLEAR_HEIGHT,
         );
         Text::new(
             unpack_screen_status(status),
@@ -145,8 +146,7 @@ impl Screen<'_> {
             .into_styled(PrimitiveStyle::with_fill(background))
             .draw(&mut self.display)
             .expect("ST7789 highlight background draw failed");
-        text
-        .draw(&mut self.display)
+        text.draw(&mut self.display)
             .expect("ST7789 highlight text draw failed");
     }
 
@@ -158,13 +158,16 @@ impl Screen<'_> {
     fn update_menu_position(&mut self, direction: ScreenStatus) {
         let previous_page = self.current_page();
         if direction == ScreenStatus::DownPressed {
-            self.current_position = self.current_position
+            self.current_position = self
+                .current_position
                 .saturating_add(1)
                 .min(self.songs_reference.len().saturating_sub(1));
         } else if direction == ScreenStatus::UpPressed {
             self.current_position = self.current_position.saturating_sub(1);
         } else {
-            log::warn!("Update menu position called with unexpected button direction: {direction:?}");
+            log::warn!(
+                "Update menu position called with unexpected button direction: {direction:?}"
+            );
         }
 
         let max_name_chars = (self.width / FONT_10X20.character_size.width) as usize;
@@ -179,8 +182,7 @@ impl Screen<'_> {
         }
     }
 
-    fn draw_current_page(&mut self)
-    {
+    fn draw_current_page(&mut self) {
         let style = MonoTextStyle::new(&FONT_10X20, Rgb565::WHITE);
         let song_area_height = self
             .height
@@ -193,9 +195,7 @@ impl Screen<'_> {
 
         let start = self.current_page() * songs_per_screen;
 
-        let end = start
-            .saturating_add(songs_per_screen)
-            .min(songs.len());
+        let end = start.saturating_add(songs_per_screen).min(songs.len());
 
         // Start one letter height away from top to avoid rendering offscreen
         let mut baseline_y = Self::LINE_SPACING;
@@ -204,7 +204,6 @@ impl Screen<'_> {
             .into_styled(PrimitiveStyle::with_fill(Rgb565::BLACK))
             .draw(&mut self.display)
             .expect("ST7789 song list clear failed");
-
 
         for song in &songs[start..end] {
             let display_name: String = song.name.chars().take(max_name_chars).collect();
@@ -401,7 +400,8 @@ mod tests {
     }
 
     #[test]
-    fn given_screen_is_on_first_song_of_second_page_when_up_is_pressed_then_screen_updates_to_previous_page() {
+    fn given_screen_is_on_first_song_of_second_page_when_up_is_pressed_then_screen_updates_to_previous_page(
+    ) {
         let bus = SpiDriver::default();
         let (mut screen, _sd_mailbox) = test_screen(&bus, Default::default());
         screen.songs_reference = Arc::new(
@@ -427,7 +427,8 @@ mod tests {
     }
 
     #[test]
-    fn given_screen_is_on_last_song_of_page_when_down_is_pressed_then_screen_updates_to_next_page() {
+    fn given_screen_is_on_last_song_of_page_when_down_is_pressed_then_screen_updates_to_next_page()
+    {
         let bus = SpiDriver::default();
         let (mut screen, _sd_mailbox) = test_screen(&bus, Default::default());
         screen.songs_reference = Arc::new(
@@ -453,7 +454,8 @@ mod tests {
     }
 
     #[test]
-    fn given_backlight_write_fails_when_select_is_long_pressed_then_screen_stays_on_and_continues() {
+    fn given_backlight_write_fails_when_select_is_long_pressed_then_screen_stays_on_and_continues()
+    {
         let bus = SpiDriver::default();
         let backlight_pin = Gpio4::default();
         let backlight = backlight_pin.state();
@@ -469,7 +471,8 @@ mod tests {
     }
 
     #[test]
-    fn given_screen_is_off_and_backlight_write_fails_when_select_is_short_pressed_then_screen_continues() {
+    fn given_screen_is_off_and_backlight_write_fails_when_select_is_short_pressed_then_screen_continues(
+    ) {
         let bus = SpiDriver::default();
         let backlight_pin = Gpio4::default();
         let backlight = backlight_pin.state();
@@ -500,7 +503,8 @@ mod tests {
         );
     }
     #[test]
-    fn given_screen_on_song_menu_when_update_menu_position_receives_unexpected_direction_then_position_is_unchanged() {
+    fn given_screen_on_song_menu_when_update_menu_position_receives_unexpected_direction_then_position_is_unchanged(
+    ) {
         let bus = SpiDriver::default();
         let (mut screen, sd_mailbox) = test_screen(&bus, Default::default());
         drop(sd_mailbox);

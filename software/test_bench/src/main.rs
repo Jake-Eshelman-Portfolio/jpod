@@ -1,23 +1,22 @@
 pub mod active_object;
 mod buttons;
+pub(crate) mod dac;
 pub mod pins;
 mod screen;
 pub(crate) mod sd;
-pub(crate) mod dac;
 mod shared_types;
 
 use esp_idf_svc::hal::delay::FreeRtos;
 use esp_idf_svc::hal::i2s::config::{DataBitWidth, StdConfig};
 use esp_idf_svc::hal::{
     gpio::{
-        Gpio13, Gpio27, Gpio4, Gpio5, Gpio18,
-        Gpio19, Gpio23, Gpio26, Gpio21, Gpio22,
-        Gpio25, Gpio14, AnyIOPin
+        AnyIOPin, Gpio13, Gpio14, Gpio18, Gpio19, Gpio21, Gpio22, Gpio23, Gpio25, Gpio26, Gpio27,
+        Gpio4, Gpio5,
     },
+    i2c::{I2cConfig, I2cDriver, I2C0},
+    i2s::{I2sDriver, I2sTx, I2S0},
     peripherals::Peripherals,
-    spi::{SpiDriver, SPI2, Dma, SpiDriverConfig},
-    i2c::{I2cDriver, I2C0, I2cConfig},
-    i2s::{I2sDriver, I2S0, I2sTx},
+    spi::{Dma, SpiDriver, SpiDriverConfig, SPI2},
 };
 use std::{
     num::NonZeroUsize,
@@ -41,7 +40,7 @@ fn init_esp32() {
 fn init_peripherals() -> (pins::BoardPins, SPI2<'static>, I2C0<'static>, I2S0<'static>) {
     let peripherals = Peripherals::take().unwrap();
     let pins = pins::board_pins(peripherals.pins);
-    (pins,peripherals.spi2,peripherals.i2c0, peripherals.i2s0)
+    (pins, peripherals.spi2, peripherals.i2c0, peripherals.i2s0)
 }
 
 pub fn new_spi_bus(
@@ -63,8 +62,7 @@ pub fn new_i2c_bus(
     i2c: I2C0<'static>,
     i2c_sda: Gpio21<'static>,
     i2c_scl: Gpio22<'static>,
-) -> Result<I2cDriver<'static>, EspError>
-{
+) -> Result<I2cDriver<'static>, EspError> {
     I2cDriver::new(
         i2c,
         i2c_sda,
@@ -80,16 +78,15 @@ pub fn new_i2s_bus(
     i2s: I2S0<'static>,
     bck: Gpio26<'static>,
     wsel: Gpio25<'static>,
-    dout: Gpio14<'static>
-) -> Result<I2sDriver<'static, I2sTx>, EspError> 
-{
+    dout: Gpio14<'static>,
+) -> Result<I2sDriver<'static, I2sTx>, EspError> {
     I2sDriver::new_std_tx(
         i2s,
         &StdConfig::philips(44100, DataBitWidth::Bits16),
-        bck, 
+        bck,
         dout,
         AnyIOPin::none(), // Master clock
-        wsel
+        wsel,
     )
 }
 
@@ -119,8 +116,8 @@ fn start_sd_worker<'scope, 'env: 'scope>(
 
 fn start_dac_worker<'scope, 'env: 'scope>(
     scope: &'scope Scope<'scope, 'env>,
-    i2c_bus:  I2cDriver<'env>,
-    i2s_bus:  I2sDriver<'env, I2sTx>,
+    i2c_bus: I2cDriver<'env>,
+    i2s_bus: I2sDriver<'env, I2sTx>,
 ) -> (Address<dac::DacMessage>, dac::DacWorker<'scope>) {
     let (address, mailbox) = active_object::mailbox(NonZeroUsize::new(8).unwrap());
     let worker = dac::spawn_dac_worker(scope, mailbox, i2c_bus, i2s_bus);
@@ -155,15 +152,18 @@ fn main() {
     )
     .unwrap_or_else(|_| restart_on_failure("Button setup failed"));
 
-
     // Scope provides a boundary for each active object's thread
     thread::scope(|scope| {
-        let (dac_address, dac_worker) =
-            start_dac_worker(scope, i2c_bus, i2s_bus);
-        let (sd_address, sd_worker) =
-            start_sd_worker(scope, &bus, pins.sd_cs, dac_address.clone());
-        let (screen_address, screen_worker) =
-            start_screen_worker(scope, &bus, pins.lcd_cs, pins.lcd_dc, pins.lcd_bl, sd_address.clone());
+        let (dac_address, dac_worker) = start_dac_worker(scope, i2c_bus, i2s_bus);
+        let (sd_address, sd_worker) = start_sd_worker(scope, &bus, pins.sd_cs, dac_address.clone());
+        let (screen_address, screen_worker) = start_screen_worker(
+            scope,
+            &bus,
+            pins.lcd_cs,
+            pins.lcd_dc,
+            pins.lcd_bl,
+            sd_address.clone(),
+        );
         // Only need dac address if we send something to it from main
         if dac_address.post(dac::DacMessage::TestI2c).is_err() {
             restart_on_failure("DAC worker disconnected before I2C init check");
@@ -172,9 +172,7 @@ fn main() {
             let address = screen_address.clone();
             thread::Builder::new()
                 .name("buttons".into())
-                .spawn(move || {
-                    buttons::register_button_interrupts(buttons, address)
-                })
+                .spawn(move || buttons::register_button_interrupts(buttons, address))
                 .unwrap_or_else(|_| restart_on_failure("Failed to start button worker"))
         };
 
@@ -194,7 +192,7 @@ fn main() {
             }
             if button_worker.is_finished() {
                 restart_on_failure("Button worker exited");
-            }            
+            }
             if dac_worker.is_finished() {
                 restart_on_failure("Dac worker exited");
             }

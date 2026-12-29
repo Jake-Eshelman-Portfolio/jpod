@@ -171,7 +171,12 @@ pub mod hal {
                 Arc::clone(&self.bus)
             }
 
-            pub fn write(&mut self, addr: u8, bytes: &[u8], _timeout: TickType_t) -> Result<(), EspError> {
+            pub fn write(
+                &mut self,
+                addr: u8,
+                bytes: &[u8],
+                _timeout: TickType_t,
+            ) -> Result<(), EspError> {
                 let mut bus = self.bus.lock().unwrap();
                 if std::mem::take(&mut bus.fail_next_write) {
                     return Err(EspError(ESP_FAIL));
@@ -350,11 +355,7 @@ pub mod hal {
         }
 
         pub mod spi {
-            use std::{
-                borrow::Borrow,
-                marker::PhantomData,
-                sync::atomic::Ordering,
-            };
+            use std::{borrow::Borrow, marker::PhantomData, sync::atomic::Ordering};
 
             use crate::hal::{
                 gpio::{InputPin, OutputPin},
