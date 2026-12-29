@@ -38,7 +38,7 @@ missing ESP tools:
 
 ```bash
 cargo +stable install espup --locked
-espup install
+espup install -v 1.97.0.0  # keep in step with .github/workflows/rust_ci.yml; 1.99+ breaks esp-idf-sys
 cargo +stable install ldproxy --locked
 cargo +stable install espflash --locked
 ```

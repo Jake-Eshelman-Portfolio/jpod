@@ -151,6 +151,9 @@ jobs:
         uses: esp-rs/xtensa-toolchain@v1.6
         with:
           default: true
+          # Pinned: newer releases ship clang 22, which breaks bindgen 0.71 (used by esp-idf-sys)
+          # with "no field `_stdin` on type `_reent`". Unpin once bindgen in Cargo.lock is >= 0.72.1.
+          version: "1.97.0.0"
           buildtargets: esp32
           ldproxy: true
 
