@@ -1,0 +1,8 @@
+(version 1)
+
+# The USB4105 footprint puts its locating pegs 0.175 and 0.21 mm from its own
+# end pads. That spacing is set by the connector, so allow it for J5 only.
+# Check it against the fab's hole-to-copper limit before ordering.
+(rule "USB4105 peg spacing"
+	(condition "A.Reference == 'J5' && B.Reference == 'J5'")
+	(constraint hole_clearance (min 0.17mm)))

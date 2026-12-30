@@ -9,7 +9,7 @@
       (effects (font (size 1 1) (thickness 0.15)))
     (tstamp 041b7f97-8735-45f8-9ee1-c3f38311546e)
   )
-  (fp_circle (center -2.225 0) (end -2.125 0)
+  (fp_circle (center -1.55 0) (end -1.45 0)
     (stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS") (tstamp 3a4532f6-2a64-49a6-bb72-264a8f12f28a))
   (fp_line (start -1.475 -0.65) (end -1.475 0.65)
     (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (tstamp ea1fc746-ccf2-4bc4-8e05-8ef7fb2b6c50))

@@ -25,7 +25,7 @@
     (stroke (width 0.127) (type solid)) (layer "F.SilkS") (tstamp 33767694-ae31-40d0-a36f-b8a79906e116))
   (fp_line (start 6.925 -8.075) (end 6.925 5.855)
     (stroke (width 0.127) (type solid)) (layer "F.SilkS") (tstamp c549d8c8-5729-4c6b-bdb4-c5fef004e54e))
-  (fp_circle (center 2.775 -9.575) (end 2.875 -9.575)
+  (fp_circle (center 2.775 -8.95) (end 2.875 -8.95)
     (stroke (width 0.2) (type solid)) (fill none) (layer "F.SilkS") (tstamp 95f758f3-4f09-46a4-b486-84c19f4a1f84))
   (fp_line (start -7.675 -8.975) (end 7.7 -8.975)
     (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (tstamp 3dd08f26-65f0-41bd-9afc-eb1ef4659d1b))
