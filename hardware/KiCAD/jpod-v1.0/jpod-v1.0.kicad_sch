@@ -2130,7 +2130,7 @@
 		)
 		(uuid "b5ba5575-f630-453d-9e3d-01c7c241e9c4")
 	)
-	(text "Spare GPIOs for up to 3 extra buttons (volume/power): \nIO33 (pin 9)\nIO2 (pin 24)\nIO12 (pin 14)\n\nNote: IO2 and IO12 are strapping pins: no external pull-ups.\nPlan: Leave NC for now, handle in firmware."
+	(text "IO33 (pin 9): volume buttons, both on one ADC pin.\nSpare GPIOs for up to 2 extra buttons:\nIO2 (pin 24)\nIO12 (pin 14)\n\nNote: IO2 and IO12 are strapping pins: no external pull-ups.\nPlan: Leave NC for now, handle in firmware."
 		(exclude_from_sim no)
 		(at 82.804 59.69 0)
 		(effects
@@ -2302,10 +2302,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ec7fced7-34bd-442c-a1c1-c115adf0287b")
-	)
-	(no_connect
-		(at 160.02 83.82)
-		(uuid "2d141365-e589-42dd-8589-fa06be8d3c94")
 	)
 	(no_connect
 		(at 160.02 88.9)
@@ -5714,7 +5710,7 @@
 	)
 	(sheet
 		(at 180.34 231.14)
-		(size 27.94 15.24)
+		(size 33.02 15.24)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -5793,6 +5789,16 @@
 		(pin "BTN_UP" input
 			(at 182.88 231.14 90)
 			(uuid "913cf080-5500-4982-92f3-a5abd0f3c1be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BTN_VOL" input
+			(at 208.28 231.14 90)
+			(uuid "cdd472cc-1de9-4f54-ac06-552509c9e6c7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6201,6 +6207,48 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 152.4 83.82) (xy 160.02 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 200 100 0 1)
+		)
+		(uuid "d992fe1b-95c2-4a18-b94c-d5ba2b3711ba")
+	)
+	(label "BTN_VOL"
+		(at 152.4 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "88ba5710-284a-4263-8c96-1e6fecbc5bd4")
+	)
+	(wire
+		(pts
+			(xy 208.28 213.36) (xy 208.28 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+			(color 200 100 0 1)
+		)
+		(uuid "06322284-e04c-4194-98ea-c6cdcd0086b0")
+	)
+	(label "BTN_VOL"
+		(at 208.28 213.36 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b721b692-cdf2-4825-9719-d93b53e47d5f")
 	)
 	(sheet_instances
 		(path "/"

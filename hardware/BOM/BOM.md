@@ -4,7 +4,7 @@
 
 `bom_prototype.csv` and `bom_schematic.csv` were checked with the DigiKey Product Information API on 2026-09-19. An item described as **in stock** below is Active with a positive quantity returned by that API. The API returned no on-hand quantity for a few active listings; those are marked **cart check required** and must not be released to purchase until their cart quantity is confirmed. This avoids treating an Active listing as proof of stock.
 
-The prototype and first hardware build share the ESP32-WROVER platform, TLV320DAC3100 audio family, and microSD approach. The prototype uses the Adafruit 4311 display breakout, while the final hardware build uses the ER-TFT020-7 display through its dedicated FFC connector.
+The prototype and first hardware build share the ESP32-WROVER platform, TLV320DAC3100 audio family, and microSD approach. The prototype uses the Adafruit 4311 display breakout, while the final hardware build uses the ER-TFT024IPS-3 display through its dedicated FFC connector.
 
 ## Prototype Test Bench
 
@@ -41,11 +41,12 @@ The prototype and first hardware build share the ESP32-WROVER platform, TLV320DA
 | DM3AT-SF-PEJM5 | `HR1964CT-ND` | This stocked push-push socket holds the removable microSD music card. |
 | SJ-43514-SMT-TR | `CP-43514SJCT-ND` | This stocked 3.5 mm jack provides wired headphone audio and a detect contact; confirm the detect pin in the schematic. |
 | TL3342F160QG/TR | `EG2531CT-ND` | These stocked low-profile switches form the D-pad and select button. |
+| EVQ-P7A01P | `P16763CT-ND` | Two stocked side-push switches form the volume up/down buttons on the right edge. They share one ADC pin (IO33) through two 10K resistors. |
 | JS102011SAQN | `401-1999-1-ND` | This stocked SPDT switch is used for power or hold control. |
 | S2B-PH-SM4-TB | `455-S2B-PH-SM4-TBCT-ND` | This stocked JST-PH connector mates the protected LiPo battery to the board. |
 | Adafruit 328 | `1528-1840-ND` | This stocked 3.7 V 2500 mAh LiPo pouch cell has a built-in protection circuit and a JST PHR-2 lead that mates with `S2B-PH-SM4-TB`. Adafruit wires red (+) to pin 1, so the connector must be BAT+ on pin 1 and GND on pin 2; check this against the cell drawing. Use Adafruit 2011 (`1528-1857-ND`, 2000 mAh) as the alternate if the enclosure is too tight. |
-| ER-TFT020-7 | `N/A` | Final 2-inch TFT display for the custom board. Confirm the controller pinout, power rails, mechanical fit, and compatible 22-position 0.5 mm FFC cable before release. |
-| FH12-22S-0.5SH(55) | `H125180CT-ND` | Hirose 22-position, 0.5 mm pitch FFC/FPC PCB header for the ER-TFT020-7. Confirm FFC contact orientation and cable length; [DigiKey product page](https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/FH12-22S-0-5SH-55/1110380). |
+| ER-TFT024IPS-3 | `N/A` | Final 2.4-inch 240x320 IPS display (ST7789V, 50-pin 0.5 mm tail), the version with no touch panel. Sold by [BuyDisplay](https://www.buydisplay.com/2-4-inch-ips-240x320-tft-lcd-display-capacitive-touch-screen). The tail is part of the screen, so no separate cable is needed. Check the tail fold against J3 before ordering boards. |
+| FH12-50S-0.5SH(55) | `HFJ150CT-ND` | Hirose 50-position, 0.5 mm pitch, bottom-contact connector (J3) for the ER-TFT024IPS-3 tail, folded behind the screen; [DigiKey product page](https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/FH12-50S-0-5SH-55/1110390). |
 | Passives | `N/A` | Decoupling capacitors, pull-ups, and regulator/charger-setting resistors are a **hold** until the schematic specifies their values, quantities, voltage ratings, and footprints. |
 
 ## Obsolete Part Note
@@ -60,4 +61,4 @@ The prototype and first hardware build share the ESP32-WROVER platform, TLV320DA
 2. Fit-check the Adafruit 328 pouch cell (or 2011 alternate) against the enclosure. Before PCB release, add the `S2B-PH-SM4-TB` battery connector to the schematic with pin 1 = BAT+ and pin 2 = GND, and confirm this matches the cell's lead drawing.
 3. Finish the schematic, add both charge-indicator LEDs with suitable current-limiting resistors and validated charger status wiring, and replace the passive placeholder with individual, stocked component lines.
 4. For the custom PCB, keep the WROVER-E module's PCB antenna at the board edge and follow Espressif's antenna keepout; do not add a chip antenna or external antenna unless switching to an external-antenna ESP32 module.
-5. Confirm the TPS63020 inductor current and thermal limits, transistor pinout, USB ESD SOT-666 footprint and pinout, jack-detect wiring, and ER-TFT020-7 FFC pinout, cable orientation, and mechanical mounting before ordering the custom PCB.
+5. Confirm the TPS63020 inductor current and thermal limits, transistor pinout, USB ESD SOT-666 footprint and pinout, jack-detect wiring, and ER-TFT024IPS-3 FFC pinout, cable orientation, and mechanical mounting before ordering the custom PCB.
