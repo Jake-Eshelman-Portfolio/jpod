@@ -67,7 +67,7 @@ DIY music player (JPod). Module: **ESP32-WROVER-E-N16R8** (16 MB flash, 8 MB PSR
 | 16 | IO13 | IO13 | full GPIO | SD CS |
 | 17–22 | NC_2–7 | — | n/c | leave open |
 | 23 | IO15 | IO15 | **strap (idles high)** | opt. fuel-gauge ALRT |
-| 24 | IO2 | IO2 | **strap (boot LOW/float)** | free — use carefully |
+| 24 | IO2 | IO2 | **strap (boot LOW/float)** | PWR_HOLD output: high keeps the board powered, low cuts power |
 | 25 | IO0 | IO0 | **strap / boot** | boot + auto-reset (reserved) |
 | 26 | IO4 | IO4 | full GPIO | LCD backlight (PWM) |
 | 27 | NC_8 | — | n/c | leave open |
@@ -130,6 +130,7 @@ DIY music player (JPod). Module: **ESP32-WROVER-E-N16R8** (16 MB flash, 8 MB PSR
 
 // ---- Misc ----
 #define PIN_BTN_VOL    33   // ADC1_CH5: up 0 V, down ~1.65 V, neither 3.3 V
+#define PIN_PWR_HOLD   2    // output: set HIGH first thing at boot, LOW = power off
 // #define PIN_FUELGAUGE_ALRT 15  // optional
 ```
 

@@ -41,8 +41,8 @@ The prototype and first hardware build share the ESP32-WROVER platform, TLV320DA
 | DM3AT-SF-PEJM5 | `HR1964CT-ND` | This stocked push-push socket holds the removable microSD music card. |
 | SJ-43514-SMT-TR | `CP-43514SJCT-ND` | This stocked 3.5 mm jack provides wired headphone audio and a detect contact; confirm the detect pin in the schematic. |
 | TL3342F160QG/TR | `EG2531CT-ND` | These stocked low-profile switches form the D-pad and select button. |
-| EVQ-P7A01P | `P16763CT-ND` | Two stocked side-push switches form the volume up/down buttons on the right edge. They share one ADC pin (IO33) through two 10K resistors. |
-| JS102011SAQN | `401-1999-1-ND` | This stocked SPDT switch is used for power or hold control. |
+| EVQ-P7A01P | `P16763CT-ND` | Three stocked side-push switches: power on the top edge, volume up/down on the right edge. Volume shares one ADC pin (IO33) through two 10K resistors. |
+| BAT54CFILM | `497-3786-1-ND` | Two stocked dual Schottky diodes (common cathode, SOT-23; any BAT54C in SOT-23 fits). They let the power button, IO2 (PWR_HOLD) and USB each hold BUCK_EN high without feeding into each other. R64 (100K) pulls it low. |
 | S2B-PH-SM4-TB | `455-S2B-PH-SM4-TBCT-ND` | This stocked JST-PH connector mates the protected LiPo battery to the board. |
 | Adafruit 328 | `1528-1840-ND` | This stocked 3.7 V 2500 mAh LiPo pouch cell has a built-in protection circuit and a JST PHR-2 lead that mates with `S2B-PH-SM4-TB`. Adafruit wires red (+) to pin 1, so the connector must be BAT+ on pin 1 and GND on pin 2; check this against the cell drawing. Use Adafruit 2011 (`1528-1857-ND`, 2000 mAh) as the alternate if the enclosure is too tight. |
 | ER-TFT024IPS-3 | `N/A` | Final 2.4-inch 240x320 IPS display (ST7789V, 50-pin 0.5 mm tail), the version with no touch panel. Sold by [BuyDisplay](https://www.buydisplay.com/2-4-inch-ips-240x320-tft-lcd-display-capacitive-touch-screen). The tail is part of the screen, so no separate cable is needed. Check the tail fold against J3 before ordering boards. |

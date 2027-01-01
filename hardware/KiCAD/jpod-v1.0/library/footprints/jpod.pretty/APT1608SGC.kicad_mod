@@ -33,4 +33,9 @@
     (solder_mask_margin 0.102) (tstamp 271f274a-43fe-41db-beab-8924bec73e4e))
   (pad "2" smd rect (at 0.825 0) (size 0.8 0.8) (layers "F.Cu" "F.Paste" "F.Mask")
     (solder_mask_margin 0.102) (tstamp 4ed70567-5596-4260-bfee-9776bb821214))
+  (model "${KIPRJMOD}/library/3Dmodels/APT1608SGC.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz -90 0 0))
+  )
 )

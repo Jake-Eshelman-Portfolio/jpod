@@ -121,4 +121,15 @@
 		(uuid "b877a799-9459-426b-a9a3-5ecdd775bab0")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/library/3Dmodels/EVQ-P7A01P.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

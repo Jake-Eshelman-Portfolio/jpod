@@ -76,4 +76,9 @@
   (pad "17" thru_hole circle (at 0.58 -0.58) (size 0.45 0.45) (drill 0.2) (layers "*.Cu") (zone_connect 2) (tstamp 11ad47e5-92cd-4e82-927b-f9dd1e9e2f1d))
   (pad "17" thru_hole circle (at -0.58 0.58) (size 0.45 0.45) (drill 0.2) (layers "*.Cu") (zone_connect 2) (tstamp 3c2feb58-403b-4bf1-b4bb-7f49b76352fa))
   (pad "17" thru_hole circle (at 0.58 0.58) (size 0.45 0.45) (drill 0.2) (layers "*.Cu") (zone_connect 2) (tstamp 6d215feb-90e2-474a-b482-087f0d6dcb2f))
+  (model "${KIPRJMOD}/library/3Dmodels/BQ24075RGTR.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz -90 0 0))
+  )
 )
