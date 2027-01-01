@@ -3270,18 +3270,27 @@
 		)
 		(uuid "4b386f9d-d407-46ac-97dd-598c6e9c6476")
 	)
-	(text "Iset: 1A, K = 890 R = 887 Ichrg = K_Iset/R_Iset\nIlim: 1.5A, k = 1341 R = 1.20K. Ilim = K/R"
+	(text_box "CHARGER SETTINGS  (U4, BQ24075)\n\nR17 = 1.8K   Charge current (ISET)\n     I = K / R = 890 / 1800 = 0.49 A\nR16 = 1.20K  USB input limit (ILIM)\n     I = K / R = 1610 / 1200 = 1.34 A\nR18 = 68K   Safety timer (TMR)\n     t = 10 x K x R = 10 x 48 x 68 = 32640 s = 9.1 h   (6.8 h worst case, K = 36)\nR19 = 10K NTC   Battery temperature (TS). U4 sends 75 uA: V = 75 uA x R\n     25 C:  10K = 0.75 V, charging OK\n\nCHARGING STOPS WHEN\n     Full:  battery at 4.2 V and current down to 10% = 0.05 A\n     Too hot:  TS below 0.30 V = 4.0K, about 50 C\n     Too cold:  TS above 2.1 V = 28K, about 0 C\n     Too long:  safety timer runs out\nHot and cold stops resume by themselves, about 3 C back inside the limit.\nDo not fit a plain 10K at R19: the charger could not sense heat."
 		(exclude_from_sim no)
-		(at 83.82 139.7 0)
+		(at 20.32 177.8 0)
+		(size 88.9 41.91)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left top)
 		)
-		(uuid "c1bada89-f175-4314-8f4e-109fe3ea0358")
+		(uuid "a2b38f9b-7b3e-4797-ba3b-9dfd1ebb3235")
 	)
-	(text "When layout PCB: Add no pin footprint for battery:\n1528-1840-ND"
+	(text "When layout PCB: Add no pin footprint for battery:\n1528-1857-ND"
 		(exclude_from_sim no)
 		(at 232.41 133.35 0)
 		(effects
@@ -5384,7 +5393,7 @@
 				)
 			)
 		)
-		(property "Value" "887"
+		(property "Value" "1.8K"
 			(at 92.71 131.74 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5922,7 +5931,7 @@
 				)
 			)
 		)
-		(property "Value" "10K"
+		(property "Value" "10K NTC"
 			(at 92.71 154.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5954,8 +5963,9 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "NTC thermistor beside the battery, Murata NCU18XH103F60RB"
 			(at 92.71 152.4 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7587,7 +7597,7 @@
 				)
 			)
 		)
-		(property "Value" "46.4k"
+		(property "Value" "68K"
 			(at 92.71 146.98 90)
 			(show_name no)
 			(do_not_autoplace no)

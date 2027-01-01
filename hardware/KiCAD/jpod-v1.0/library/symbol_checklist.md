@@ -21,7 +21,7 @@
 | TL3342F160QG/TR | `EG2531CT-ND` | Complete | [Snap Magic](https://www.digikey.com/en/models/379003?tab=snapmagic)
 | JS102011SAQN | `401-1999-1-ND` | This stocked SPDT switch is used for power or hold control. |
 | S2B-PH-SM4-TB | `455-S2B-PH-SM4-TBCT-ND` | This stocked JST-PH connector mates the protected LiPo battery to the board. |
-| Adafruit 328 | `1528-1840-ND` | This stocked 3.7 V 2500 mAh protected LiPo pouch cell has a JST PHR-2 lead (red + on pin 1) that mates with `S2B-PH-SM4-TB`; wire pin 1 = BAT+ and pin 2 = GND. Adafruit 2011 (`1528-1857-ND`, 2000 mAh) is the alternate. |
+| Adafruit 2011 | `1528-1857-ND` | This 3.7 V 2000 mAh protected LiPo pouch cell has a JST PHR-2 lead (red + on pin 1) that mates with `S2B-PH-SM4-TB`; wire pin 1 = BAT+ and pin 2 = GND. The Adafruit 328 (2500 mAh) is too wide to fit. |
 | ER-TFT020-7 | `N/A` | Final display for the custom board; add/verify the display symbol and its 22-pin FFC pinout before layout. |
 | FH12-22S-0.5SH(55) | `H125180CT-ND` | Required 22-position 0.5 mm FFC/FPC display header; verify footprint, contact orientation, and the mating cable before layout. [DigiKey](https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/FH12-22S-0-5SH-55/1110380) |
 | Passives | `N/A` | Decoupling capacitors, pull-ups, and regulator/charger-setting resistors are a **hold** until the schematic specifies their values, quantities, voltage ratings, and footprints. |
